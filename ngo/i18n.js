@@ -415,5 +415,6 @@ Object.assign(window.SAB_EN, {
   "fact.fT": "Officially, as a sole proprietor",
   "fact.f": "Contract, invoice and completion act — payable from a grant",
   "fact.dT": "All data is protected",
-  "fact.d": "Access and participants’ data stay with you"
+  "fact.d": "Access and participants’ data stay with you",
+  "about.photoAlt": "Valentyn Ihnatov"
 });
