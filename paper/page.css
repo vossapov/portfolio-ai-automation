@@ -26,6 +26,10 @@ a.ba-art.dir-art { display: block; }
 .dir-art .ba-img { transition: transform .5s var(--ease); }
 /* the NGO hero is a wide 16:9 sky with the collage on the right — zoom into the collage so the 3:2 sheet is not mostly empty */
 .dir-art--ngo .ba-img { object-position: 100% 70%; scale: 1.32; transform-origin: 92% 66%; }
+/* the direction's own hero loop plays over the still (sab.js [data-loopart]); same crop and hover as the still */
+.dir-art .loop-video { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.dir-art:hover .loop-video { transform: scale(1.015); }
+.dir-art--ngo .loop-video { object-position: 100% 70%; scale: 1.32; transform-origin: 92% 66%; }
 .dir-num { margin: 0 0 10px; font: 600 15px/1.3 var(--text); color: var(--acc-ink); letter-spacing: .01em; }
 .gets-cap { margin: 22px 0 -4px; font: 700 13px/1.3 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .dir .story-lede { font-weight: 500; color: var(--ink-2); }
