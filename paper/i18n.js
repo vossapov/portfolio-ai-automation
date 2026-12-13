@@ -18,7 +18,7 @@ Object.assign(window.SAB_EN, {
 
   "hero.kicker": "Automation systems for businesses, organisations and people",
   "hero.title": "<span class=\"ln\"><span>Less manual work.</span></span> <span class=\"ln ln--accent\"><span>More <mark>results</mark>.</span></span>",
-  "hero.lede": "I look at where your time goes: reports, orders, email, checks. Then I build a system that takes this work on and follows your rules. The decisions stay with you.",
+  "hero.lede": "I build CRMs and automation systems that are a pleasure to use. I help businesses grow, and organisations and people work more effectively.",
   "hero.note": "The first call is 30 minutes and free.",
   "hero.alt": "Editorial collage: hands with a phone, a calculator and a pile of bills on the left, a yellow strip leading to a clean sheet where a hand calmly writes with a pen.",
 
