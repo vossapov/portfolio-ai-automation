@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="ua">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Особистий ШІ-асистент — Валентин Ігнатов</title>
+  <meta name="description" content="Асистент розбирає пошту, готує чернетки, нагадує про важливе й тримає все в одному місці — на ваших пристроях і з вашими доступами.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1A2736">
+  <link rel="canonical" href="https://sab-ai.com.ua/paper/personal/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sab-ai.com.ua/paper/personal/">
+  <meta property="og:title" content="ШІ, що знає ваші задачі.">
+  <meta property="og:description" content="Асистент розбирає пошту, готує чернетки, нагадує про важливе й тримає все в одному місці — на ваших пристроях і з вашими доступами.">
+  <meta property="og:image" content="https://sab-ai.com.ua/paper/assets/personal-hero-1536.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1830'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui%2Csans-serif' font-weight='700' font-size='13' fill='%23f3edff'%3EVI%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/paper/fonts-ua/e-UkraineHead-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/paper/fonts-ua/e-Ukraine-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/sab-paper/sab.css?v=ngo-37">
+  <link rel="stylesheet" href="/sab-paper/paper.css?v=p9">
+  <link rel="stylesheet" href="/sab-paper/demos.css?v=dm-3">
+  <link rel="stylesheet" href="/sab-paper/motion.css?v=mo-5">
+  <link rel="stylesheet" href="/paper/personal/page.css?v=s2-3">
+  <link rel="stylesheet" href="/paper/type-eukraine.css?v=eu-2">
+  <link rel="stylesheet" href="/paper/brand.css?v=sab-1">
+</head>
+<body class="pp pp--personal">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4L3 11l6.5 2.5L12 20l3-5.5L21 4zM9.5 13.5L21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14.3c1.6.7 2.7 2.3 3 4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 8-7 9.5-4-1.5-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9 4h6v5.5l2 1.5v3H7v-3l2-1.5V4zM5 18h14M7 21h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5M3.5 11v4c0 1.4 2.5 2.5 5.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="15.5" cy="13.5" rx="5" ry="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 13.5v4c0 1.3 2.2 2.3 5 2.3s5-1 5-2.3v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.5v.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.2h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 13h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4.5V4.5L7 9H5a1 1 0 0 0-1 1zM7 15l1.2 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5zM18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 10.5l5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9h17M10 9v11" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 6h9M18 6h1M5 12h3M12 12h7M5 18h9M18 18h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0V8zM12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 6l3.5 3.5M14.5 14.5L18 18M18 6l-3.5 3.5M9.5 14.5L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">Перейти до змісту</a>
+
+  <header class="hdr" id="top">
+    <div class="wrap hdr-row">
+      <a class="brand" href="/" aria-label="sab.ai — усі напрями" data-i18n-attr="aria-label:brand.aria">
+        <span class="brand-mark brand-word" aria-hidden="true">sab<i>.ai</i></span>
+        <span class="brand-text"><small data-i18n="brand.tag">особистий ШІ-асистент</small></span>
+      </a>
+      <nav class="nav" aria-label="Розділи" data-i18n-attr="aria-label:nav.aria">
+        <a href="#services" data-i18n="nav.solutions">Послуги</a>
+        <a href="#process" data-i18n="nav.process">Як працюємо</a>
+        <a href="#about" data-i18n="nav.about">Про мене</a>
+        <a href="#contact" data-i18n="nav.contact">Контакт</a>
+      </nav>
+      <div class="hdr-end">
+        <a class="hdr-all" href="/"><span data-i18n="nav.all">Усі напрями</span></a>
+        <div class="lang" role="group" aria-label="Мова" data-i18n-attr="aria-label:lang.aria">
+          <a href="?lang=ua" data-lang-link="ua" lang="uk" aria-current="true">UA</a>
+          <a href="?lang=en" data-lang-link="en" lang="en">EN</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#contact" data-cta="header"><span data-i18n="cta.short">Обговорити</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--paper" aria-labelledby="heroTitle">
+      <figure class="hero-stage" data-loop="8" aria-label="Паперовий колаж: спокійний робочий стіл із ноутбуком, телефоном і теками. По черзі з’являються сповіщення асистента: пошту розібрано, чернетка чекає підтвердження, нагадування про податок." data-i18n-attr="aria-label:hero.artLabel">
+        <img class="hero-img" src="/paper/assets/personal-hero-1536.webp" srcset="/paper/assets/personal-hero-960.webp 960w, /paper/assets/personal-hero-1536.webp 1536w" sizes="(max-width: 1100px) 100vw, 62vw" width="960" height="640" alt="" fetchpriority="high">
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/personal-hero-cut-loop.webm?v=g2" type="video/webm"><source src="/paper/assets/personal-hero-cut-loop.mp4?v=g2" type="video/mp4"></video>
+        <div class="cue cue--1" data-in="0.2" data-out="2.4" aria-hidden="true">
+          <span class="cue-ic"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <span class="cue-txt"><b data-i18n="hero.c1t">Пошту розібрано</b><small data-i18n="hero.c1s">2 листи — терміново</small></span>
+        </div>
+        <div class="cue cue--2" data-in="2.7" data-out="5.0" aria-hidden="true">
+          <span class="cue-ic"><svg class="ic"><use href="#i-doc"/></svg></span>
+          <span class="cue-txt"><b data-i18n="hero.c2t">Чернетка відповіді</b><small data-i18n="hero.c2s">чекає вашого «так»</small></span>
+        </div>
+        <div class="cue cue--3" data-in="5.3" data-out="7.7" aria-hidden="true">
+          <span class="cue-ic"><svg class="ic"><use href="#i-alert"/></svg></span>
+          <span class="cue-txt"><b data-i18n="hero.c3t">ЄСВ — до 20 січня</b><small data-i18n="hero.c3s">нагадаю за 7 і 1 день</small></span>
+        </div>
+      </figure>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="display" id="heroTitle" data-i18n-html="hero.title"><span class="ln"><span>ШІ, що знає</span></span> <span class="ln ln--accent"><span>ваші <mark>задачі</mark>.</span></span></h1>
+          <p class="lede" data-i18n="hero.lede">Пошта, документи, нотатки й плани працюють разом. Асистент розбирає пошту, готує чернетки й нагадує про важливе — на ваших пристроях і з вашими доступами.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-cta="hero"><span data-i18n="cta.discuss">Обговорити задачу</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost" href="#services"><span data-i18n="cta.how">Що бере на себе</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+          <p class="hero-note" data-i18n="hero.note">Перша розмова — 30 хвилин, безкоштовно.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="solutions" id="services" aria-labelledby="solTitle">
+      <div class="wrap sol-head">
+        <h2 class="h2" id="solTitle" data-i18n-html="sol.title">Що асистент <mark>бере на себе</mark></h2>
+        <p class="sec-lede" data-i18n="sol.lede">Чотири речі, що щодня забирають час. Можна почати з однієї.</p>
+      </div>
+
+      <article class="story" id="mail" aria-labelledby="s1t" style="--acc: var(--teal); --acc-soft: var(--teal-soft); --acc-ink: var(--teal-ink)">
+        <div class="wrap story-grid">
+          <figure class="ba scene" data-state="after">
+            <div class="ba-art" data-loopart>
+              <img class="ba-img" src="/paper/assets/personal-s1-1536.webp" srcset="/paper/assets/personal-s1-960.webp 960w, /paper/assets/personal-s1-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="960" height="640" loading="lazy" alt="Паперова сцена: охайно розкладені листи й теки з підписаними документами." data-i18n-attr="alt:s1.alt">
+              <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/personal-s1-cut-loop.webm?v=g2" type="video/webm"><source src="/paper/assets/personal-s1-cut-loop.mp4?v=g2" type="video/mp4"></video>
+              <div class="ui ui--after" aria-hidden="true">
+                <div class="mini mini--doc">
+                  <b data-i18n="s1.m0">Ранковий розбір</b>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s1.m1">2 клієнти — терміново</span></span>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s1.m2">1 новий запит</span></span>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s1.m3">Виписка — у теці</span></span>
+                  <span class="mini-short"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s1.short">Пошту розібрано</span></span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="story-copy">
+            <h3 class="h3" id="s1t" data-i18n-html="s1.title">Пошта й документи — розібрані</h3>
+            <p class="story-lede" data-i18n="s1.sub">Листи розкладені за важливістю, документи підписані й лежать у своїх теках. Потрібне знаходиться за секунди.</p>
+            <ul class="gets">
+              <li data-i18n="s1.k1">Термінове — зверху, розсилки — сховано</li>
+              <li data-i18n="s1.k2">Виписки й акти самі лягають у теки</li>
+              <li data-i18n="s1.k3">Пошук документа звичайними словами</li>
+            </ul>
+            <div class="story-actions">
+              <a class="link-cta" href="#contact" data-goto-topic="mail"><span data-i18n="s1.cta">Обговорити пошту й документи</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+        <!-- demos:mail -->
+        <div class="demos" id="demos-mail" role="group" aria-labelledby="demos-mail-t">
+          <div class="demos-head"><h4 class="demos-title" id="demos-mail-t" data-i18n="demos.title">Спробуйте самі</h4><p class="demos-lede" data-i18n="demos.lede">Коротка історія вигаданої Марини Коваль, архітекторки інтер’єрів: тисніть «Далі» — і дійдете до готового результату.</p></div>
+          <ul class="demos-grid">
+            <li><a class="demo-card" href="/paper/personal/demo/p-inbox/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-inbox-200.webp" srcset="/paper/assets/demo-i-p-inbox-200.webp 200w, /paper/assets/demo-i-p-inbox-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-inbox.t">Ранковий розбір пошти</b><span class="demo-text" data-i18n="demo.p-inbox.d">Сім листів розкладено за важливістю, а короткий підсумок каже, що зробити сьогодні.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-inbox.o">Підсумок дня, TXT</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+            <li><a class="demo-card" href="/paper/personal/demo/p-find/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-find-200.webp" srcset="/paper/assets/demo-i-p-find-200.webp 200w, /paper/assets/demo-i-p-find-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-find.t">Знайти документ за секунди</b><span class="demo-text" data-i18n="demo.p-find.d">«Де договір з Петренками і перший акт?» — файли знайдено, а лист із вкладеннями чекає перевірки.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-find.o">Документи й лист, ZIP</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </article>
+      <article class="story" id="drafts" aria-labelledby="s2t" style="--acc: var(--violet); --acc-soft: var(--violet-soft); --acc-ink: var(--violet-ink)">
+        <div class="wrap story-grid">
+          <figure class="ba scene" data-state="after">
+            <div class="ba-art" data-loopart>
+              <img class="ba-img" src="/paper/assets/personal-s2-1536.webp" srcset="/paper/assets/personal-s2-960.webp 960w, /paper/assets/personal-s2-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="960" height="640" loading="lazy" alt="Паперова сцена: чернетка листа поруч із нотатками й розкладкою плитки." data-i18n-attr="alt:s2.alt">
+              <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/personal-s2-cut-loop.webm?v=g2" type="video/webm"><source src="/paper/assets/personal-s2-cut-loop.mp4?v=g2" type="video/mp4"></video>
+              <div class="ui ui--after" aria-hidden="true">
+                <div class="mini mini--doc">
+                  <b data-i18n="s2.m0">Чернетка для Віри</b>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s2.m1">Розкладка 60×60 додана</span></span>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s2.m2">Тон: коротко, на «ви»</span></span>
+                  <span class="tick tick--wait"><span class="dot"></span><span data-i18n="s2.m3">Чекає вашого «так»</span></span>
+                  <span class="mini-short"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s2.short">Чернетка готова</span></span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="story-copy">
+            <h3 class="h3" id="s2t" data-i18n-html="s2.title">Чернетки на основі вашого контексту</h3>
+            <p class="story-lede" data-i18n="s2.sub">Відповіді клієнтам і комерційні пропозиції — у вашому тоні, з вашими цінами й файлами. Надсилається лише після вашого «так».</p>
+            <ul class="gets">
+              <li data-i18n="s2.k1">Тон і підпис — як пишете ви</li>
+              <li data-i18n="s2.k2">Ціни й терміни — з ваших шаблонів</li>
+              <li data-i18n="s2.k3">Нічого не йде без вашого підтвердження</li>
+            </ul>
+            <div class="story-actions">
+              <a class="link-cta" href="#contact" data-goto-topic="drafts"><span data-i18n="s2.cta">Обговорити чернетки</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+        <!-- demos:drafts -->
+        <div class="demos" id="demos-drafts" role="group" aria-labelledby="demos-drafts-t">
+          <div class="demos-head"><h4 class="demos-title" id="demos-drafts-t" data-i18n="demos.title">Спробуйте самі</h4><p class="demos-lede" data-i18n="demos.lede">Коротка історія вигаданої Марини Коваль, архітекторки інтер’єрів: тисніть «Далі» — і дійдете до готового результату.</p></div>
+          <ul class="demos-grid">
+            <li><a class="demo-card" href="/paper/personal/demo/p-reply/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-reply-200.webp" srcset="/paper/assets/demo-i-p-reply-200.webp 200w, /paper/assets/demo-i-p-reply-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-reply.t">Відповідь клієнтці у вашому тоні</b><span class="demo-text" data-i18n="demo.p-reply.d">Клієнтка питає про заміну плитки — асистент бере розкладку й нотатки й пише чернетку так, як пишете ви.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-reply.o">Лист, EML</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+            <li><a class="demo-card" href="/paper/personal/demo/p-offer/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-offer-200.webp" srcset="/paper/assets/demo-i-p-offer-200.webp 200w, /paper/assets/demo-i-p-offer-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-offer.t">Комерційна пропозиція з шаблону</b><span class="demo-text" data-i18n="demo.p-offer.d">Новий запит від студії йоги: кілька уточнень — і пропозиція з вашими цінами й термінами готова.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-offer.o">Пропозиція, DOCX</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </article>
+      <article class="story" id="tasks" aria-labelledby="s3t" style="--acc: var(--amber); --acc-soft: var(--amber-soft); --acc-ink: var(--amber-ink)">
+        <div class="wrap story-grid">
+          <figure class="ba scene" data-state="after">
+            <div class="ba-art" data-loopart>
+              <img class="ba-img" src="/paper/assets/personal-s3-1536.webp" srcset="/paper/assets/personal-s3-960.webp 960w, /paper/assets/personal-s3-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="960" height="640" loading="lazy" alt="Паперова сцена: розкидані стікери збираються в акуратний календар тижня." data-i18n-attr="alt:s3.alt">
+              <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/personal-s3-cut-loop.webm?v=g2" type="video/webm"><source src="/paper/assets/personal-s3-cut-loop.mp4?v=g2" type="video/mp4"></video>
+              <div class="ui ui--after" aria-hidden="true">
+                <div class="mini mini--doc">
+                  <b data-i18n="s3.m0">Цього тижня</b>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s3.m1">Чт 15:30 — Петренки</span></span>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s3.m2">Концепція для «Зерна»</span></span>
+                  <span class="tick tick--wait"><span class="dot"></span><span data-i18n="s3.m3">ЄСВ — до 20.01</span></span>
+                  <span class="mini-short"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s3.short">5 задач із датами</span></span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="story-copy">
+            <h3 class="h3" id="s3t" data-i18n-html="s3.title">Нагадування й задачі — в одному місці</h3>
+            <p class="story-lede" data-i18n="s3.sub">Нотатки з месенджерів, пошти й голосових стають задачами з датами. Податки й дедлайни — з нагадуваннями заздалегідь.</p>
+            <ul class="gets">
+              <li data-i18n="s3.k1">Задачі прив’язані до клієнтів і дат</li>
+              <li data-i18n="s3.k2">Перевірка збігів із календарем</li>
+              <li data-i18n="s3.k3">Податковий календар ФОП із нагадуваннями</li>
+            </ul>
+            <div class="story-actions">
+              <a class="link-cta" href="#contact" data-goto-topic="tasks"><span data-i18n="s3.cta">Обговорити нагадування</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+        <!-- demos:tasks -->
+        <div class="demos" id="demos-tasks" role="group" aria-labelledby="demos-tasks-t">
+          <div class="demos-head"><h4 class="demos-title" id="demos-tasks-t" data-i18n="demos.title">Спробуйте самі</h4><p class="demos-lede" data-i18n="demos.lede">Коротка історія вигаданої Марини Коваль, архітекторки інтер’єрів: тисніть «Далі» — і дійдете до готового результату.</p></div>
+          <ul class="demos-grid">
+            <li><a class="demo-card" href="/paper/personal/demo/p-tasks/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-tasks-200.webp" srcset="/paper/assets/demo-i-p-tasks-200.webp 200w, /paper/assets/demo-i-p-tasks-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-tasks.t">Нотатки → задачі з датами</b><span class="demo-text" data-i18n="demo.p-tasks.d">П’ять розкиданих нотаток стають задачами з датами, а збіг у четвер о 15:30 перевірено з календарем.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-tasks.o">Задачі в календар, ICS</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+            <li><a class="demo-card" href="/paper/personal/demo/p-tax/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-tax-200.webp" srcset="/paper/assets/demo-i-p-tax-200.webp 200w, /paper/assets/demo-i-p-tax-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-tax.t">Податковий календар ФОП</b><span class="demo-text" data-i18n="demo.p-tax.d">Асистент звіряє лист Дії й нотатки, виправляє помилку в даті й ставить нагадування за 7 і 1 день.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-tax.o">Податки в календар, ICS</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </article>
+      <article class="story" id="setup" aria-labelledby="s4t" style="--acc: var(--pink); --acc-soft: var(--pink-soft); --acc-ink: var(--pink-ink)">
+        <div class="wrap story-grid">
+          <figure class="ba scene" data-state="after">
+            <div class="ba-art" data-loopart>
+              <img class="ba-img" src="/paper/assets/personal-s4-1536.webp" srcset="/paper/assets/personal-s4-960.webp 960w, /paper/assets/personal-s4-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 56vw" width="960" height="640" loading="lazy" alt="Паперова сцена: ноутбук, телефон і планшет поруч, на аркуші — перемикачі доступу." data-i18n-attr="alt:s4.alt">
+              <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/personal-s4-cut-loop.webm?v=g2" type="video/webm"><source src="/paper/assets/personal-s4-cut-loop.mp4?v=g2" type="video/mp4"></video>
+              <div class="ui ui--after" aria-hidden="true">
+                <div class="mini mini--doc">
+                  <b data-i18n="s4.m0">Доступи</b>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s4.m1">Пошта — читати</span></span>
+                  <span class="tick"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s4.m2">Календар — пропонувати</span></span>
+                  <span class="tick tick--wait"><span class="dot"></span><span data-i18n="s4.m3">Надсилання — з дозволу</span></span>
+                  <span class="mini-short"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="s4.short">Доступи під контролем</span></span>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="story-copy">
+            <h3 class="h3" id="s4t" data-i18n-html="s4.title">Налаштування під вас</h3>
+            <p class="story-lede" data-i18n="s4.sub">Налаштовую під ваші пристрої, акаунти й звички. Ви вирішуєте, що асистент бачить і що робить лише з вашого дозволу.</p>
+            <ul class="gets">
+              <li data-i18n="s4.k1">Працює на ваших пристроях і з вашими доступами</li>
+              <li data-i18n="s4.k2">Доступ до кожного акаунта — окремим перемикачем</li>
+              <li data-i18n="s4.k3">Лишаюся на зв’язку після запуску</li>
+            </ul>
+            <div class="story-actions">
+              <a class="link-cta" href="#contact" data-goto-topic="setup"><span data-i18n="s4.cta">Обговорити налаштування</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+        <!-- demos:setup -->
+        <div class="demos" id="demos-setup" role="group" aria-labelledby="demos-setup-t">
+          <div class="demos-head"><h4 class="demos-title" id="demos-setup-t" data-i18n="demos.title">Спробуйте самі</h4><p class="demos-lede" data-i18n="demos.lede">Коротка історія вигаданої Марини Коваль, архітекторки інтер’єрів: тисніть «Далі» — і дійдете до готового результату.</p></div>
+          <ul class="demos-grid">
+            <li><a class="demo-card" href="/paper/personal/demo/p-setup/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-setup-200.webp" srcset="/paper/assets/demo-i-p-setup-200.webp 200w, /paper/assets/demo-i-p-setup-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-setup.t">Підключення за 5 хвилин</b><span class="demo-text" data-i18n="demo.p-setup.d">Пристрої, акаунти з перемикачами доступу й тон листів — і підсумок, що асистент бачить і робить.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-setup.o">Пам’ятка налаштувань, PDF</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+            <li><a class="demo-card" href="/paper/personal/demo/p-week/?from=case">
+              <img class="demo-art" src="/paper/assets/demo-i-p-week-200.webp" srcset="/paper/assets/demo-i-p-week-200.webp 200w, /paper/assets/demo-i-p-week-400.webp 400w" sizes="104px" width="200" height="200" loading="lazy" alt="" aria-hidden="true">
+              <span class="demo-body"><b class="demo-name" data-i18n="demo.p-week.t">Тиждень з асистентом</b><span class="demo-text" data-i18n="demo.p-week.d">Ранковий дайджест понеділка, кнопки «зроблено» й «перенести» — і огляд тижня в п’ятницю.</span><span class="demo-out"><span data-i18n="demos.out">Результат:</span> <b data-i18n="demo.p-week.o">Огляд тижня, PDF</b></span><span class="demo-go"><span data-i18n="demos.go">Спробувати демо</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+            </a></li>
+          </ul>
+        </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process" aria-labelledby="procTitle">
+      <div class="wrap">
+        <div class="proc-head">
+          <h2 class="h2" id="procTitle" data-i18n-html="proc.title">Ви розповідаєте — <mark>технічне беру на&nbsp;себе</mark></h2>
+          <p class="sec-lede" data-i18n="proc.lede">Сім кроків від першої розмови до асистента, який працює щодня. Натисніть на крок, щоб дізнатися більше.</p>
+        </div>
+
+        <ol class="road" data-road>
+          <li class="road-step" style="--c: var(--violet); --cs: var(--violet-soft)">
+            <button type="button" class="road-btn" aria-expanded="true" aria-controls="rp1" id="rb1"><span class="road-ic"><img src="/sab-paper/assets/road-meet-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p1t">Знайомство онлайн</span><small class="road-s" data-i18n="proc.p1s">30 хв, безкоштовно</small></button>
+            <div class="road-panel" id="rp1" role="region" aria-labelledby="rb1"><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-meet-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p1t">Знайомство онлайн</h3><p class="rp-lead" data-i18n="proc.p1">Розповідаєте, чим займаєтесь і що забирає найбільше часу: пошта, документи, нагадування. Я чесно кажу, чи можу допомогти.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p1r">Зрозуміло, чи і як я можу допомогти</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p1l1">Відеодзвінок у зручному для вас сервісі</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p1l2">Говоримо простими словами, без жаргону</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p1l3">Ні до чого не зобов’язує</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--pink); --cs: var(--pink-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp2" id="rb2"><span class="road-ic"><img src="/sab-paper/assets/road-problem-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p2t">Обираємо задачу</span><small class="road-s" data-i18n="proc.p2s">що саме болить</small></button>
+            <div class="road-panel" id="rp2" role="region" aria-labelledby="rb2" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-problem-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p2t">Обираємо задачу</h3><p class="rp-lead" data-i18n="proc.p2">Обираємо, з чого почати: ранковий розбір пошти, чернетки відповідей чи нагадування.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p2r">Коротко: що асистент робитиме</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p2l1">Де губиться найбільше часу</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p2l2">1–2 задачі для старту</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p2l3">Як має бути «після»</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--teal); --cs: var(--teal-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp3" id="rb3"><span class="road-ic"><img src="/sab-paper/assets/road-knowledge-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p3t">Ваш контекст</span><small class="road-s" data-i18n="proc.p3s">звички й шаблони</small></button>
+            <div class="road-panel" id="rp3" role="region" aria-labelledby="rb3" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-knowledge-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p3t">Ваш контекст</h3><p class="rp-lead" data-i18n="proc.p3">Збираю ваші шаблони листів, ціни, структуру тек і те, як ви пишете клієнтам.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p3r">Асистент знає ваш спосіб роботи</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p3l1">Шаблони, ціни й теки</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p3l2">Ваш тон і підпис</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p3l3">Дані лишаються на ваших пристроях</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--amber); --cs: var(--amber-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp4" id="rb4"><span class="road-ic"><img src="/sab-paper/assets/road-concept-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p4t">Концепт</span><small class="road-s" data-i18n="proc.p4s">ціна й строки</small></button>
+            <div class="road-panel" id="rp4" role="region" aria-labelledby="rb4" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-concept-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p4t">Концепт</h3><p class="rp-lead" data-i18n="proc.p4">Показую, що асистент бачитиме й робитиме, а що — лише з вашого дозволу. Ціну й строки узгоджуємо заздалегідь.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p4r">Погоджений план і пропозиція</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p4l1">Що асистент бачить і робить</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p4l2">Що — лише після вашого «так»</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p4l3">Договір, рахунок і акт</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--violet); --cs: var(--violet-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp5" id="rb5"><span class="road-ic"><img src="/sab-paper/assets/road-build-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p5t">Налаштування</span><small class="road-s" data-i18n="proc.p5s">на ваших пристроях</small></button>
+            <div class="road-panel" id="rp5" role="region" aria-labelledby="rb5" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-build-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p5t">Налаштування</h3><p class="rp-lead" data-i18n="proc.p5">Налаштовую асистента на ваших пристроях і акаунтах і перевіряю на реальних листах і задачах.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p5r">Асистент працює з вашими даними</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p5l1">Пошта, календар і теки</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p5l2">Перемикач доступу для кожного акаунта</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p5l3">Правимо на ходу</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--pink); --cs: var(--pink-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp6" id="rb6"><span class="road-ic"><img src="/sab-paper/assets/road-integrate-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p6t">Перший тиждень</span><small class="road-s" data-i18n="proc.p6s">звикаємо разом</small></button>
+            <div class="road-panel" id="rp6" role="region" aria-labelledby="rb6" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-integrate-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p6t">Перший тиждень</h3><p class="rp-lead" data-i18n="proc.p6">Перший тиждень працюємо разом: підлаштовую тон, правила й нагадування під ваші звички.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p6r">Асистент — частина вашого дня</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p6l1">Ранкові дайджести</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p6l2">Підлаштовую тон і правила</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p6l3">Короткі підказки, як користуватися</span></li></ul></div></div>
+          </li>
+          <li class="road-step" style="--c: var(--teal); --cs: var(--teal-soft)">
+            <button type="button" class="road-btn" aria-expanded="false" aria-controls="rp7" id="rb7"><span class="road-ic"><img src="/sab-paper/assets/road-support-160.webp" width="80" height="80" loading="lazy" alt="" aria-hidden="true"></span><span class="road-t" data-i18n="proc.p7t">Підтримка</span><small class="road-s" data-i18n="proc.p7s">і після запуску</small></button>
+            <div class="road-panel" id="rp7" role="region" aria-labelledby="rb7" hidden><div class="rp"><img class="rp-art" src="/sab-paper/assets/road-support-240.webp" width="120" height="120" loading="lazy" alt="" aria-hidden="true"><div class="rp-main"><h3 class="rp-title" data-i18n="proc.p7t">Підтримка</h3><p class="rp-lead" data-i18n="proc.p7">Лишаюся на зв’язку: виправляю, оновлюю шаблони й ціни, додаю нове, коли з’являються потреби.</p><p class="rp-out"><b data-i18n="proc.out">Результат:</b> <span data-i18n="proc.p7r">Асистент росте разом із вашою роботою</span></p></div><ul class="rp-list"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p7l1">Виправляю технічні проблеми</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p7l2">Оновлюю шаблони й ціни</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proc.p7l3">Додаю нові задачі, коли стають потрібні</span></li></ul></div></div>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap">
+        <div class="about-card">
+          <figure class="about-art" data-loopart>
+            <img src="/sab-paper/assets/meet-1536.webp" srcset="/sab-paper/assets/meet-960.webp 960w, /sab-paper/assets/meet-1536.webp 1536w" sizes="(max-width: 900px) 100vw, 50vw" width="1536" height="1024" loading="lazy" alt="Перша зустріч: троє людей за круглим столом розбирають схему процесу на великому аркуші, поруч кава й нотатник." data-i18n-attr="alt:about.artAlt">
+            <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/sab-paper/assets/meet-cut-loop.webm?v=g2" type="video/webm"><source src="/sab-paper/assets/meet-cut-loop.mp4?v=g2" type="video/mp4"></video>
+          </figure>
+          <div class="about-copy">
+            <div class="about-id">
+              <img class="me-img" src="/sab-paper/assets/me-photo-192.webp" srcset="/sab-paper/assets/me-photo-192.webp 192w, /sab-paper/assets/me-photo-384.webp 384w" sizes="88px" width="192" height="192" loading="lazy" alt="Валентин Ігнатов" data-i18n-attr="alt:about.photoAlt">
+              <div>
+                <h2 class="h3" id="aboutTitle" data-i18n="about.hi">Привіт, я Валентин</h2>
+                <p class="about-role" data-i18n="about.role">Дизайнер, який будує ШІ-асистентів</p>
+              </div>
+            </div>
+            <p class="about-lede" data-i18n="about.lede">Понад 10 років роблю бренди, інтерфейси й ігри. Тепер — асистентів, які знімають рутину з людей, що працюють самі на себе.</p>
+            <ul class="about-why">
+              <li data-i18n="about.w1">Дизайн і техніка в одних руках: асистент не лише працює, а й зручний</li>
+              <li data-i18n="about.w2">Налаштовую під ваші пристрої та звички й лишаюся на зв’язку</li>
+              <li data-i18n="about.w3">Пояснюю без жаргону</li>
+            </ul>
+            <div class="about-links">
+              <a class="pill-link" href="https://vossapov.github.io/?lang=ua" data-portfolio-link><span data-i18n="about.portfolio">Портфоліо дизайну</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="pill-link" href="https://www.linkedin.com/in/valentyn-ihnatov-a103a1153/"><span>LinkedIn</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="pill-link" href="https://www.behance.net/vossapov"><span>Behance</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="pill-link" href="https://t.me/vossapov"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span>Telegram</span></a>
+            </div>
+          </div>
+          <div class="about-foot">
+            <ul class="facts">
+              <li><img class="fact-art" src="/sab-paper/assets/fact-years-640.webp" srcset="/sab-paper/assets/fact-years-400.webp 400w, /sab-paper/assets/fact-years-640.webp 640w" sizes="(max-width: 760px) 90vw, 30vw" width="640" height="400" loading="lazy" alt=""><b class="fact-big" data-i18n="fact.yT">10+ років</b><span data-i18n="fact.y">у розробці графіки й програмних продуктів</span></li>
+              <li><img class="fact-art" src="/sab-paper/assets/fact-fop-640.webp" srcset="/sab-paper/assets/fact-fop-400.webp 400w, /sab-paper/assets/fact-fop-640.webp 640w" sizes="(max-width: 760px) 90vw, 30vw" width="640" height="400" loading="lazy" alt=""><b data-i18n="fact.fT">Працюю офіційно, як ФОП</b><span data-i18n="fact.f">Договір, рахунок і акт</span></li>
+              <li><img class="fact-art" src="/sab-paper/assets/fact-data-640.webp" srcset="/sab-paper/assets/fact-data-400.webp 400w, /sab-paper/assets/fact-data-640.webp 640w" sizes="(max-width: 760px) 90vw, 30vw" width="640" height="400" loading="lazy" alt=""><b data-i18n="fact.dT">Усі дані захищено</b><span data-i18n="fact.d">Пошта й документи лишаються на ваших пристроях</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER DIRECTIONS -->
+    <section class="work dirs" id="dirs" aria-labelledby="dirsTitle">
+      <div class="wrap">
+        <div class="dirs-head">
+          <h2 class="h2" id="dirsTitle" data-i18n-html="dirs.title">Інші <mark>напрями</mark></h2>
+          <a class="link-cta" href="/"><span data-i18n="dirs.all">Усі напрями</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="dirs-grid">
+          <li><a class="dir-card" href="/paper/biz/">
+            <img class="dir-art" src="/paper/assets/biz-hero-960.webp" width="960" height="640" loading="lazy" alt="" aria-hidden="true">
+            <span class="dir-body"><b class="dir-name" data-i18n="dir1.t">ШІ-помічники для бізнесу</b><span class="dir-text" data-i18n="dir1.d">Реклама за планом, залишки, документи й відповіді працівникам.</span><span class="dir-go"><span data-i18n="dir.go">Детальніше</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </a></li>
+          <li><a class="dir-card" href="/sab-paper/">
+            <img class="dir-art" src="/sab-paper/assets/paper2-hero-960.webp" width="960" height="640" loading="lazy" alt="" aria-hidden="true">
+            <span class="dir-body"><b class="dir-name" data-i18n="dir2.t">Для громадських організацій</b><span class="dir-text" data-i18n="dir2.d">Цифрова система, звіти донорам, конкурси й маркетинг.</span><span class="dir-go"><span data-i18n="dir.go">Детальніше</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </a></li>
+          <li><a class="dir-card" href="/paper/it/">
+            <img class="dir-art" src="/paper/assets/it-hero-960.webp" width="960" height="640" loading="lazy" alt="" aria-hidden="true">
+            <span class="dir-body"><b class="dir-name" data-i18n="dir3.t">Для дизайн- і арт-відділів IT</b><span class="dir-text" data-i18n="dir3.d">Гайди, брифи, вайрфрейми й перевірка макетів.</span><span class="dir-go"><span data-i18n="dir.go">Детальніше</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <h2 class="h2" id="contactTitle" data-i18n-html="contact.title">Розкажіть, що забирає ваш час, — <mark>почнемо з цього</mark></h2>
+          <p class="sec-lede" data-i18n="contact.lede">Перша розмова — 30 хвилин, безкоштовно.</p>
+          <div class="direct">
+            <p data-i18n="contact.direct">Або напишіть одразу:</p>
+            <a class="direct-link" href="https://t.me/vossapov"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Telegram @vossapov</a>
+            <a class="direct-link" href="mailto:vossapov@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>vossapov@gmail.com</a>
+          </div>
+          <div class="qa" id="faq">
+            <h3 class="h5 qa-title" data-i18n="faq.title">Часті питання</h3>
+            <div class="qa-list">
+              <details><summary data-i18n="faq.q1">Асистент сам надсилатиме листи?</summary><p data-i18n="faq.a1">Ні. Він готує чернетки, а надсилається лише те, що ви підтвердили.</p></details>
+              <details><summary data-i18n="faq.q2">Де зберігаються мої дані?</summary><p data-i18n="faq.a2">На ваших пристроях і з вашими доступами. Ви самі вмикаєте й вимикаєте доступ до кожного акаунта.</p></details>
+              <details><summary data-i18n="faq.q3">Я не технічна людина. Впораюся?</summary><p data-i18n="faq.a3">Так. Усе налаштую сам, покажу, як користуватися, і лишуся на зв’язку.</p></details>
+              <details><summary data-i18n="faq.q4">Скільки це коштує?</summary><p data-i18n="faq.a4">Залежить від задачі. Після розмови надішлю пропозицію з ціною й строками.</p></details>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="leadForm" novalidate>
+          <fieldset class="fs">
+            <legend data-i18n="form.topics">Що цікавить?</legend>
+            <div class="chips">
+              <label class="chip chip--input"><input type="checkbox" name="topics" value="mail"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ftopic.mail">Пошта й документи</span></label>
+              <label class="chip chip--input"><input type="checkbox" name="topics" value="drafts"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ftopic.drafts">Чернетки листів</span></label>
+              <label class="chip chip--input"><input type="checkbox" name="topics" value="tasks"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ftopic.tasks">Нагадування й задачі</span></label>
+              <label class="chip chip--input"><input type="checkbox" name="topics" value="setup"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ftopic.setup">Налаштування</span></label>
+              <label class="chip chip--input"><input type="checkbox" name="topics" value="other"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ftopic.other">Інше</span></label>
+            </div>
+          </fieldset>
+
+          <div class="fields">
+            <label class="field"><span data-i18n="form.name">Ваше ім’я</span><input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+            <label class="field"><span><span data-i18n="form.org">Чим займаєтесь</span> <small data-i18n="form.optional">необов’язково</small></span><input name="org" type="text" autocomplete="organization" maxlength="160"></label>
+            <label class="field field--wide"><span data-i18n="form.contact">Як з вами зв’язатися</span><input name="contact" type="text" required maxlength="160" placeholder="Telegram, телефон або e-mail" data-i18n-attr="placeholder:form.contactPh"></label>
+          </div>
+          <details class="more">
+            <summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="form.more">Додати подробиці</span></summary>
+            <label class="field field--wide"><span class="sr" data-i18n="form.message">Подробиці</span><textarea name="message" rows="4" maxlength="2000" placeholder="Що зараз забирає найбільше часу: пошта, документи, нагадування?" data-i18n-attr="placeholder:form.messagePh"></textarea></label>
+          </details>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-wide" type="submit"><span data-i18n="form.submit">Надіслати заявку</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="form-note" data-i18n="form.note">Заявку отримаю лише я. Без розсилок.</p>
+
+          <div class="form-done" id="formDone" hidden tabindex="-1">
+            <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
+            <h3 class="h4" data-i18n="form.doneT">Дякую! Заявку отримав.</h3>
+            <p data-i18n="form.doneP">Напишу вам найближчим часом, щоб домовитися про розмову.</p>
+          </div>
+          <div class="form-fail" id="formFail" hidden>
+            <p data-i18n="form.failP">Не вдалося надіслати автоматично. Надішліть, будь ласка, текст заявки самі — він уже готовий:</p>
+            <div class="fail-actions">
+              <a class="btn btn-ghost btn-sm" id="failTg" href="https://t.me/vossapov"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span data-i18n="form.failTg">У Telegram</span></a>
+              <a class="btn btn-ghost btn-sm" id="failMail" href="mailto:vossapov@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="form.failMail">Листом</span></a>
+              <button class="btn btn-ghost btn-sm" type="button" id="failCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="form.failCopy">Скопіювати текст</span></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-row">
+      <p>© 2026 <span data-i18n="brand.name">Валентин Ігнатов</span></p>
+      <nav class="ftr-links" aria-label="Інші посилання" data-i18n-attr="aria-label:ftr.aria">
+        <a href="/" data-i18n="nav.all">Усі напрями</a>
+        <a href="https://vossapov.github.io/?lang=ua" data-portfolio-link data-i18n="about.portfolio">Портфоліо дизайну</a>
+        <a href="https://t.me/vossapov">Telegram</a>
+        <a href="mailto:vossapov@gmail.com">E-mail</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" hidden>
+    <a class="btn btn-primary btn-wide" href="#contact" data-cta="dock"><span data-i18n="cta.discuss">Обговорити задачу</span></a>
+  </div>
+
+  <script src="/sab-paper/i18n.js?v=ngo-38"></script>
+  <script src="/paper/personal/i18n.js?v=s2-1-a"></script>
+  <script src="/sab-paper/sab.js?v=ngo-37"></script>
+  <script src="/paper/personal/page.js?v=s2-1"></script>
+</body>
+</html>

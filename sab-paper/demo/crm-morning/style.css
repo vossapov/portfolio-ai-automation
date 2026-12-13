@@ -1,0 +1,100 @@
+/* «Ранок керівниці» — лише стилі цього демо, поверх kit.css (префікс .mo-). */
+.mo-hello { display: flex; flex-direction: column; gap: 4px; }
+.mo-askbar { display: flex; flex-direction: column; gap: 12px; }
+.mo-askrow { display: flex; gap: 10px; }
+.mo-askrow .o-input { flex: 1; min-width: 0; }
+@media (max-width: 520px) { .mo-askrow { flex-direction: column; } }
+
+.mo-board { display: grid; gap: 14px; }
+@media (min-width: 900px) { .mo-board { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+.mo-tiles { display: grid; gap: 14px; }
+@media (min-width: 620px) { .mo-tiles { grid-template-columns: 1fr 1fr; } }
+
+.mo-tile-h { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.mo-ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--o-sky); color: var(--o-navy); flex: none; }
+.mo-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mo-count { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--d-ink-3); }
+.mo-tile.is-hot { border-color: rgba(200, 60, 50, .35); }
+.mo-tile.is-hot .mo-ic { background: var(--d-bad-soft); color: var(--d-bad); }
+.mo-rows, .mo-tasks ul, .mo-plan ol, .mo-include { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mo-row { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 8px 12px; border-radius: 10px; background: var(--d-ground); border-left: 3px solid var(--d-line-2); font-size: 14.5px; }
+.mo-row.is-bad { border-left-color: var(--d-bad); }
+.mo-row.is-warn { border-left-color: var(--o-sun); }
+.mo-row.is-ok { border-left-color: var(--d-ok); }
+.mo-row-sub { font-size: 13px; color: var(--d-ink-2); }
+
+.mo-task { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--d-line); background: #fff; }
+.mo-task-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; font-size: 14px; line-height: 1.35; }
+.mo-task-txt span { font-size: 12.5px; color: var(--d-ink-2); }
+.mo-task .o-badge { flex: none; }
+.mo-task.is-new { border-color: var(--o-ai); box-shadow: 0 0 0 3px var(--o-ai-soft); animation: mo-in .5s ease both; }
+@keyframes mo-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .mo-task.is-new { animation: none; } }
+
+/* чат */
+.mo-chat { display: flex; flex-direction: column; gap: 14px; }
+.mo-chat-h { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--d-line); }
+.mo-chat-h > span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
+.mo-thread { display: flex; flex-direction: column; gap: 12px; }
+.mo-chat .o-ai { align-items: flex-start; }
+.mo-chat .o-ai-bubble { flex: 1; min-width: 0; max-width: none; }
+.mo-hot { display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0 !important; margin: 8px 0 0 !important; }
+.mo-hot > li { --bar: var(--d-line-2); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; padding: 9px 10px 9px 12px; border-radius: 10px; background: #fff; border-left: 4px solid var(--bar); }
+.mo-hot > li.is-bad { --bar: var(--d-bad); }
+.mo-hot > li.is-warn { --bar: var(--o-sun); }
+.mo-hot-txt { flex: 1 1 240px; min-width: 0; }
+.mo-link {
+  flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 12px; min-height: 30px; border-radius: 999px;
+  border: 1px solid rgba(106, 69, 224, .3); background: var(--o-ai-soft); color: var(--o-ai); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.mo-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.mo-link[aria-expanded="true"] { background: var(--o-ai); color: #fff; }
+.mo-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.mo-link:focus-visible { outline: 2px solid var(--o-ai); outline-offset: 2px; }
+/* розгорнутий запис — усередині свого пункту: відступ і та сама смуга */
+.mo-peek { flex-basis: 100%; margin: 2px 0 2px 6px; padding: 8px 12px; border-left: 2px solid var(--bar); background: var(--d-ground); border-radius: 0 8px 8px 0; font-size: 14px; }
+.mo-peek p { margin: 4px 0 0; }
+.mo-next:empty { display: none; }
+.mo-next { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--d-line); }
+.mo-next .o-btn { white-space: normal; text-align: left; }
+
+/* задача */
+.mo-taskform { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+.mo-taskform-h { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.o-badge svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
+.mo-due .o-input { max-width: 240px; }
+.mo-who .o-avatar { margin-left: -8px; }
+.mo-who[aria-pressed="true"] .o-avatar { box-shadow: 0 0 0 2px #fff; }
+.mo-include li { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; }
+.mo-include li > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--d-ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mo-include li > span { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.mo-include .o-source { margin-top: 2px; font-size: 12px; padding: 2px 8px; }
+.o-source svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* план тижня */
+.mo-final { display: grid; gap: 14px; }
+@media (min-width: 900px) { .mo-final { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+.mo-plan { display: flex; flex-direction: column; gap: 6px; }
+.mo-plan li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--d-ground); }
+.mo-plan li.is-new { background: var(--o-ai-soft); }
+.mo-day { flex: none; width: 46px; display: flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 12px; color: var(--d-ink-2); text-transform: capitalize; }
+.mo-day b { font-size: 20px; color: var(--d-ink); }
+.mo-plan-txt { flex: 1; min-width: 0; font-size: 14.5px; }
+.mo-plan .o-actions { margin-top: 10px; }
+.mo-side { display: flex; flex-direction: column; gap: 14px; }
+.mo-tg { background: #dfe9f3; border-radius: var(--o-r); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.mo-tg-msg { position: relative; background: #fff; border-radius: 4px 14px 14px 14px; padding: 10px 12px 22px; font-size: 14px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+.mo-tg-msg > b { color: #2f7fb8; font-size: 13.5px; }
+.mo-tg-msg p { margin: 4px 0 0; }
+.mo-tg-btn { display: block; margin-top: 8px; padding: 7px; border-radius: 8px; background: #eef4fa; color: #2f7fb8; text-align: center; font-weight: 600; font-size: 13.5px; }
+.mo-tg-time { position: absolute; right: 10px; bottom: 4px; font-size: 11.5px; color: #6aa36f; }
+
+/* плавна поява кожного екрана (і в ручному режимі, і в екскурсії) */
+#screen > * { animation: scr-in .35s ease both; }
+#screen > *:nth-child(2) { animation-delay: .05s; } #screen > *:nth-child(3) { animation-delay: .1s; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { #screen > * { animation: none; } }
+
+/* гід екскурсії: у kit .ot-say — flex, і <b> посеред речення чи заголовок фіналу стає окремою колонкою.
+   Текст гіда — звичайний абзац (лише в цьому демо; kit не змінено). */
+body.ot-on .ot-say { display: block; align-self: center; }

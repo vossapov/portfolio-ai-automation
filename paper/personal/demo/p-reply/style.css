@@ -1,0 +1,79 @@
+/* p-reply — відповідь клієнтці у вашому тоні. Лише класи pr-*, поверх kit.css. */
+.pr-view { display: flex; flex-direction: column; gap: 16px; max-width: 780px; width: 100%; }
+.pr-view > h1 { outline: none; }
+.pr-in { animation: pr-in .35s ease both; }
+@keyframes pr-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pr-view svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pr-view .o-btn svg { width: 18px; height: 18px; }
+
+/* лист клієнтки */
+.pr-mail { display: flex; flex-direction: column; gap: 8px; border-left: 4px solid var(--d-bad); }
+.pr-mail-h { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.pr-av { width: 40px; height: 40px; border-radius: 50%; background: var(--o-navy); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.pr-mail-who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pr-mail-who b { font-size: 15px; }
+.pr-mail-who span { font-size: 13px; color: var(--d-ink-3); }
+.pr-mail-h time { font-size: 13px; color: var(--d-ink-3); flex: none; }
+.pr-mail-s { font-weight: 600; margin: 4px 0 0; }
+.pr-mail-b { margin: 0; font-size: 15.5px; line-height: 1.55; }
+
+/* контекст */
+.pr-ctx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pr-ctx li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; opacity: .55; transition: opacity .35s, border-color .35s, transform .35s; transform: translateY(4px); }
+.pr-ctx li.is-got { opacity: 1; transform: none; border-color: var(--o-ai); }
+.pr-ctx-ic { width: 34px; height: 34px; border-radius: 10px; background: var(--o-ai-soft); color: var(--o-ai); display: grid; place-items: center; flex: none; }
+.pr-ctx-ic svg { width: 18px; height: 18px; }
+.pr-ctx-m { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; font-size: 13.5px; color: var(--d-ink-2); }
+.pr-ctx-m b { font-size: 14.5px; color: var(--d-ink); overflow-wrap: anywhere; }
+.pr-ctx-m small { font-size: 12px; color: var(--o-ai); }
+.pr-ctx-st { flex: none; color: var(--d-ok); }
+.pr-ctx-st svg { width: 18px; height: 18px; stroke-width: 3; }
+
+.pr-cmp { animation: pr-in .4s ease both; }
+.pr-cmp .o-h2 { margin: 0 0 12px; font-size: 16px; }
+.pr-walls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pr-wall { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.pr-wall svg { width: 100%; max-width: 150px; height: auto; }
+.pr-wall rect { fill: #f3ede4; stroke: #8a8196; stroke-width: 1.5; }
+.pr-wall line { stroke: #8a8196; stroke-width: 1; }
+.pr-wall.is-new rect { fill: #e9f3ee; stroke: var(--d-ok); }
+.pr-wall.is-new line { stroke: var(--d-ok); }
+.pr-wall figcaption { display: flex; flex-direction: column; font-size: 13px; color: var(--d-ink-2); }
+.pr-wall figcaption b { font-size: 14px; color: var(--d-ink); }
+.pr-cmp-n { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: 14px; color: var(--d-ink-2); }
+.pr-cmp-n svg { margin-top: 3px; color: var(--o-sun); }
+
+/* чернетка */
+.pr-chat .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+.pr-work { display: flex; flex-direction: column; gap: 12px; animation: pr-in .4s ease both; }
+.pr-vars { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pr-var { cursor: pointer; font: inherit; font-size: 14px; }
+.pr-var[aria-pressed="true"] { background: var(--o-navy); color: #fff; border-color: var(--o-navy); }
+.pr-var:focus-visible { outline: 3px solid var(--d-accent-soft); outline-offset: 2px; }
+.pr-len { font-size: 13px; color: var(--d-ink-3); margin-left: auto; }
+.pr-letter { padding: 0; overflow: hidden; transition: opacity .3s; }
+.pr-letter.is-busy { opacity: .45; }
+.pr-letter-row { display: flex; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--d-line); font-size: 14px; min-width: 0; }
+.pr-letter-row span { color: var(--d-ink-3); width: 44px; flex: none; }
+.pr-letter-row b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pr-letter-b { display: flex; flex-direction: column; gap: 6px; padding: 12px 18px 16px; }
+.pr-text { min-height: 260px; line-height: 1.55; font-size: 15px; resize: vertical; }
+.pr-confirm { border-color: var(--o-sun); background: var(--o-cream); animation: pr-in .4s ease both; }
+.pr-confirm p { margin: 0 0 4px; }
+
+/* надіслано */
+.pr-ok { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; font-weight: 600; color: var(--d-ok); background: var(--d-ok-soft); border-radius: 12px; padding: 10px 14px; margin: 0; }
+.pr-ok svg { width: 18px; height: 18px; }
+.pr-final-b { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.pr-next-line { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 14px; color: var(--d-ink-2); }
+.pr-next-line svg { margin-top: 3px; color: var(--o-navy); }
+
+@media (max-width: 600px) {
+  .pr-ctx { grid-template-columns: 1fr; }
+  .pr-chat .o-ai-mark { display: none; }
+  .pr-letter-row { padding: 10px 14px; }
+  .pr-letter-b { padding: 12px 14px 14px; }
+  .pr-text { min-height: 300px; }
+  .pr-view .o-actions .o-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pr-in, .pr-cmp, .pr-work, .pr-confirm { animation: none; } .pr-ctx li, .pr-letter { transition: none; transform: none; } }

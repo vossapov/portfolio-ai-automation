@@ -1,0 +1,12 @@
+@font-face{font-family:"Zakon";src:url("/paper/fonts-ua/Zakon-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Zakon";src:url("/paper/fonts-ua/Zakon-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Zakon";src:url("/paper/fonts-ua/Zakon-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Zakon";src:url("/paper/fonts-ua/Zakon-BoldItalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+/* Zakon (national typeface, 2026; Chekal, Zarechniuk, Rastvortsev, Shevchenko) for headings; body stays Fixel Text (MacPaw, Kyiv) */
+:root{--display:"Zakon","Fixel Text",Georgia,serif}
+.display,.h2,.h3{font-weight:700;letter-spacing:-.005em}
+.display{letter-spacing:-.01em;line-height:1.04}
+/* serif sets wider than Fixel: give the copy column room so each headline line stays whole */
+@media (min-width:1100px){.hero .display{font-size:clamp(44px,3.6vw,52px)}.hero--sheet .hero-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}.hero--sheet .hero-copy{max-width:660px}.hero:not(.hero--sheet) .lede{max-width:470px}}
+.h4,.demos-title,.demo-name{font-weight:700;letter-spacing:0}
+.hero mark,.h2 mark{font-style:italic}

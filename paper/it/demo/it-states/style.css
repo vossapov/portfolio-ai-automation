@@ -1,0 +1,39 @@
+.st-view { display: grid; gap: 16px; animation: st-enter .3s ease both; }
+.st-view [hidden] { display: none; }
+.st-brief { display: grid; gap: 14px; }
+.st-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.st-specs div { border: 1px solid var(--d-line); background: #f5f8fc; padding: 10px; border-radius: 10px; }
+.st-specs dt { font-size: 12px; color: var(--d-ink-2); }
+.st-specs dd { margin: 3px 0 0; font-weight: 600; font-size: 14px; }
+
+.st-review { display: grid; gap: 14px; align-items: start; }
+.st-panel, .st-checks, .st-editor { display: grid; gap: 10px; }
+.st-checks button { justify-self: start; }
+.st-chat .o-ai-bubble { max-width: none; min-width: 0; }
+.st-audit { font-size: 14px; font-weight: 700; color: var(--o-navy); }
+.st-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-card { min-width: 0; display: grid; gap: 5px; padding: 12px; }
+.st-card h2 { font-size: 15px; }
+.st-card code { font-size: 12px; color: var(--d-ink-2); overflow-wrap: anywhere; }
+.st-card svg { display: block; width: 100%; max-width: 220px; margin: 3px auto; }
+.st-metrics { display: flex; gap: 3px 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--d-ink-2); }
+.st-metrics .o-badge { padding-inline: 6px; font-size: 12px; }
+.st-sheet { display: grid; gap: 8px; border: 1px solid var(--d-line); border-radius: 16px; padding: 16px; background: #f5f8fc; }
+.st-sheet .st-grid { margin-top: 4px; }
+.st-download-status:empty { display: none; }
+.st-actions button:focus-visible, .st-panel button:focus-visible { outline: 2px solid var(--o-navy); outline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .st-review { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .st-panel { grid-column: 2; }
+}
+@media (max-width: 680px) {
+  .st-chat .o-ai-mark { display: none; }
+  .st-card { padding: 9px; }
+  .st-card code { font-size: 10px; }
+}
+
+@keyframes st-enter { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .st-view { animation: none; } }
+
+body.ot-on:has(.st-sheet) .stage { padding-bottom: max(210px, calc(var(--ot-guide-h, 0px) + 28px)); }

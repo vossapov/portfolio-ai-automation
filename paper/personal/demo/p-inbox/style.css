@@ -1,0 +1,70 @@
+/* p-inbox — ранковий розбір пошти. Лише класи pi-*, поверх kit.css. */
+.pi-view { display: flex; flex-direction: column; gap: 16px; max-width: 780px; width: 100%; }
+.pi-view > h1, .pi-head h1 { outline: none; }
+.pi-in { animation: pi-in .35s ease both; }
+@keyframes pi-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pi-view .o-badge svg, .pi-done svg, .pi-why svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* листи */
+.pi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pi-list.o-card { padding: 4px 0; }
+.pi-mail { display: flex; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--d-line); min-width: 0; animation: pi-drop .35s ease both; }
+.pi-mail:last-child { border-bottom: 0; }
+@keyframes pi-drop { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.pi-mail.is-urgent .pi-mail-top b::after { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--d-bad); margin-left: 7px; vertical-align: middle; }
+.pi-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 12.5px; font-weight: 700; color: #fff; background: #1f3a5f; }
+.pi-av--lead { background: #6a45e0; }
+.pi-av--bank { background: #2b2b2b; }
+.pi-av--gov { background: #2f6fd6; }
+.pi-av--promo { background: #9aa3b2; }
+.pi-mail-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pi-mail-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.pi-mail-top b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pi-mail-top time { font-size: 13px; color: var(--d-ink-3); flex: none; }
+.pi-mail-subj { font-size: 14.5px; }
+.pi-mail-snip { font-size: 13.5px; color: var(--d-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pi-why { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; color: var(--o-ai); line-height: 1.4; margin-top: 2px; }
+.pi-why svg { margin-top: 2px; }
+
+/* групи */
+.pi-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pi-group { background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r); min-height: 64px; transition: border-color .3s, box-shadow .3s; }
+.pi-group[data-group="urgent"] { grid-column: 1 / -1; border-left: 4px solid var(--d-bad); }
+.pi-group.is-hidden { opacity: .75; background: transparent; border-style: dashed; }
+.pi-group.is-hidden .pi-mail { padding-top: 8px; padding-bottom: 8px; }
+.pi-group-h { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px 6px; font-size: 14px; font-weight: 700; }
+.pi-group .pi-mail { padding: 9px 16px; }
+
+/* дії */
+.pi-acts { display: flex; flex-direction: column; gap: 10px; }
+.pi-act { display: flex; gap: 14px; align-items: center; justify-content: space-between; transition: border-color .25s, background .25s; }
+.pi-act.is-yes { border-color: var(--d-ok); background: #f6fbf7; }
+.pi-act.is-no { opacity: .7; }
+.pi-act-main { min-width: 0; }
+.pi-act-from { font-size: 12.5px; color: var(--d-ink-3); }
+.pi-act .o-h2 { font-size: 16px; margin: 2px 0 4px; }
+.pi-act-text { font-size: 14px; color: var(--d-ink-2); }
+.pi-act-btns { display: flex; gap: 8px; flex: none; align-items: center; }
+.pi-undo { background: none; border: 0; padding: 4px; font: inherit; font-size: 13px; color: var(--d-ink-3); text-decoration: underline; cursor: pointer; }
+.pi-undo:focus-visible { outline: 2px solid var(--o-navy); border-radius: 4px; }
+
+/* план */
+.pi-chat .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+.pi-plan { margin: 10px 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: p; }
+.pi-plan li { display: flex; gap: 10px; background: #fff; border-radius: 10px; padding: 9px 12px; font-size: 14.5px; }
+.pi-plan-t { flex: none; min-width: 58px; font-size: 12.5px; font-weight: 700; color: var(--o-navy); padding-top: 2px; }
+.pi-sub-h { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: var(--d-ink-3); margin-top: 6px; }
+.pi-done { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.pi-done li { display: flex; gap: 6px; align-items: flex-start; }
+.pi-done svg { color: var(--d-ok); margin-top: 3px; }
+
+@media (max-width: 600px) {
+  .pi-groups { grid-template-columns: 1fr; }
+  .pi-act { flex-direction: column; align-items: stretch; }
+  .pi-act-btns .o-btn { flex: 1; }
+  .pi-chat .o-ai-mark { display: none; }
+  .pi-mail { padding: 10px 12px; }
+  .pi-view > .o-actions .o-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pi-in, .pi-mail { animation: none; } .pi-group, .pi-act { transition: none; } }

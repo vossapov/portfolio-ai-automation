@@ -1,0 +1,125 @@
+/* rep-event — мобільний флоу в телефонній рамці. Лише класи ev-*, поверх kit.css. */
+.ev-wrap { display: flex; justify-content: center; }
+.ev-phone { height: 720px; min-height: 0; position: relative; background: #fff; }
+.ev-status { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 4px; font-size: 12.5px; font-weight: 600; color: var(--d-ink); }
+.ev-status-r { display: inline-flex; gap: 3px; align-items: flex-end; }
+.ev-status-r i { width: 4px; background: var(--d-ink); border-radius: 1px; }
+.ev-status-r i:nth-child(1) { height: 5px; } .ev-status-r i:nth-child(2) { height: 8px; } .ev-status-r i:nth-child(3) { height: 11px; }
+.ev-head { padding: 6px 16px 12px; border-bottom: 1px solid var(--d-line); display: flex; flex-direction: column; gap: 10px; }
+.ev-head-who { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--d-ink-2); }
+.ev-head-who b { color: var(--d-ink); }
+.ev-head .o-steps { gap: 4px; }
+.ev-head .o-step { height: 26px; padding: 0 9px; font-size: 12px; }
+.ev-body { flex: 1; overflow-y: auto; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ev-foot { display: flex; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--d-line); background: #fff; }
+.ev-foot .ev-next { flex: 1; }
+.ev-back { width: 44px; padding: 0; flex: none; }
+.ev-q { font-size: 21px; line-height: 1.25; font-weight: 700; outline: none; }
+.ev-hint { color: var(--d-ink-2); font-size: 14.5px; line-height: 1.45; margin-top: -4px; }
+.ev-small { font-size: 13px; color: var(--d-ink-3); }
+.ev-sub { font-size: 16px; font-weight: 700; margin-top: 4px; }
+
+/* захід */
+.ev-pick { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 2px solid var(--o-navy); border-radius: var(--o-r); }
+.ev-pick-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--o-navy); color: #fff; display: grid; place-items: center; margin-top: 1px; }
+.ev-pick-dot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; }
+.ev-pick-main { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--d-ink-2); }
+.ev-pick-main b { font-size: 16.5px; color: var(--d-ink); margin-bottom: 2px; }
+.ev-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-meta svg, .ev-ok svg, .ev-photo-flag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* присутні */
+.ev-count { font-size: 15px; color: var(--d-ink-2); }
+.ev-count b { font-size: 22px; color: var(--o-navy); }
+.ev-quick { display: flex; gap: 8px; }
+.ev-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ev-person {
+  width: 100%; display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+  min-height: 52px; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--d-line-2); background: #fff; cursor: pointer; font: inherit; color: inherit;
+}
+.ev-person.is-on { background: var(--o-cream); border-color: rgba(31, 58, 95, .35); }
+.ev-tick { grid-row: 1 / 3; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--d-line-2); display: grid; place-items: center; color: transparent; }
+.ev-tick svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.ev-person.is-on .ev-tick { background: var(--o-navy); border-color: var(--o-navy); color: #fff; }
+.ev-person-name { font-size: 15px; font-weight: 600; }
+.ev-person-sub { font-size: 12.5px; color: var(--d-ink-3); }
+.ev-person:focus-visible, .ev-switch:focus-visible, .ev-drop:focus-visible { outline: 3px solid var(--d-accent-soft); outline-offset: 1px; border-color: var(--o-navy); }
+
+/* фото */
+.ev-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 38px 16px; border: 2px dashed var(--d-line-2); border-radius: var(--o-r);
+  background: var(--o-sky); color: var(--o-navy); cursor: pointer; font: inherit;
+}
+.ev-drop svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ev-drop b { font-size: 16px; } .ev-drop span { font-size: 13px; color: var(--d-ink-2); }
+.ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ev-photo { margin: 0; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--d-line); background: #fff; animation: ev-in .35s both; }
+.ev-photo:nth-child(2) { animation-delay: .06s; } .ev-photo:nth-child(3) { animation-delay: .12s; } .ev-photo:nth-child(4) { animation-delay: .18s; } .ev-photo:nth-child(5) { animation-delay: .24s; } .ev-photo:nth-child(6) { animation-delay: .3s; }
+.ev-photo svg { display: block; width: 100%; height: auto; }
+.ev-photo figcaption { font-size: 11.5px; line-height: 1.3; padding: 5px 7px 6px; color: var(--d-ink-2); }
+.ev-photo.is-flag { border-color: var(--d-warn); box-shadow: 0 0 0 2px var(--d-warn-soft); }
+.ev-ph-img { position: relative; display: block; overflow: hidden; }
+.ev-photo-flag { position: absolute; top: 5px; right: 5px; display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px 1px 4px; border-radius: 99px; background: var(--d-warn); color: #fff; font-size: 10.5px; font-weight: 600; line-height: 18px; }
+.ev-photo-flag svg { width: 12px !important; height: 12px !important; }
+/* розмита зона обличчя поверх ілюстрації — так виглядатиме фото у звіті й соцмережах */
+.ev-blur { position: absolute; aspect-ratio: 1; border-radius: 50%; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); background: rgba(255, 255, 255, .25); outline: 1.5px dashed rgba(168, 100, 0, .8); outline-offset: 1px; animation: ev-in .4s both; }
+.ev-photo-note { display: block; color: var(--d-warn); font-weight: 600; }
+.ev-chat { display: flex; flex-direction: column; gap: 8px; }
+.ev-chat .o-ai-bubble { font-size: 14px; }
+@keyframes ev-in { from { opacity: 0; transform: scale(.96); } }
+
+/* підсумок */
+.ev-switch {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--d-line-2); background: #fff; cursor: pointer; font: inherit; color: inherit;
+}
+.ev-switch-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ev-switch-txt b { font-size: 14.5px; line-height: 1.3; }
+.ev-switch-txt span { font-size: 12.5px; color: var(--d-ink-2); }
+.ev-switch-ui { flex: none; width: 44px; height: 26px; border-radius: 99px; background: var(--d-line-2); position: relative; transition: background .15s; }
+.ev-switch-ui i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.ev-switch[aria-checked="true"] .ev-switch-ui { background: var(--d-ok); }
+.ev-switch[aria-checked="true"] .ev-switch-ui i { transform: translateX(18px); }
+.ev-switch[aria-checked="true"] { background: var(--o-cream); }
+.ev-note { margin-top: 4px; }
+.ev-voice { align-self: flex-start; }
+.ev-mic { width: 10px; height: 10px; border-radius: 50%; background: var(--d-bad); }
+.ev-voice.is-rec .ev-mic { animation: ev-pulse .8s infinite; }
+@keyframes ev-pulse { 50% { box-shadow: 0 0 0 6px rgba(194, 59, 59, .2); } }
+
+/* готово */
+.ev-done-head { display: flex; gap: 12px; align-items: center; }
+.ev-done-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--d-ok); color: #fff; display: grid; place-items: center; }
+.ev-done-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.ev-done-head .ev-hint { margin-top: 2px; }
+.ev-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ev-stats div { background: var(--o-sky); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ev-stats b { font-size: 22px; color: var(--o-navy); line-height: 1.1; }
+.ev-stats span { font-size: 11.5px; color: var(--d-ink-2); line-height: 1.25; margin-top: 2px; }
+.ev-report { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ev-report li { border: 1px solid var(--d-line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.ev-report .o-ai-mark { display: none; }
+.ev-report .o-ai-bubble { max-width: none; }
+.ev-ok { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; color: var(--d-ok); background: var(--d-ok-soft); border-radius: 10px; padding: 8px 10px; }
+.ev-ok svg { margin-top: 2px; flex: none; }
+
+@media (max-width: 600px) {
+  .ev-phone { height: auto; }
+  .ev-status { display: none; }
+  .ev-body { overflow: visible; }
+  .ev-foot { position: sticky; bottom: 0; z-index: 4; }
+}
+@media (prefers-reduced-motion: reduce) { .ev-photo { animation: none; } .ev-voice.is-rec .ev-mic { animation: none; } }
+
+
+/* перехід між екранами (і в ручному режимі, і в екскурсії) */
+.ev-body.is-enter > * { animation: ev-rise .38s cubic-bezier(.22, 1, .36, 1) both; }
+.ev-body.is-enter > *:nth-child(2) { animation-delay: .04s; } .ev-body.is-enter > *:nth-child(3) { animation-delay: .08s; } .ev-body.is-enter > *:nth-child(n+4) { animation-delay: .12s; }
+@keyframes ev-rise { from { opacity: 0; transform: translateY(8px); } }
+.ev-person, .ev-tick { transition: background .2s, border-color .2s, color .2s; }
+/* під час екскурсії гід-панель знизу: кнопки телефона не прилипають під неї */
+body.ot-on .ev-foot { position: static; }
+@media (prefers-reduced-motion: reduce) { .ev-body.is-enter > * { animation: none; } }
+/* kit/tour.css робить .ot-say flex-контейнером: <b> у тексті кроку й заголовок фіналу стають окремими колонками.
+   Локально — звичайний абзац (правило варто перенести в kit). */
+body.ot-on .ot-say { display: block; align-self: center; }

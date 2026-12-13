@@ -1,0 +1,154 @@
+/* biz-promo — «Акція з одного опису». Лише класи bp-*, поверх kit.css. */
+.bp-view { display: flex; flex-direction: column; gap: 16px; max-width: 880px; width: 100%; }
+.bp-view > * { animation: bp-rise .38s cubic-bezier(.22, 1, .36, 1) both; }
+.bp-view > *:nth-child(2) { animation-delay: .04s; }
+.bp-view > *:nth-child(3) { animation-delay: .08s; }
+.bp-view > *:nth-child(n+4) { animation-delay: .12s; }
+@keyframes bp-rise { from { opacity: 0; transform: translateY(8px); } }
+
+.bp-head h1 { outline: none; }
+.bp-head .o-lead { margin-top: 4px; }
+.bp-sub { font-size: 13px; color: var(--d-ink-3); }
+
+/* екран 1: опис одним реченням */
+.bp-idea-card { display: flex; flex-direction: column; gap: 14px; }
+.bp-idea-ta { min-height: 88px; font-size: 16px; }
+.bp-brand-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 10px; border-top: 1px solid var(--d-line); font-size: 13px; color: var(--d-ink-2); }
+.bp-swatches { display: inline-flex; align-items: center; gap: 5px; }
+.bp-swatches i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .14); display: inline-block; }
+
+/* екран 2: розпізнана акція */
+.bp-chat { display: flex; flex-direction: column; gap: 10px; }
+.bp-summary { display: flex; flex-direction: column; gap: 14px; }
+.bp-prod-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--d-line); }
+.bp-prod-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bp-prod-sku { font-size: 12.5px; font-weight: 700; color: var(--o-navy); letter-spacing: .03em; }
+.bp-prod-name { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.bp-price-box { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.bp-price-new { font-size: 26px; font-weight: 800; color: #c8102e; }
+.bp-price-old { font-size: 15px; color: var(--d-ink-3); text-decoration: line-through; }
+.bp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.bp-fact { background: var(--d-ground); border: 1px solid var(--d-line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.bp-fact span { font-size: 12px; color: var(--d-ink-3); }
+.bp-fact b { font-size: 14.5px; color: var(--d-ink); }
+.bp-ch-label { font-size: 13px; font-weight: 600; color: var(--d-ink-2); margin-bottom: 6px; display: block; }
+
+/* екран 3: набір макетів + правка словами */
+.bp-studio { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 18px; align-items: start; }
+.bp-stage-col { display: flex; flex-direction: column; gap: 12px; }
+.bp-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bp-tab {
+  min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--d-line-2);
+  background: #fff; color: var(--d-ink); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.bp-tab[aria-pressed="true"] { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+.bp-tab:focus-visible { outline: 3px solid var(--d-accent-soft); outline-offset: 2px; }
+
+.bp-canvas-wrap {
+  background: #eceef3; border: 1px solid var(--d-line); border-radius: 16px; padding: 16px;
+  display: flex; justify-content: center; align-items: center; min-height: 340px;
+}
+
+/* фірмові макети «Каштана» (адаптивні, без переповнення) */
+.bp-art {
+  width: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 28px -12px rgba(29, 29, 31, .35);
+  background: #f6f3ee; color: #1d1d1f; display: flex; flex-direction: column; position: relative;
+  transition: box-shadow .3s ease;
+}
+.bp-art.is-flash { animation: bp-flash .75s ease; }
+@keyframes bp-flash { 0% { box-shadow: 0 0 0 0 rgba(255, 180, 0, .8); } 100% { box-shadow: 0 10px 28px -12px rgba(29, 29, 31, .35); } }
+
+.bp-art--post { max-width: 380px; aspect-ratio: 1 / 1; }
+.bp-art--story { max-width: 245px; aspect-ratio: 9 / 16; }
+.bp-art--a4 { max-width: 310px; aspect-ratio: 210 / 297; }
+
+.bp-art-top {
+  background: #c8102e; color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.bp-art-brand { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 13px; letter-spacing: .02em; }
+.bp-art-logo {
+  width: 24px; height: 24px; border-radius: 6px; background: #ffb400; color: #1d1d1f;
+  display: grid; place-items: center; font-weight: 900; font-size: 13px; flex: none;
+}
+.bp-art-dates { font-size: 11px; font-weight: 600; background: rgba(29, 29, 31, .28); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+.bp-art-body { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: radial-gradient(circle at 86% 18%, rgba(255, 180, 0, .24), transparent 52%), #f6f3ee; }
+.bp-art-kicker { display: inline-flex; align-self: flex-start; background: #ffb400; color: #1d1d1f; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; letter-spacing: .02em; }
+.bp-art-title { font-size: 19px; font-weight: 800; line-height: 1.15; color: #1d1d1f; }
+.bp-art--story .bp-art-title { font-size: 17px; }
+.bp-art-prod { font-size: 12.5px; color: #454340; line-height: 1.35; }
+
+.bp-art-visual { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0; }
+.bp-art-can { width: 68px; height: 68px; flex: none; }
+.bp-art--story .bp-art-can { width: 62px; height: 62px; }
+
+.bp-art-price {
+  background: #1d1d1f; color: #fff; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column;
+  align-items: flex-start; gap: 2px; flex: 1; min-width: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), padding .3s ease, background .3s ease;
+}
+.bp-art-price-old { font-size: 12px; color: #b5b5be; text-decoration: line-through; line-height: 1.1; }
+.bp-art-price-new { font-size: 28px; font-weight: 900; color: #ffb400; line-height: 1.05; transition: font-size .35s cubic-bezier(.22, 1, .36, 1); white-space: nowrap; }
+.bp-art-price-save { font-size: 11px; font-weight: 700; color: #fff; background: #c8102e; padding: 2px 7px; border-radius: 999px; margin-top: 2px; }
+
+.bp-art.is-big-price .bp-art-price { background: #c8102e; padding: 12px 14px; box-shadow: 0 8px 20px -10px rgba(200, 16, 46, .7); }
+.bp-art.is-big-price .bp-art-price-old { color: rgba(255, 255, 255, .82); font-size: 13px; }
+.bp-art.is-big-price .bp-art-price-new { font-size: 38px; color: #fff; letter-spacing: -.02em; }
+.bp-art.is-big-price .bp-art-price-save { background: #ffb400; color: #1d1d1f; }
+.bp-art--story.is-big-price .bp-art-price-new { font-size: 32px; }
+
+.bp-art-bonus {
+  display: flex; align-items: center; gap: 7px; background: #fff; border: 1.5px solid #ffb400; border-radius: 9px;
+  padding: 6px 10px; font-size: 12px; font-weight: 700; color: #1d1d1f;
+}
+.bp-art-bonus-dot { width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(#c8102e, #ffb400, #2f7d6d, #2d5b94, #c8102e); flex: none; }
+
+.bp-art-foot {
+  background: #1d1d1f; color: rgba(255, 255, 255, .88); padding: 8px 14px; font-size: 10.5px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.bp-art-demo { opacity: .62; font-size: 9.5px; }
+
+/* права колонка: правка словами + текст допису + перевірка */
+.bp-side-col { display: flex; flex-direction: column; gap: 12px; }
+.bp-cmd-card { display: flex; flex-direction: column; gap: 10px; }
+.bp-cmd-row { display: flex; gap: 8px; }
+.bp-cmd-row .o-input { flex: 1; min-width: 0; }
+.bp-cmd-log { display: flex; flex-direction: column; gap: 8px; }
+.bp-cmd-log .o-ai-bubble { font-size: 14px; }
+.bp-post-box { background: var(--d-ground); border: 1px solid var(--d-line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; color: var(--d-ink); }
+.bp-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.bp-checks li { display: flex; align-items: flex-start; gap: 7px; color: var(--d-ink-2); }
+.bp-checks svg { width: 16px; height: 16px; flex: none; margin-top: 2px; fill: none; stroke: var(--d-ok); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* екран 4: готово */
+.bp-done-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bp-file-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.bp-mini-wrap { background: #eceef3; border-radius: 10px; padding: 10px; display: flex; justify-content: center; align-items: center; min-height: 168px; }
+.bp-mini-wrap canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 168px; border-radius: 4px; }
+.bp-file-meta { display: flex; flex-direction: column; gap: 2px; }
+.bp-file-meta b { font-size: 14.5px; }
+.bp-file-meta span { font-size: 12.5px; color: var(--d-ink-3); }
+
+@media (max-width: 760px) {
+  .bp-studio { grid-template-columns: 1fr; }
+  .bp-done-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .bp-cmd-row { flex-direction: column; }
+  .bp-actions .o-btn { width: 100%; }
+  .bp-canvas-wrap { padding: 12px; min-height: 290px; }
+  .bp-art--a4 { max-width: 270px; }
+  .bp-art--a4 .bp-art-foot { gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-view > *, .bp-art.is-flash { animation: none; }
+  .bp-art-price, .bp-art-price-new { transition: none; }
+}
+
+.bp-demo.ot-on .d-toast:not(.error) { visibility: hidden; }
+
+@media (max-width: 600px) {
+  #bpSteps { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}

@@ -1,0 +1,85 @@
+/* p-offer — Комерційна пропозиція з шаблону. Лише класи po-*, поверх kit.css. */
+.po-view { display: flex; flex-direction: column; gap: 16px; max-width: 760px; width: 100%; animation: po-in .28s ease-out both; }
+.po-view > h1 { outline: none; }
+.po-view .o-badge svg, .po-meta svg, .po-okline svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.po-sub { font-size: 13px; color: var(--d-ink-2); }
+
+@keyframes po-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes po-pop { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+
+/* лист-запит */
+.po-mail { display: flex; flex-direction: column; gap: 10px; }
+.po-mail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.po-mail-from { display: flex; flex-direction: column; gap: 2px; }
+.po-mail-from b { font-size: 15.5px; }
+.po-mail-subj { font-size: 15px; font-weight: 600; color: var(--o-navy); }
+.po-mail-body { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--o-cream); font-size: 15px; line-height: 1.5; color: var(--d-ink); }
+.po-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.po-chat { display: flex; flex-direction: column; gap: 10px; }
+.po-chat .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+
+/* вибір обсягу */
+.po-group { display: flex; flex-direction: column; gap: 10px; }
+.po-group-title { font-size: 14px; font-weight: 600; color: var(--d-ink); }
+.po-group [data-addon] svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.po-scope-grid { display: grid; gap: 10px; }
+@media (min-width: 640px) { .po-scope-grid { grid-template-columns: 1fr 1fr; } }
+.po-scope-btn {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 14px 16px; border-radius: var(--o-r);
+  border: 1.5px solid var(--d-line-2); background: #fff; cursor: pointer; font: inherit; color: inherit;
+  transition: border-color .18s, box-shadow .18s, background .18s, transform .18s;
+}
+.po-scope-btn:hover { border-color: var(--o-navy); background: var(--o-sky); }
+.po-scope-btn:focus-visible { outline: 2px solid var(--o-navy); outline-offset: 2px; }
+.po-scope-btn[aria-pressed="true"] { border-color: var(--o-navy); background: var(--o-cream); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.po-scope-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.po-scope-top b { font-size: 15.5px; }
+.po-scope-rate { font-size: 13.5px; font-weight: 600; color: var(--o-navy); white-space: nowrap; }
+.po-scope-desc { font-size: 13.5px; color: var(--d-ink-2); line-height: 1.4; }
+.po-scope-total { font-size: 14px; font-weight: 700; color: var(--d-ink); margin-top: 2px; }
+
+.po-calc { background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.po-calc-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; }
+.po-calc-row.is-sum { border-top: 1px solid var(--d-line); padding-top: 10px; font-size: 16px; font-weight: 700; color: var(--o-navy); }
+.po-calc-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* чернетка КП */
+.po-sections { display: flex; flex-direction: column; gap: 10px; }
+.po-sec { background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; animation: po-pop .25s ease-out both; }
+.po-sec-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.po-sec-h h2 { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--o-navy); }
+.po-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 14.5px; line-height: 1.45; }
+.po-edit { background: #fff1c2; border-radius: 4px; padding: 2px 5px; font-weight: 500; }
+.po-note-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.po-okline { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--d-ok); font-weight: 600; }
+.po-table { font-size: 14px; }
+.po-table td:last-child, .po-table th:last-child { text-align: right; white-space: nowrap; }
+
+/* фінальний папір */
+.po-paper { background: #fff; border: 1px solid var(--d-line); border-radius: 6px; box-shadow: var(--o-shadow); padding: 26px 28px; max-width: 580px; display: flex; flex-direction: column; gap: 12px; }
+.po-paper-mark { font-size: 11.5px; color: var(--d-ink-3); margin: 0; }
+.po-paper-t { font-size: 20px; font-weight: 700; line-height: 1.25; margin: 0; color: var(--o-navy); }
+.po-paper-s { font-size: 14px; color: var(--d-ink-2); margin: 0; }
+.po-paper-sum { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--o-cream); font-size: 14.5px; font-weight: 600; color: var(--d-ink); }
+.po-paper-toc { margin: 0; padding: 0; list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 5px; }
+.po-paper-toc li { position: relative; padding-left: 14px; }
+.po-paper-toc li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--o-sun); }
+.po-paper-sign { font-size: 13.5px; color: var(--d-ink-2); border-top: 1px solid var(--d-line); padding-top: 10px; margin: 0; }
+
+@media (max-width: 600px) {
+  #poSteps { flex-wrap: wrap; }
+  .po-chat .o-ai-mark { display: none; }
+  .po-paper { padding: 18px 16px; }
+  .po-view .o-actions .o-btn { width: 100%; }
+  .po-sec-h { flex-wrap: wrap; }
+  .po-table th, .po-table td { padding: 6px 5px; }
+  .po-table td { font-size: 13px; }
+  .po-table th:nth-child(2) { min-width: 65px; }
+  .po-table td:last-child { white-space: normal; }
+  .po-calc-row.is-sum { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po-view, .po-sec { animation: none; }
+  .po-scope-btn, .po-calc { transition: none; }
+}

@@ -1,0 +1,178 @@
+/* mk-announce — стилі лише цього демо (поверх kit.css). Макети афіші й сторіз мають справжній розмір
+   у px і зменшуються в прев'ю через transform: scale, тому всі розміри в .mkp/.mks — «друкарські». */
+@font-face { font-family: "Fixel Display"; src: url("/next/assets/fonts/FixelDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fixel Display"; src: url("/next/assets/fonts/FixelDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.mk-head { display: grid; gap: 6px; }
+.mk-head h1:focus { outline: none; }
+.mk-actions { margin-top: 6px; }
+
+/* ───── варіанти-відповіді ───── */
+.mk-opts { display: grid; gap: 10px; max-width: 640px; }
+.mk-opt {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; min-height: 60px;
+  border: 1px solid var(--d-line-2); border-radius: 14px; background: #fff; color: inherit; font: inherit; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.mk-opt:hover { border-color: var(--o-navy-2); }
+.mk-opt:focus-visible { outline: 3px solid var(--o-navy-2); outline-offset: 2px; }
+.mk-opt[aria-pressed="true"] { border-color: var(--o-navy); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.mk-opt-dot {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--d-line-2); display: grid; place-items: center; color: #fff;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.mk-opt-dot svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .16s ease; }
+.mk-opt[aria-pressed="true"] .mk-opt-dot { background: var(--o-navy); border-color: var(--o-navy); }
+.mk-opt[aria-pressed="true"] .mk-opt-dot svg { opacity: 1; }
+.mk-opt-t { min-width: 0; flex: 1; }
+.mk-opt-t b { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.3; }
+.mk-opt-t span { display: block; margin-top: 4px; font-size: 14px; color: var(--d-ink-2); line-height: 1.45; }
+.mk-opt-pre { flex: none; background: #fff; border: 1px solid rgba(242, 140, 56, .45); color: #9a5414; }
+@media (max-width: 480px) { .mk-opt { padding: 14px; gap: 12px; } .mk-opt-pre { display: none; } }
+
+/* ───── екран набору ───── */
+.mk-chat { display: grid; gap: 10px; }
+/* kit.css не задає розмір іконки в .o-source — без цього SVG розтягується на всю ширину */
+.mk-chat .o-source svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mk-kit { display: grid; gap: 20px; }
+.mk-kit[hidden], #mkKitActions[hidden] { display: none; }
+.mk-edit { display: grid; gap: 14px; min-width: 0; }
+.mk-sub-ta { min-height: 72px; }
+.mk-post-ta { min-height: 260px; font-size: 14.5px; }
+.mk-view { min-width: 0; order: -1; }
+@media (min-width: 900px) {
+  .mk-kit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .mk-view { order: 0; position: sticky; top: calc(var(--stage-bar-h, 68px) + 76px); }
+}
+.mk-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #e9ebf1; width: fit-content; max-width: 100%; margin: 0 auto 12px; }
+.mk-tab {
+  border: 0; background: transparent; min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600;
+  color: var(--d-ink-2); cursor: pointer; white-space: nowrap; transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.mk-tab[aria-pressed="true"] { background: #fff; color: var(--o-navy); box-shadow: 0 1px 3px rgba(23, 34, 51, .14); }
+.mk-tab:focus-visible { outline: 3px solid var(--o-navy-2); outline-offset: 1px; }
+@media (max-width: 400px) { .mk-tab { padding: 0 10px; font-size: 13.5px; } }
+.mk-stagebox { display: flex; justify-content: center; padding: 20px; border-radius: 16px; background: #e9ebf1; }
+.mk-stagebox > .mk-pv--poster { max-width: 360px; }
+.mk-stagebox > .mk-pv--story { max-width: 260px; }
+.mk-live-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; text-align: center; }
+.mk-live-note svg, .mk-check-src svg { width: 14px; height: 14px; flex: none; fill: none; stroke: var(--o-ai); stroke-width: 2; stroke-linejoin: round; }
+
+/* зменшене прев'ю макета */
+.mk-pv { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(23, 34, 51, .1), 0 12px 30px -14px rgba(23, 34, 51, .35); }
+.mk-pv-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.mk-pv.is-flash { animation: mk-flash .6s ease-out; }
+@keyframes mk-flash { 0% { box-shadow: 0 0 0 4px rgba(242, 140, 56, .7); } 100% { box-shadow: 0 1px 2px rgba(23, 34, 51, .1), 0 12px 30px -14px rgba(23, 34, 51, .35); } }
+@media (prefers-reduced-motion: reduce) { .mk-pv.is-flash { animation: none; } }
+
+/* перевірки */
+.mk-checks-card { padding: 14px 16px 6px; }
+.mk-checks { list-style: none; margin: 6px 0 0; padding: 0; }
+.mk-check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--d-line); }
+.mk-check:first-child { border-top: 0; }
+.mk-check-i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.mk-check-i svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mk-check.is-ok .mk-check-i { background: var(--d-ok-soft); color: var(--d-ok); }
+.mk-check.is-warn .mk-check-i { background: var(--d-warn-soft); color: var(--d-warn); }
+.mk-check b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.mk-check.is-warn b { color: var(--d-warn); }
+.mk-check p { margin: 2px 0 0; font-size: 13.5px; color: var(--d-ink-2); line-height: 1.45; }
+.mk-check-src { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--o-ai); }
+.mk-check .o-btn { margin-top: 8px; }
+
+/* макет допису */
+.mk-post { width: 100%; max-width: 400px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--o-shadow); }
+.mk-post-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.mk-post-head b { display: block; font-size: 14px; }
+.mk-post-head span { display: block; font-size: 12px; color: var(--d-ink-3); }
+.mk-post-img { display: flex; justify-content: center; padding: 16px; background: #f1f2f6; }
+.mk-post-img .mk-pv { max-width: 220px; }
+.mk-post-text { padding: 12px 14px 16px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* ───── готово ───── */
+.mk-done { display: grid; gap: 14px; }
+@media (min-width: 900px) { .mk-done { grid-template-columns: 1fr 1fr; } .mk-file--post { grid-column: 1 / -1; } }
+.mk-file { display: flex; gap: 18px; align-items: center; }
+.mk-file-pv { flex: none; width: 140px; }
+.mk-file-pv--story { width: 112px; }
+.mk-file-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.mk-file-t b { font-size: 16.5px; }
+.mk-file-t > span { font-size: 13.5px; color: var(--d-ink-2); }
+.mk-file-t .o-btn { margin-top: 10px; align-self: flex-start; }
+.mk-post-pre {
+  margin: 8px 0 0; padding: 12px 14px; border-radius: 10px; background: #f6f7fa; font: inherit; font-size: 14px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto;
+}
+@media (max-width: 480px) {
+  .mk-file { align-items: flex-start; gap: 14px; }
+  .mk-file-pv { width: 96px; } .mk-file-pv--story { width: 84px; }
+  .mk-file-t .o-btn { align-self: stretch; padding: 0 12px; }
+}
+
+.mk-export-host { position: fixed; left: -12000px; top: 0; pointer-events: none; }
+
+/* ═════ логотипи ═════ */
+.mk-logo { display: inline-flex; align-items: center; gap: calc(var(--h) * .22); height: var(--h); }
+.mk-logo svg { width: var(--h); height: var(--h); flex: none; }
+.mk-logo-t { display: flex; flex-direction: column; line-height: 1; font-family: "Fixel Display", "Fixel Text", sans-serif; }
+.mk-logo-t b { font-size: calc(var(--h) * .4); font-weight: 700; color: #1f3a5f; }
+.mk-logo-t span { margin-top: calc(var(--h) * .06); font-size: calc(var(--h) * .27); font-weight: 600; color: #5b6b7d; }
+.mk-logo--donor .mk-logo-t b { color: #2f7d6d; }
+.mkp-logos { display: inline-flex; align-items: center; gap: 30px; }
+.mkp-sep { display: block; width: 2px; height: 64px; background: rgba(23, 34, 51, .18); }
+
+/* ═════ афіша A3 (1123 × 1587) ═════ */
+.mkp {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff6e8; color: #172233;
+  font-family: "Fixel Display", "Fixel Text", sans-serif;
+}
+.mkp-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 48px 72px 32px; }
+.mkp-demo { font-family: "Fixel Text", sans-serif; font-size: 19px; font-weight: 500; color: #8a8f9c; }
+.mkp-art { margin: 0 72px; height: 520px; border-radius: 40px; overflow: hidden; flex: none; }
+.mk-art { display: block; width: 100%; height: 100%; }
+.mkp-body { flex: 1; display: flex; flex-direction: column; padding: 48px 72px 0; min-height: 0; }
+.mkp-tag { align-self: flex-start; padding: 12px 26px; border-radius: 999px; background: #f28c38; color: #1b1208; font-size: 28px; font-weight: 700; }
+.mkp-h { margin: 28px 0 0; font-weight: 700; line-height: 1.04; letter-spacing: -.02em; color: #1f3a5f; overflow-wrap: break-word; }
+.mkp-sub { margin: 24px 0 0; max-width: 920px; font-family: "Fixel Text", sans-serif; font-size: 38px; font-weight: 500; line-height: 1.3; color: #3a4658; overflow-wrap: break-word; }
+.mkp-info {
+  margin-top: auto; display: grid; grid-template-columns: 1fr 1.15fr; column-gap: 40px; row-gap: 10px;
+  align-items: baseline; padding-top: 36px; border-top: 3px solid #1f3a5f;
+}
+.mkp-info b { display: block; font-size: 58px; font-weight: 700; line-height: 1.06; color: #1f3a5f; }
+.mkp-info span { display: block; font-family: "Fixel Text", sans-serif; font-size: 28px; line-height: 1.25; color: #3a4658; }
+.mkp-cta { margin: 28px 0 40px; font-size: 36px; font-weight: 700; color: #b5591a; }
+.mkp-foot { flex: none; padding: 34px 72px; background: #1f3a5f; color: #fff; text-align: center; font-size: 31px; font-weight: 600; }
+.mkp-foot--org { background: #172233; }
+
+/* ═════ сторіз 9:16 (1080 × 1920) ═════ */
+.mks {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; background: #1f3a5f; color: #fff6e8;
+  font-family: "Fixel Display", "Fixel Text", sans-serif;
+}
+.mks-art { height: 720px; flex: none; }
+.mks-body { display: flex; flex-direction: column; padding: 30px 90px 0; }
+.mks-tag { align-self: flex-start; padding: 12px 28px; border-radius: 999px; background: #f28c38; color: #1b1208; font-size: 32px; font-weight: 700; }
+.mks-h { margin: 28px 0 0; font-weight: 700; line-height: 1.04; letter-spacing: -.02em; color: #fff6e8; overflow-wrap: break-word; }
+.mks-sub { margin: 22px 0 0; font-family: "Fixel Text", sans-serif; font-size: 44px; font-weight: 500; line-height: 1.3; color: #cfe3f2; overflow-wrap: break-word; }
+.mks-date { margin-top: 36px; padding: 26px 36px; border-radius: 32px; background: #fff6e8; color: #1f3a5f; }
+.mks-date b { display: block; font-size: 72px; font-weight: 700; line-height: 1.05; }
+.mks-date span { display: block; margin-top: 6px; font-family: "Fixel Text", sans-serif; font-size: 32px; color: #3a4658; }
+.mks-cta { margin-top: 30px; padding: 28px 36px; border-radius: 999px; background: #f28c38; color: #1b1208; font-size: 40px; font-weight: 700; text-align: center; }
+.mks-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 36px 90px 40px; background: #fff; color: #172233; }
+.mks-foot p { margin: 0; font-family: "Fixel Text", sans-serif; font-size: 29px; font-weight: 600; color: #1f3a5f; }
+.mks-demo { font-family: "Fixel Text", sans-serif; font-size: 20px; font-weight: 500; color: #8a8f9c; }
+
+/* ═════ плавні переходи екранів і карток ═════ */
+@keyframes mk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes mk-fade { from { opacity: 0; } to { opacity: 1; } }
+.mk-head, .mk-opts, .mk-actions, .mk-done { animation: mk-rise .28s cubic-bezier(.22, 1, .36, 1); }
+.mk-chat .o-ai { animation: mk-rise .26s cubic-bezier(.22, 1, .36, 1); }
+.mk-kit:not([hidden]), #mkKitActions:not([hidden]) { animation: mk-fade .3s ease-out; }
+#mkView > * { animation: mk-fade .24s ease-out; }
+@media (max-width: 640px) {
+  body.ot-intro-on .demo-frame { min-height: max(780px, calc(100vh - var(--stage-bar-h, 60px) - 24px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-head, .mk-opts, .mk-actions, .mk-done, .mk-chat .o-ai, .mk-kit:not([hidden]), #mkKitActions:not([hidden]), #mkView > * { animation: none; }
+  .mk-opt, .mk-opt-dot, .mk-opt-dot svg, .mk-tab { transition: none; }
+}

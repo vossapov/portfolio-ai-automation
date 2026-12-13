@@ -1,0 +1,31 @@
+/* Stop-motion loops over the paper scenes (Flow clips, first frame = last frame = the still).
+   sab.js plays them only while visible and fades them in on «playing»; reduced motion hides them (sab.css).
+   The clip's navy is re-rendered by the video model and differs slightly from the page ground, so the hero clip
+   fades out at its left and top edges instead of ending on a hard tone seam. */
+.hero-video {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 10%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, #000 10%);
+  mask-composite: intersect;
+}
+
+/* The still's baked-in navy sits ~3 levels below the page ground (grain included), so a hard image edge reads as a
+   vertical seam left of the copy. Fade the still and its clip into the ground on every side that is not a viewport edge. */
+@media (min-width: 1101px) {
+  .hero-img, .hero-video {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 24%), linear-gradient(180deg, transparent 0, #000 14%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 1100px) {
+  .hero-img, .hero-video {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  }
+}
+/* …and pull the hero ground down to the stills' own navy (measured through the grain: sab −2/−2/−1, it/personal ≈ −4/−2/−2),
+   so what remains under the fade is a sub-level difference. */
+.hero { background-color: rgb(24, 36, 51); }
+.hero.hero--paper { background-color: rgb(22, 37, 52); }

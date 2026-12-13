@@ -1,0 +1,59 @@
+/* Приймання поставки поверх спільної сцени. */
+.bi-view { display: grid; gap: 16px; width: 100%; max-width: 780px; min-width: 0; animation: bi-in .24s ease-out both; }
+.bi-head { display: grid; gap: 6px; }
+.bi-intake { display: grid; grid-template-columns: minmax(0, 328px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.bi-phone { min-height: 0; }
+.bi-camera { display: grid; gap: 14px; padding: 16px; background: linear-gradient(150deg, #344860, #233349); color: white; }
+.bi-camera-label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.bi-camera-label svg, .bi-file > svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.bi-camera-sheet { display: grid; gap: 3px; width: min(100%, 205px); margin: 5px auto; padding: 12px 15px; color: #172233; background: #fff9ef; border-radius: 2px; box-shadow: 0 6px 18px #17223388; outline: 1px dashed #cbd6ef; outline-offset: 5px; font-size: 12px; }
+.bi-camera-sheet > b { font-size: 18px; }
+.bi-camera-sheet ul { list-style: none; padding: 0; margin: 5px 0 0; }
+.bi-camera-sheet li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d6d4ce; padding-top: 3px; }
+.bi-camera .bi-action { width: 100%; background: white; color: var(--o-navy); }
+.bi-camera .bi-action:hover { background: var(--o-sky); }
+.bi-intake-note { display: grid; justify-items: start; gap: 6px; }
+.bi-intake-note .o-badge { margin-top: 4px; }
+.bi-chat, .bi-file > div { min-width: 0; }
+.bi-table { table-layout: fixed; }
+.bi-table th:first-child { width: 50%; }
+.bi-table th, .bi-table td { padding: 8px 5px; }
+.bi-table th[scope="row"] { color: var(--d-ink); font-size: 14px; }
+.bi-table th[scope="row"] span { color: var(--d-ink-2); font-size: 12px; font-weight: 400; }
+.bi-table th:not(:first-child), .bi-table td { text-align: right; }
+.bi-differences, .bi-files { display: grid; gap: 10px; }
+.bi-differences { grid-template-columns: repeat(2, minmax(0, 1fr)); animation: bi-in .28s ease-out both; }
+.bi-difference { display: grid; justify-items: start; gap: 5px; }
+.bi-difference p { font-size: 14px; color: var(--d-ink-2); }
+.bi-claim .bi-to { font-size: 13px; color: var(--d-ink-2); }
+.bi-claim h2 { margin: 4px 0 8px; }
+.bi-file { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.bi-file > svg { color: var(--o-navy); }
+.bi-file .bi-action { margin-left: auto; }
+.bi-view [hidden] { display: none; }
+.ot-on .bi-manual { display: none; }
+
+@keyframes bi-in { from { opacity: 0; transform: translateY(7px); } }
+
+@media (max-width: 640px) {
+  .bi-intake, .bi-differences { grid-template-columns: 1fr; }
+  .bi-camera { border-radius: 14px; }
+  .bi-view { gap: 12px; }
+  #screen [data-steps] { flex-wrap: wrap; gap: 4px; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  #screen [data-steps] > span { padding-inline: 5px; gap: 3px; font-size: 12px; }
+  #screen [data-steps] svg { width: 11px; height: 11px; }
+  .bi-view .bi-action { width: 100%; }
+  .bi-files .bi-file { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding: 11px 12px; }
+  .bi-files .bi-action { grid-column: 1 / -1; margin: 0; }
+  .bi-table th, .bi-table td { padding-inline: 3px; }
+  .bi-table thead th { overflow-wrap: anywhere; }
+  .bi-chat .o-ai { gap: 0; }
+  .bi-chat .o-ai-mark { display: none; }
+  .bi-chat .o-ai-bubble { min-width: 0; padding: 10px; }
+  .ot-guide.is-final .ot-acts { display: grid; grid-template-columns: 1fr 1fr; }
+  .ot-guide.is-final .ot-acts .ot-btn { min-height: 42px; padding-inline: 8px; font-size: 14px; }
+  .ot-guide.is-final .ot-acts a { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bi-view, .bi-differences { animation: none; }
+}

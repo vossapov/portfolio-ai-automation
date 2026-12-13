@@ -1,0 +1,37 @@
+/* /paper/ (головна) — лише доповнення до еталона /sab-paper/ (sab.css + paper.css + demos.css). Нового стилю немає:
+   hero з паперовим аркушем 3:2, чотири блоки напрямів у розкладці «історій» еталона, ряди демо по 2 картки. */
+
+/* hero: copy left, the 3:2 collage as a torn sheet on the right (art has its own ground, so it is framed, not feathered) */
+.hero--sheet .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.hero--sheet .hero-copy { max-width: 600px; }
+.hero--sheet { padding-bottom: clamp(72px, 7vw, 104px); }
+.hero-sheet { margin: 0; position: relative; z-index: 2; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .25)) drop-shadow(0 26px 30px rgba(0, 0, 0, .35)); }
+.hero-sheet-art { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--navy-2) var(--grain); clip-path: var(--cut-art); transform: rotate(.9deg); }
+.hero-sheet-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-sheet-art.is-missing img { display: none; }
+.hero-sheet-art.is-missing::after { content: attr(data-missing); position: absolute; inset: 0; display: grid; place-items: center; color: #AEB8C2; font-size: 15px; }
+.hero-kicker { margin: 0 0 14px; font: 600 15px/1.3 var(--text); color: var(--yellow); letter-spacing: .01em; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-sheet { animation: fadeUp .9s .2s var(--ease) both; }
+}
+@media (max-width: 1100px) {
+  .hero--sheet { padding-bottom: clamp(64px, 9vw, 88px); }
+  .hero--sheet .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-sheet { max-width: 760px; }
+}
+
+/* direction blocks: the art is the direction's hero sheet and links to its page */
+a.ba-art.dir-art { display: block; }
+.dir-art:hover .ba-img { transform: scale(1.015); }
+.dir-art .ba-img { transition: transform .5s var(--ease); }
+/* the NGO hero is a wide 16:9 sky with the collage on the right — zoom into the collage so the 3:2 sheet is not mostly empty */
+.dir-art--ngo .ba-img { object-position: 100% 70%; scale: 1.32; transform-origin: 92% 66%; }
+.dir-num { margin: 0 0 10px; font: 600 15px/1.3 var(--text); color: var(--acc-ink); letter-spacing: .01em; }
+.gets-cap { margin: 22px 0 -4px; font: 700 13px/1.3 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.dir .story-lede { font-weight: 500; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .dir-art .ba-img { transition: none; } .dir-art:hover .ba-img { transform: none; } }
+
+/* «Спробуйте самі»: two cards per direction */
+.demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 680px) { .demos-grid { grid-template-columns: minmax(0, 1fr); } }
+.story > .wrap:last-child > .demos { margin-top: clamp(28px, 3.4vw, 44px); }

@@ -58,7 +58,7 @@
     var lang = origin.lang || siteLang() || 'ua';
     /* other pages (business assistants) pass their own case page and anchor */
     var page = cfg.casePage || '/ai/nonprofit/', anchor = cfg.caseAnchor || CASE[cfg.id] || 'case-membership';
-    return { href: page + '?lang=' + (lang === 'en' ? 'en' : 'ua') + '#' + anchor, label: 'Назад до кейсу' };
+    return { href: page + '?lang=' + (lang === 'en' ? 'en' : 'ua') + '#' + anchor, label: cfg.backLabel || 'Назад до кейсу' };
   }
 
   /* ───────────── tips ───────────── */

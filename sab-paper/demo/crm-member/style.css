@@ -1,0 +1,98 @@
+/* «Новий учасник програми» — лише стилі цього демо, поверх kit.css (префікс .me-). */
+.o-btn svg, .o-badge svg, .o-source svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.o-badge svg, .o-source svg { width: 13px; height: 13px; }
+
+/* мобільна частина: телефон у рамці на десктопі */
+.me-stagewrap { display: flex; gap: 28px; align-items: flex-start; justify-content: center; }
+.me-aside { max-width: 220px; display: flex; gap: 10px; align-items: flex-start; margin-top: 80px; font-size: 13.5px; }
+.me-aside svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+@media (max-width: 860px) { .me-aside { display: none; } }
+.me-phone { background: #fff; }
+.me-ph-top { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--d-line); }
+.me-ph-top > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.me-ph-top b { font-size: 14.5px; }
+.me-ph-top small { font-size: 12.5px; color: var(--d-ink-2); }
+.me-ph-body { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 20px 18px 22px; }
+.me-ph-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.me-ph-actions .o-btn { width: 100%; }
+.me-err { color: var(--d-bad); font-size: 13px; font-weight: 500; }
+.o-input[aria-invalid="true"] { border-color: var(--d-bad); }
+
+.me-check { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--d-line-2); border-radius: 12px; font-size: 14.5px; line-height: 1.4; cursor: pointer; }
+.me-check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--o-navy); }
+.me-check em { display: block; font-style: normal; color: var(--d-ink-2); font-size: 13px; margin-top: 4px; }
+.me-check:has(input:checked) { border-color: var(--o-navy); background: var(--o-sky); }
+.me-sig { position: relative; height: 130px; border: 1.5px dashed var(--d-line-2); border-radius: 12px; background: var(--o-cream); }
+.me-sig canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.me-sig-hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--d-ink-3); font-size: 14px; pointer-events: none; }
+.me-sig-clear { position: absolute; right: 8px; top: 8px; }
+.me-sent { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 40px 10px; }
+.me-sent-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--d-ok-soft); color: var(--d-ok); }
+.me-sent-ic svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* картка */
+.me-crumbs { font-size: 13px; }
+.me-card { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+.me-card-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.me-card-t { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
+.me-ava { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--o-sun-soft); color: #9a4b0e; font-weight: 700; font-size: 17px; }
+.me-ava--sm { width: 34px; height: 34px; font-size: 12.5px; background: var(--o-sky); color: var(--o-navy); }
+.me-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--d-line); overflow-x: auto; }
+.me-tabs button { flex: none; padding: 10px 14px; border: 0; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--d-ink-2); border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+.me-tabs button[aria-selected="true"] { color: var(--o-navy); border-bottom-color: var(--o-navy); }
+.me-dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0; font-size: 15px; }
+.me-dl dt { color: var(--d-ink-2); }
+.me-dl dd { margin: 0; font-weight: 500; }
+@media (max-width: 480px) { .me-dl { grid-template-columns: 1fr; gap: 2px; } .me-dl dd { margin-bottom: 10px; } }
+.me-evlist { list-style: none; margin: 0 0 10px; padding: 0; }
+.me-evlist li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--d-ground); flex-wrap: wrap; }
+.me-evlist li > span:nth-child(2) { flex: 1; min-width: 160px; }
+.me-evdate { display: flex; flex-direction: column; align-items: center; width: 44px; font-size: 12px; color: var(--d-ink-2); line-height: 1.1; }
+.me-evdate b { font-size: 20px; color: var(--d-ink); }
+.me-consent { padding: 14px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.me-consent p { margin: 0; }
+.me-consent.is-ok { background: var(--d-ok-soft); }
+.me-consent.is-no { background: var(--d-warn-soft); }
+.me-sigimg { height: 56px; background: #fff; border-radius: 8px; padding: 4px 10px; }
+
+/* хакатон */
+.me-ev-h { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.me-counter { display: flex; flex-direction: column; align-items: center; padding: 10px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--d-line); box-shadow: var(--o-shadow); }
+.me-counter b { font-size: 32px; line-height: 1; color: var(--o-navy); }
+.me-counter span { font-size: 12.5px; color: var(--d-ink-2); }
+.is-bump { animation: me-bump .6s ease; }
+@keyframes me-bump { 40% { transform: scale(1.08); box-shadow: 0 0 0 6px var(--o-sun-soft); } }
+@media (prefers-reduced-motion: reduce) { .is-bump { animation: none; } }
+.me-ev-grid { display: grid; gap: 14px; }
+@media (min-width: 900px) { .me-ev-grid { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+.me-roster-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.me-roster ul { list-style: none; margin: 0; padding: 0; }
+.me-roster li { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--d-line); }
+.me-roster li.is-new { background: var(--o-cream); border-radius: 12px; border-bottom-color: transparent; padding: 10px; animation: me-slide .5s ease both; }
+@keyframes me-slide { from { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .me-roster li.is-new { animation: none; } }
+.me-r-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14.5px; line-height: 1.3; }
+.me-r-txt > span { font-size: 12.5px; color: var(--d-ink-2); }
+.me-r-txt i { font-style: normal; color: #9a4b0e; font-weight: 600; }
+.me-present { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--d-ink-2); cursor: pointer; min-height: 36px; }
+.me-present input { width: 22px; height: 22px; accent-color: var(--d-ok); margin: 0; }
+@media (max-width: 420px) { .me-present span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.me-more { margin: 10px 0 0; }
+.me-side { display: flex; flex-direction: column; gap: 14px; }
+.me-ind { display: flex; flex-direction: column; gap: 8px; }
+.me-ind-n { font-size: 15px; color: var(--d-ink-2); }
+.me-ind-n b { font-size: 28px; color: var(--d-ink); }
+.me-ind .o-bar > i { transition: width .8s ease; background: var(--d-ok); }
+.me-ind-note { font-size: 13.5px; color: var(--d-ink-2); margin: 0; }
+.me-done { display: flex; flex-direction: column; gap: 12px; border-color: var(--d-ok); }
+.me-done p { margin: 0; font-size: 14.5px; }
+
+/* плавна поява кожного екрана (і в ручному режимі, і в екскурсії) */
+#screen > * { animation: scr-in .35s ease both; }
+#screen > *:nth-child(2) { animation-delay: .05s; } #screen > *:nth-child(3) { animation-delay: .1s; }
+@keyframes scr-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { #screen > * { animation: none; } }
+
+/* гід екскурсії: у kit .ot-say — flex, і <b> посеред речення чи заголовок фіналу стає окремою колонкою.
+   Текст гіда — звичайний абзац (лише в цьому демо; kit не змінено). */
+body.ot-on .ot-say { display: block; align-self: center; }

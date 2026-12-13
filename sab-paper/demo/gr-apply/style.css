@@ -1,0 +1,149 @@
+/* Стилі демо gr-apply («Від конкурсу до заявки») поверх kit.css */
+
+.ga-head { display: flex; flex-direction: column; gap: 6px; }
+
+/* Локальний фікс іконки в .o-source (у kit.css не задано розмір svg) */
+.ga-ai-box .o-source svg,
+.ga-src svg {
+  width: 15px; height: 15px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.ga-ai-box { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Екран 1: Вибір конкурсу ── */
+.ga-calls { display: flex; flex-direction: column; gap: 12px; }
+.ga-call-pick {
+  text-align: left; width: 100%; cursor: pointer;
+  display: flex; flex-direction: column; gap: 8px;
+  background: #fff; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.ga-call-pick:hover { border-color: var(--o-navy-2); }
+.ga-call-pick.is-selected {
+  border-color: var(--o-navy);
+  box-shadow: 0 0 0 3px var(--d-accent-soft);
+  background: var(--o-cream);
+}
+.ga-call-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ga-call-title { font-size: 17px; font-weight: 700; color: var(--d-ink); }
+.ga-call-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--d-ink-2); }
+.ga-call-meta b { color: var(--d-ink); font-weight: 600; }
+.ga-call-why { font-size: 14px; color: var(--d-ink); line-height: 1.45; }
+
+/* ── Екран 2: Чекліст вимог ── */
+.ga-checks { display: flex; flex-direction: column; gap: 12px; }
+.ga-check { display: flex; flex-direction: column; gap: 8px; }
+.ga-check-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ga-check-head b { font-size: 15.5px; color: var(--d-ink); }
+.ga-check-proof { font-size: 14px; color: var(--d-ink-2); line-height: 1.45; }
+.ga-src {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  padding: 4px 10px; border-radius: 8px; background: var(--o-ai-soft);
+  border: 1px solid rgba(106, 69, 224, .22); font-size: 12.5px; color: var(--o-ai); font-weight: 600;
+}
+
+.ga-cofund-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.ga-cofund-opt {
+  text-align: left; width: 100%; padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid var(--d-line-2); background: #fff;
+  display: flex; flex-direction: column; gap: 3px;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.ga-cofund-opt:hover { border-color: var(--o-navy); }
+.ga-cofund-opt.is-on {
+  background: var(--o-cream); border-color: var(--o-navy);
+  box-shadow: 0 0 0 2px var(--d-accent-soft);
+}
+.ga-cofund-opt b { font-size: 14.5px; color: var(--o-navy); }
+.ga-cofund-opt span { font-size: 13px; color: var(--d-ink-2); line-height: 1.4; }
+
+/* ── Екран 3: Чернетка заявки ── */
+.ga-progress-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--d-line);
+  font-size: 14px; color: var(--d-ink-2);
+}
+.ga-progress-row b { color: var(--o-navy); }
+
+.ga-sections { display: flex; flex-direction: column; gap: 14px; }
+.ga-sec { display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
+.ga-sec.is-approved { border-color: var(--d-ok); }
+.ga-sec-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+.ga-sec-title { font-size: 16.5px; font-weight: 700; color: var(--o-navy); }
+.ga-sec-textarea { min-height: 96px; font-size: 14.5px; line-height: 1.5; overflow: hidden; resize: none; }
+.ga-sec-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+.ga-budget-input {
+  width: 124px; min-height: 36px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--d-line-2); background: var(--o-cream);
+  font-family: var(--d-font); font-size: 14.5px; font-weight: 600;
+  text-align: right; font-variant-numeric: normal;
+}
+.ga-budget-input:focus { outline: none; border-color: var(--o-navy); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.ga-num { text-align: right; white-space: nowrap; font-family: var(--d-font); font-variant-numeric: normal; }
+.ga-total-row td { font-weight: 700; background: var(--o-sky); color: var(--o-navy); }
+.ga-cofund-row td { background: var(--o-cream); }
+.ga-cap-warn {
+  padding: 10px 12px; border-radius: 10px; background: var(--d-bad-soft); color: var(--d-bad);
+  font-size: 13.5px; font-weight: 600;
+}
+
+/* ── Екран 4: Готовий DOCX ── */
+.ga-done-banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; border-radius: 12px;
+  background: var(--d-ok-soft); color: var(--d-ok); font-size: 14.5px; font-weight: 600;
+}
+.ga-done-banner svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.ga-doc-sheet {
+  background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r);
+  padding: 20px 22px; box-shadow: var(--o-shadow); display: flex; flex-direction: column; gap: 14px;
+}
+.ga-doc-mark {
+  display: inline-block; align-self: flex-start; padding: 3px 9px; border-radius: 6px;
+  background: var(--d-ground); color: var(--d-ink-3); font-size: 12px; font-weight: 600;
+}
+.ga-doc-meta {
+  display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--o-sky);
+  font-size: 14px;
+}
+@media (min-width: 640px) { .ga-doc-meta { grid-template-columns: 1fr 1fr; } }
+.ga-doc-meta div { display: flex; flex-direction: column; gap: 2px; }
+.ga-doc-meta span { font-size: 12px; color: var(--d-ink-2); }
+.ga-doc-meta b { color: var(--o-navy); }
+
+.ga-doc-sec { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--d-line); }
+.ga-doc-sec h3 { font-size: 15px; font-weight: 700; color: var(--o-navy); }
+.ga-doc-sec p { font-size: 14px; line-height: 1.5; color: var(--d-ink); white-space: pre-line; }
+
+@media (max-width: 520px) {
+  .ga-sec-foot { flex-direction: column; align-items: stretch; }
+  .ga-sec-foot .o-btn { width: 100%; }
+  .ga-budget-input { width: 112px; }
+}
+
+/* Плавні переходи екранів і карток */
+@keyframes ga-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.ga-head, .ga-call-pick, .ga-check, .ga-sec, .ga-done-banner, .ga-doc-sheet {
+  animation: ga-rise .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+.ga-call-pick:nth-child(2), .ga-check:nth-child(2), .ga-sec:nth-child(2) { animation-delay: .05s; }
+.ga-call-pick:nth-child(3), .ga-check:nth-child(3), .ga-sec:nth-child(3) { animation-delay: .1s; }
+.ga-sec:nth-child(4) { animation-delay: .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .ga-head, .ga-call-pick, .ga-check, .ga-sec, .ga-done-banner, .ga-doc-sheet {
+    animation: none;
+  }
+}
+
+/* Узгодження з екскурсією (kit/tour.css) */
+body.ot-on .d-toast { display: none !important; }
+body.ot-on .ot-say { display: block; min-height: 0; }
+body.ot-on .ot-say span b { margin-right: 0; }

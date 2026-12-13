@@ -1,0 +1,101 @@
+/* rep-finance — фінзвіт із чеків. Лише класи fn-*, поверх kit.css. */
+.fn-view { display: flex; flex-direction: column; gap: 16px; max-width: 860px; width: 100%; }
+.fn-view > h1 { outline: none; }
+.fn-view .o-badge svg, .fn-okline svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fn-small { font-size: 13px; color: var(--d-ink-3); }
+.fn-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fn-okline { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; color: var(--d-ok); background: var(--d-ok-soft); border-radius: 10px; padding: 8px 12px; }
+.fn-okline svg { margin-top: 3px; }
+
+/* чеки */
+.fn-drop {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 44px 16px; border: 2px dashed var(--d-line-2); border-radius: var(--o-r);
+  background: var(--o-sky); color: var(--o-navy); cursor: pointer; font: inherit;
+}
+.fn-drop:focus-visible { outline: 3px solid var(--d-accent-soft); border-color: var(--o-navy); }
+.fn-drop svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.fn-drop b { font-size: 16px; } .fn-drop span { font-size: 13px; color: var(--d-ink-2); }
+.fn-receipts { display: grid; grid-template-columns: repeat(4, minmax(0, 150px)); gap: 16px 22px; }
+.fn-rc { margin: 0; display: flex; flex-direction: column; gap: 6px; animation: fn-in .35s both; }
+.fn-rc:nth-child(2) { animation-delay: .05s; } .fn-rc:nth-child(3) { animation-delay: .1s; } .fn-rc:nth-child(4) { animation-delay: .15s; }
+.fn-rc:nth-child(5) { animation-delay: .2s; } .fn-rc:nth-child(6) { animation-delay: .25s; } .fn-rc:nth-child(7) { animation-delay: .3s; } .fn-rc:nth-child(8) { animation-delay: .35s; }
+.fn-rc svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 8px rgba(23, 34, 51, .12)); }
+.fn-rc:nth-child(odd) svg { transform: rotate(-1.5deg); } .fn-rc:nth-child(even) svg { transform: rotate(1.2deg); }
+.fn-rc figcaption { font-size: 12px; color: var(--d-ink-2); text-align: center; line-height: 1.3; }
+@keyframes fn-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* розпізнані рядки */
+.fn-list { display: flex; flex-direction: column; gap: 6px; }
+.fn-row {
+  display: grid; grid-template-columns: 34px 1fr auto 250px; gap: 12px; align-items: center; padding: 8px 12px;
+  background: #fff; border: 1px solid var(--d-line); border-radius: 12px; transition: opacity .25s, transform .25s;
+}
+.fn-row.is-wait { opacity: .25; }
+.fn-row.is-in { opacity: 1; }
+.fn-row-thumb svg { width: 34px; height: auto; display: block; }
+.fn-row-main { display: flex; flex-direction: column; min-width: 0; }
+.fn-row-main b { font-size: 14.5px; }
+.fn-row-main span { font-size: 12.5px; color: var(--d-ink-2); }
+.fn-row-sum { font-weight: 700; white-space: nowrap; font-size: 14.5px; }
+.fn-select { min-height: 38px; padding: 6px 10px; font-size: 13.5px; }
+
+/* перевірка */
+.fn-flags { display: flex; flex-direction: column; gap: 12px; }
+.fn-flag { background: #fff; border: 1px solid var(--d-line); border-left: 4px solid var(--d-warn); border-radius: var(--o-r); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; animation: fn-in .3s both; }
+.fn-flag.is-done { border-left-color: var(--d-ok); }
+.fn-flag-h { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.fn-flag-h b { font-size: 16px; }
+.fn-flag .o-ai-bubble { max-width: none; flex: 1; min-width: 0; font-size: 14.5px; }
+.fn-quote { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--o-ai); background: #fff; border-radius: 0 8px 8px 0; font-size: 13.5px; }
+.fn-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+/* варіанти рішення — як вибір radio (галочка + обводка), а не як головна кнопка */
+.fn-opt {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px 0 10px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--d-line-2); background: #fff; color: var(--d-ink); font: inherit; font-size: 14px; font-weight: 500; text-align: left;
+}
+.fn-opt:hover { border-color: var(--o-navy-2); }
+.fn-opt:focus-visible { outline: 3px solid var(--d-accent-soft); outline-offset: 1px; }
+.fn-opt-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--d-line-2); display: grid; place-items: center; color: transparent; background: #fff; }
+.fn-opt-dot svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fn-opt[aria-checked="true"] { border-color: var(--o-navy); background: var(--o-sky); box-shadow: 0 0 0 1px var(--o-navy) inset; font-weight: 600; }
+.fn-opt[aria-checked="true"] .fn-opt-dot { border-color: var(--o-navy); color: var(--o-navy); }
+
+/* підсумок */
+.fn-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fn-kpi div { background: #fff; border: 1px solid var(--d-line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; }
+.fn-kpi span { font-size: 12.5px; color: var(--d-ink-2); }
+.fn-kpi b { font-size: 19px; color: var(--o-navy); white-space: nowrap; }
+.fn-tablecard { padding: 6px 8px; }
+.fn-table td:not(:first-child), .fn-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+.fn-table td { font-size: 14px; }
+.fn-bar { height: 5px; margin-top: 6px; max-width: 220px; }
+.fn-add { display: block; font-size: 12px; color: var(--d-ok); font-weight: 600; }
+
+
+@media (max-width: 720px) {
+  .fn-receipts { grid-template-columns: repeat(2, 1fr); gap: 14px 18px; padding: 0 6px; }
+  .fn-row { grid-template-columns: 30px 1fr auto; row-gap: 8px; }
+  .fn-row-line { grid-column: 1 / -1; }
+  .fn-kpi { grid-template-columns: 1fr 1fr; }
+  .fn-kpi div:last-child { display: none; }
+  .fn-kpi b { font-size: 16px; }
+  .fn-flag .o-ai-mark { display: none; }
+  .fn-table thead { display: none; }
+  .fn-table tr { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; padding: 10px 6px; border-bottom: 1px solid var(--d-line); }
+  .fn-table td { border: 0; padding: 0; text-align: left !important; white-space: normal !important; font-size: 13px; }
+  .fn-table td:first-child { grid-column: 1 / -1; margin-bottom: 6px; font-size: 14px; }
+  .fn-table td[data-l]::before { content: attr(data-l); display: block; font-size: 11.5px; color: var(--d-ink-3); }
+  .fn-table tr.is-hi { background: var(--o-cream); }
+  .fn-table tr.is-hi td { background: none; }
+  .fn-bar { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fn-rc, .fn-flag { animation: none; } }
+
+/* перехід між екранами (і в ручному режимі, і в екскурсії) */
+.fn-view.is-enter > * { animation: fn-in .38s cubic-bezier(.22, 1, .36, 1) both; }
+.fn-view.is-enter > *:nth-child(2) { animation-delay: .04s; } .fn-view.is-enter > *:nth-child(3) { animation-delay: .08s; } .fn-view.is-enter > *:nth-child(n+4) { animation-delay: .12s; }
+.fn-opt, .fn-opt-dot, .fn-flag { transition: background .2s, border-color .2s, color .2s, box-shadow .2s; }
+@media (prefers-reduced-motion: reduce) { .fn-view.is-enter > * { animation: none; } }
+/* kit/tour.css робить .ot-say flex-контейнером: <b> у тексті кроку й заголовок фіналу стають окремими колонками.
+   Локально — звичайний абзац (правило варто перенести в kit). */
+body.ot-on .ot-say { display: block; align-self: center; }

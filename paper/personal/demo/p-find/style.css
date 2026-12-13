@@ -1,0 +1,76 @@
+/* p-find — знайти документ за секунди. Лише класи pf-*, поверх kit.css. */
+.pf-view { display: flex; flex-direction: column; gap: 16px; max-width: 820px; width: 100%; }
+.pf-view > h1 { outline: none; }
+.pf-in { animation: pf-in .35s ease both; }
+@keyframes pf-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pf-view svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pf-view .o-btn svg { width: 18px; height: 18px; }
+
+/* питання */
+.pf-search { display: flex; align-items: flex-end; gap: 12px; }
+.pf-search .o-field { flex: 1; min-width: 0; margin: 0; }
+.pf-where { display: flex; flex-direction: column; gap: 8px; }
+
+/* відповідь */
+.pf-chat { display: flex; flex-direction: column; gap: 10px; }
+.pf-chat .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+.pf-not { font-size: 13.5px; color: var(--d-ink-2); margin-top: 6px; }
+.pf-res { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; animation: pf-in .4s ease both; }
+.pf-hits { display: flex; flex-direction: column; gap: 10px; }
+.pf-hit { display: flex; gap: 12px; align-items: flex-start; padding: 14px; transition: border-color .25s, box-shadow .25s; }
+.pf-hit .o-btn { flex: none; }
+.pf-hit-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.pf-name { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+.pf-meta { font-size: 13px; color: var(--d-ink-2); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pf-path { font-size: 13px; color: var(--o-ai); display: flex; gap: 5px; align-items: flex-start; overflow-wrap: anywhere; }
+.pf-path svg { margin-top: 2px; }
+.pf-ic { flex: none; width: 34px; height: 42px; border-radius: 5px; display: grid; place-items: end center; padding-bottom: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; color: #fff; background: #c2412d; position: relative; }
+.pf-ic::before { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 10px 10px 0; border-color: transparent #fff transparent transparent; opacity: .7; }
+.pf-ic--doc { background: #1f3a5f; }
+.pf-ic--act { background: #2f7a4f; }
+.pf-ic--eml { background: #6a45e0; }
+
+/* прев’ю */
+.pf-prev { min-width: 0; }
+.pf-paper { background: #fff; border: 1px solid var(--d-line); border-radius: 6px; box-shadow: var(--o-shadow); padding: 22px 24px; font-size: 13.5px; }
+.pf-paper-mark { font-size: 11px; color: var(--d-ink-3); margin: 0 0 10px; }
+.pf-paper-t { font-size: 17px; font-weight: 800; letter-spacing: .02em; margin: 0; }
+.pf-paper-s { font-size: 12.5px; color: var(--d-ink-2); margin: 4px 0 12px; }
+.pf-paper-l { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; }
+.pf-paper-l dt { color: var(--d-ink-3); font-size: 12.5px; }
+.pf-paper-l dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pf-paper-sign { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; font-size: 12px; color: var(--d-ink-3); }
+
+/* лист */
+.pf-mail { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; animation: pf-in .4s ease both; }
+.pf-mail-row { display: flex; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--d-line); font-size: 14px; min-width: 0; }
+.pf-mail-row span { color: var(--d-ink-3); width: 44px; flex: none; }
+.pf-mail-row b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pf-mail-body { padding: 14px 18px; font-size: 14.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.pf-att { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 16px; }
+.pf-att-i { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--d-line); border-radius: 10px; font-size: 13px; background: var(--d-bg, #f7f8fa); min-width: 0; overflow-wrap: anywhere; }
+.pf-att-i .pf-ic { width: 24px; height: 30px; font-size: 7.5px; padding-bottom: 3px; }
+.pf-confirm { border-color: var(--o-sun); background: var(--o-cream); animation: pf-in .4s ease both; }
+.pf-confirm p { margin: 0 0 4px; }
+
+/* надіслано */
+.pf-ok { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 15px; font-weight: 600; color: var(--d-ok); background: var(--d-ok-soft); border-radius: 12px; padding: 10px 14px; margin: 0; }
+.pf-ok svg { width: 18px; height: 18px; }
+.pf-zip ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pf-zip li { display: flex; align-items: center; gap: 10px; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.pf-zip .pf-ic { width: 26px; height: 32px; font-size: 7.5px; padding-bottom: 3px; }
+
+@media (max-width: 760px) {
+  .pf-res { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .pf-search { flex-direction: column; align-items: stretch; }
+  .pf-chat .o-ai-mark { display: none; }
+  .pf-hit { flex-wrap: wrap; }
+  .pf-hit .o-btn { width: 100%; }
+  .pf-paper { padding: 18px 16px; }
+  .pf-mail-row, .pf-mail-body { padding-left: 14px; padding-right: 14px; }
+  .pf-att { padding: 0 14px 14px; }
+  .pf-view .o-actions .o-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-in, .pf-res, .pf-mail, .pf-confirm { animation: none; } .pf-hit { transition: none; } }

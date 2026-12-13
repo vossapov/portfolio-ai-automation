@@ -1,0 +1,198 @@
+.bs-phone {
+  background: #f4f3ef;
+}
+.bs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 14px;
+  color: #fff;
+  background: #1d1d1f;
+}
+.bs-toolbar-mark {
+  display: grid;
+  place-items: center;
+  background: #c8102e;
+  border-radius: 8px;
+  width: 27px;
+  height: 27px;
+  font-weight: 800;
+}
+.bs-cart-status {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: #373738;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.bs-body {
+  display: grid;
+  align-content: start;
+  gap: 13px;
+  padding: 14px;
+}
+.bs-steps {
+  flex-wrap: wrap;
+  overflow: visible;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.bs-view,
+.bs-product,
+.bs-map,
+.bs-search,
+.bs-choice {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.bs-view > * {
+  animation: bs-rise .3s ease-out both;
+}
+.bs-view > :focus,
+.bs-view > .ot-target,
+.bs-view > .ot-glow {
+  animation: none;
+}
+@keyframes bs-rise {
+  from { opacity: 0; transform: translateY(7px); }
+}
+.bs-heading {
+  font-size: 23px;
+}
+.bs-note {
+  color: var(--d-ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bs-note:empty,
+.bs-chat:empty {
+  display: none;
+}
+.bs-chat {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bs-search {
+  gap: 8px;
+}
+.bs-search-actions,
+.bs-product-top,
+.bs-price,
+.bs-stock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  min-width: 0;
+}
+.bs-product-top {
+  justify-content: space-between;
+  align-items: start;
+}
+.bs-search-actions > button {
+  flex: 1 1 auto;
+}
+.bs-sale {
+  background: #f9e4e8;
+  color: #a10e26;
+}
+.bs-price {
+  align-items: baseline;
+}
+.bs-price strong {
+  font-size: clamp(26px, 7vw, 32px);
+  line-height: 1.2;
+  color: #a10e26;
+}
+.bs-price del {
+  color: var(--d-ink-2);
+  font-size: 14px;
+}
+.bs-stock {
+  font-size: 14px;
+}
+.bs-location {
+  background: #edf2f8;
+  color: var(--o-navy);
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.bs-product > .o-badge {
+  justify-self: start;
+}
+.bs-zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bs-zone {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-height: 70px;
+  padding: 7px;
+  border-radius: 8px;
+  background: #f1f2f4;
+  color: var(--d-ink-2);
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.bs-zone b {
+  font-size: 15px;
+  color: var(--d-ink);
+}
+.bs-zone--current {
+  border: 2px solid #c8102e;
+  padding: 5px;
+  background: #fff0e9;
+}
+.bs-map-pin {
+  align-self: end;
+  justify-self: start;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: #a10e26;
+  color: #fff;
+  font-weight: 750;
+}
+.bs-entrance {
+  justify-self: center;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--d-ink-2);
+}
+.bs-choice {
+  padding-block: 11px;
+  font-size: 14px;
+}
+.bs-view button:focus-visible {
+  outline: 2px solid var(--o-navy);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .bs-body {
+    padding: 12px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-view > * {
+    animation: none;
+  }
+  .bs-view button {
+    transition: none;
+  }
+}
+
+.bs-demo.ot-on .d-toast:not(.error) { visibility: hidden; }

@@ -1,0 +1,50 @@
+/* Звірка договору поверх спільної сцени. */
+.bc-view { display: grid; gap: 16px; width: 100%; max-width: 760px; min-width: 0; animation: bc-in .24s ease-out both; }
+.bc-head { display: grid; gap: 6px; }
+.bc-file { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; }
+.bc-file > svg { width: 28px; height: 28px; fill: none; stroke: var(--o-navy); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.bc-file > div { display: grid; gap: 4px; min-width: 0; }
+.bc-file .o-badge { margin-left: auto; }
+.bc-chat { min-width: 0; }
+.bc-risks { display: grid; gap: 8px; animation: bc-in .28s ease-out both; }
+.bc-risk { padding: 0; }
+.bc-risk[open] { border-color: #a7b8cb; }
+.bc-risk summary { display: grid; grid-template-columns: 40px 1fr 12px; gap: 10px; align-items: start; list-style: none; cursor: pointer; padding: 11px 14px; border-radius: var(--o-r); }
+.bc-risk summary:focus-visible { outline: 2px solid var(--o-navy); outline-offset: -3px; }
+.bc-risk summary::-webkit-details-marker { display: none; }
+.bc-risk summary::after { content: ""; width: 8px; height: 8px; justify-self: center; margin-top: 6px; border-right: 2px solid var(--o-navy); border-bottom: 2px solid var(--o-navy); transform: rotate(45deg); transition: transform .18s; }
+.bc-risk[open] summary::after { transform: rotate(225deg); margin-top: 10px; }
+.bc-risk-summary { display: block; color: var(--d-ink-2); font-size: 14px; }
+.bc-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 14px 12px; animation: bc-in .2s ease-out both; }
+.bc-terms > div { padding: 8px 10px; border-radius: 8px; background: var(--d-ground); }
+.bc-terms h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--o-navy); }
+.bc-terms p { font-size: 14px; }
+.bc-terms .bc-source { margin-top: 4px; color: var(--d-ink-2); font-size: 12px; }
+.bc-progress { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bc-proposed { margin-top: 6px; }
+.bc-reason { color: var(--d-ink-2); }
+.bc-export { border-left: 4px solid var(--o-sun); }
+.bc-export .o-demo-mark { margin-top: 6px; }
+.bc-view [hidden] { display: none; }
+.ot-on .bc-manual { display: none; }
+
+@keyframes bc-in { from { opacity: 0; transform: translateY(7px); } }
+
+@media (max-width: 640px) {
+  .bc-view { gap: 12px; }
+  #screen [data-steps] { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+  #screen [data-steps] > span { padding-inline: 7px; gap: 4px; font-size: 12px; }
+  #screen [data-steps] svg { width: 11px; height: 11px; }
+  .bc-view .bc-action { width: 100%; }
+  .bc-chat .o-ai { gap: 0; }
+  .bc-chat .o-ai-mark { display: none; }
+  .bc-chat .o-ai-bubble { min-width: 0; }
+  .bc-terms { grid-template-columns: 1fr; }
+  .ot-guide.is-final .ot-acts { display: grid; grid-template-columns: 1fr 1fr; }
+  .ot-guide.is-final .ot-acts .ot-btn { min-height: 42px; padding-inline: 8px; font-size: 14px; }
+  .ot-guide.is-final .ot-acts a { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-view, .bc-risks, .bc-terms { animation: none; }
+  .bc-risk summary::after { transition: none; }
+}
