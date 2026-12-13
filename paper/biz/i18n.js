@@ -1,12 +1,12 @@
 /* EN copy for /paper/biz/ (Ukrainian is the HTML source). Loaded after /sab-paper/i18n.js (which supplies SAB_RT and the shared EN base)
    and before /sab-paper/sab.js. Every key used on this page is set here, so no NGO wording leaks into the business page. */
 Object.assign(window.SAB_EN, {
-  "doc.title": "AI assistants for business — Valentyn Ihnatov",
-  "doc.desc": "An AI assistant that knows your catalogue, prices, stock, documents and brand rules: planned promotions, answers for staff, stock alerts and document checks. The first 30-minute call is free.",
+  "doc.title": "Automation for business — Valentyn Ihnatov",
+  "doc.desc": "An automation system that knows your catalogue, prices, stock, documents and brand rules: planned promotions, answers for staff, stock alerts and document checks. The first 30-minute call is free.",
   "skip": "Skip to content",
   "brand.aria": "sab.ai — all directions",
   "brand.name": "Valentyn Ihnatov",
-  "brand.tag": "AI assistants for business",
+  "brand.tag": "Business automation systems",
   "nav.aria": "Sections",
   "nav.solutions": "Services",
   "nav.process": "How we work",
@@ -18,7 +18,7 @@ Object.assign(window.SAB_EN, {
   "cta.task": "Discuss your task",
   "cta.how": "What it takes on",
 
-  "hero.kicker": "AI assistants for business",
+  "hero.kicker": "Automation systems for business",
   "hero.title": "<span class=\"ln\"><span>An assistant that knows</span></span> <span class=\"ln ln--accent\"><span><mark>your business</mark>.</span></span>",
   "hero.lede": "It prepares promotions, gives staff prices and availability, watches stock and checks documents. It works from your catalogue, prices and rules.",
   "hero.note": "The first call is 30 minutes and free.",
@@ -171,7 +171,7 @@ Object.assign(window.SAB_EN, {
   "about.alt": "First meeting: three people at a round table go over a process diagram on a large sheet, with coffee and a notebook nearby.",
   "about.photoAlt": "Valentyn Ihnatov",
   "about.hi": "Hi, I’m Valentyn",
-  "about.role": "A designer who builds AI assistants",
+  "about.role": "A designer who builds automation systems",
   "about.lede": "For over 10 years I’ve designed brands, interfaces and games. Now I build tools that take routine off businesses and organisations.",
   "about.w1": "Design and tech in one pair of hands: the assistant doesn’t just work, it’s easy to use",
   "about.w2": "I build on your data and rules, not on general knowledge",

@@ -1,12 +1,12 @@
 /* EN copy for /paper/ — the overview of all directions (Ukrainian is the HTML source). Loaded after /sab-paper/i18n.js
    (which supplies SAB_RT and the shared EN base) and before /sab-paper/sab.js. Every key used on this page is set here. */
 Object.assign(window.SAB_EN, {
-  "doc.title": "AI assistants for business, non-profits and people — Valentyn Ihnatov",
-  "doc.desc": "I build AI-powered software around specific tasks: for businesses, non-profits, design teams in IT and for you personally. The first 30-minute call is free.",
+  "doc.title": "Automation systems for business, non-profits and people — Valentyn Ihnatov",
+  "doc.desc": "I build automation systems for shops, non-profits, design teams and personal routines. Try the demos or book a free first call.",
   "skip": "Skip to content",
   "brand.aria": "sab.ai — back to top",
   "brand.name": "Valentyn Ihnatov",
-  "brand.tag": "AI assistants built around your tasks",
+  "brand.tag": "Business automation systems",
   "nav.aria": "Sections",
   "nav.dirs": "Directions",
   "nav.about": "About me",
@@ -16,11 +16,11 @@ Object.assign(window.SAB_EN, {
   "cta.task": "Discuss your task",
   "cta.dirs": "Choose a direction",
 
-  "hero.kicker": "AI assistants for businesses, non-profits and people",
+  "hero.kicker": "Automation systems for businesses, organisations and people",
   "hero.title": "<span class=\"ln\"><span>Less manual work.</span></span> <span class=\"ln ln--accent\"><span>More <mark>results</mark>.</span></span>",
-  "hero.lede": "I build software around specific tasks. The system adapts to your rules and grows with you. AI helps with individual steps inside it.",
+  "hero.lede": "I look at where your time goes: reports, orders, email, checks. Then I build a system that takes this work on and follows your rules. The decisions stay with you.",
   "hero.note": "The first call is 30 minutes and free.",
-  "hero.alt": "Paper collage: a shop, a non-profit, a home desk and a design studio, with a small AI helper carrying documents between them.",
+  "hero.alt": "Editorial collage: hands with a phone, a calculator and a pile of bills on the left, a yellow strip leading to a clean sheet where a hand calmly writes with a pen.",
 
   "dirs.title": "Where an assistant <mark>takes over routine</mark>",
   "dirs.lede": "For a shop that means prices and stock, for a non-profit a donor report, for a design team a mockup check against the guide. Pick your area and walk through a demo on made-up data.",
@@ -31,8 +31,8 @@ Object.assign(window.SAB_EN, {
   "dirs.n3": "3 of 4",
   "dirs.n4": "4 of 4",
 
-  "d1.k": "AI assistants for business",
-  "d1.title": "An AI assistant for shops and&nbsp;business",
+  "d1.k": "Automation for business",
+  "d1.title": "A system for shops and&nbsp;business",
   "d1.sub": "Answers for staff, ad layouts and invoice checks are based on your catalogue, prices, stock and brand rules, so they are about your shop specifically.",
   "d1.k1": "Prepares promo graphics and scheduled posts",
   "d1.k2": "Gives staff prices, availability and rules",
@@ -94,7 +94,7 @@ Object.assign(window.SAB_EN, {
   "about.alt": "First meeting: three people at a round table go over a process diagram on a large sheet, with coffee and a notebook nearby.",
   "about.photoAlt": "Valentyn Ihnatov",
   "about.hi": "Hi, I’m Valentyn",
-  "about.role": "A designer who builds AI assistants",
+  "about.role": "A designer who builds automation systems",
   "about.lede": "For over 10 years I’ve designed brands, interfaces and games. Now I build tools that take routine off businesses, organisations and people.",
   "about.w1": "Design and tech in one pair of hands: the assistant doesn’t just work, it’s easy to use",
   "about.w2": "I build on your data and rules, not on general knowledge",

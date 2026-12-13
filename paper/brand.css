@@ -1,10 +1,31 @@
-/* Placeholder wordmark «sab.ai»: the same yellow paper cut-out as the old VI mark, widened to a word. */
-.brand-mark.brand-word {
-  width: auto; height: 40px; white-space: nowrap; display: flex; align-items: center; justify-content: center; padding: 0 12px 2px;
-  font: 700 19px/1 var(--display); letter-spacing: -.03em; text-transform: lowercase;
-  background: var(--yellow); color: var(--navy);
-  clip-path: var(--cut-s3); transform: rotate(-3deg);
+/* Approved horizontal sab.ai SVG lockup (3712.30 x 1099.30, ratio 3.377:1).
+   The SVG includes inherent clearspace, so it renders directly without a tile, clip-path, or rotation. */
+.hdr .brand { gap: 10px; }
+.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  flex: none;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: none;
+  transform: none;
 }
-.brand-word i { font-style: normal; color: var(--ink-2); }
-.brand-text small { font-size: 14px; max-width: 240px; line-height: 1.2; text-wrap: balance; }
-@media (max-width: 640px) { .brand-mark.brand-word { height: 36px; font-size: 17px; padding: 0 10px 2px; } }
+.brand-text small { font-size: 13.5px; max-width: 220px; line-height: 1.2; text-wrap: balance; }
+@media (max-width: 1280px) {
+  .hdr-row { gap: 14px; }
+  .brand-text small { max-width: 190px; font-size: 13px; }
+}
+@media (max-width: 640px) {
+  .hdr-row { gap: 10px; }
+  .hdr-end { gap: 8px; }
+  .brand-logo { height: 40px; }
+}
+@media (max-width: 375px) {
+  .hdr-row { gap: 6px; padding: 0 6px; }
+  .hdr-end { gap: 6px; }
+  .brand-logo { height: 36px; }
+  .hdr-all { font-size: 12px; padding: 8px 0; }
+  .lang a { min-width: 32px; padding: 7px 6px; font-size: 12px; }
+}
