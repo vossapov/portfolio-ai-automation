@@ -4,7 +4,7 @@
 /* pages whose art has its subject on the left shift the art right (set --art-l on the section); the copy sits on plain navy */
 .hero--sheet { background-color: var(--navy); }
 .hero--sheet .hero-sheet-art { position: absolute; inset: 0; aspect-ratio: auto; clip-path: none; transform: none; background: var(--navy); }
-.hero--sheet .hero-sheet-art img, .hero--sheet .hero-sheet-art video { object-fit: cover; object-position: 70% 55%; }
+.hero--sheet .hero-sheet-art img, .hero--sheet .hero-sheet-art video { object-fit: var(--art-fit, cover); object-position: var(--art-pos, 70% 55%); }
 /* readability: navy veil under the copy column, clear over the art on the right */
 .hero--sheet .hero-sheet-art::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(26, 39, 54, .95) 0%, rgba(26, 39, 54, .9) 38%, rgba(26, 39, 54, .72) 48%, rgba(26, 39, 54, .2) 58%, rgba(26, 39, 54, 0) 64%),

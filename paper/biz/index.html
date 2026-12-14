@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="/paper/biz/page.css?v=pb-2">
   <link rel="stylesheet" href="/paper/type-eukraine.css?v=eu-2">
   <link rel="stylesheet" href="/paper/art-crop.css?v=ac-3">
-  <link rel="stylesheet" href="/paper/hero.css?v=hb-6">
+  <link rel="stylesheet" href="/paper/hero.css?v=hb-8">
   <link rel="stylesheet" href="/paper/geo.css?v=geo-3">
   <link rel="stylesheet" href="/paper/prices.css?v=pr-3">
   <link rel="stylesheet" href="/paper/training.css?v=tr-1">
@@ -71,7 +71,7 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero hero--sheet" aria-labelledby="heroTitle">
+    <section class="hero hero--sheet" aria-labelledby="heroTitle" style="--art-l: 32%; --art-pos: 100% 58%; --art-fit: contain">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-kicker" data-i18n="hero.kicker">Системи автоматизації для бізнесу</p>
@@ -85,9 +85,11 @@
           <p class="hero-geo" data-i18n="hero.geo">Працюю в Миколаєві та області, дистанційно — по всьому світу.</p>
         </div>
         <figure class="hero-sheet">
-          <div class="hero-sheet-art" data-loopart>
-            <img src="/paper/assets/biz-hero-1536.webp" srcset="/paper/assets/biz-hero-960.webp 960w, /paper/assets/biz-hero-1536.webp 1536w" sizes="(max-width: 1100px) 100vw, 54vw" width="960" height="640" alt="Паперовий колаж: зал будмаркету, у працівника в телефоні картка товару з ціною й полицею, поруч макет акції й накладна." data-i18n-attr="alt:hero.alt" fetchpriority="high">
-            <video class="loop-video" muted loop playsinline preload="none" aria-hidden="true"><source src="/paper/assets/biz-hero-cut-loop.webm?v=g3" type="video/webm"><source src="/paper/assets/biz-hero-cut-loop.mp4?v=g3" type="video/mp4"></video>
+          <div class="hero-sheet-art">
+            <picture>
+              <source media="(min-width: 1101px)" srcset="/paper/assets/biz-hero-wide-1280.webp 1280w, /paper/assets/biz-hero-wide-1920.webp 1920w" sizes="100vw" width="1920" height="1080">
+              <img src="/paper/assets/biz-hero-1536.webp" srcset="/paper/assets/biz-hero-960.webp 960w, /paper/assets/biz-hero-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="Паперовий колаж: зал будмаркету, у працівника в телефоні картка товару з ціною й полицею, поруч макет акції й накладна." data-i18n-attr="alt:hero.alt" fetchpriority="high">
+            </picture>
           </div>
         </figure>
       </div>
