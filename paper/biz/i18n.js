@@ -87,7 +87,7 @@ Object.assign(window.SAB_EN, {
   "s4.cta": "Discuss documents",
 
   "demos.title": "Try it yourself",
-  "demos.lede": "A short story of a fictional building-supplies store, “Kashtan”, in Bila Tserkva: press “Start” and you reach a finished file. The demos are in Ukrainian.",
+  "demos.lede": "A short story of a fictional building-supplies store, “Kashtan”, in Mykolaiv: press “Start” and you reach a finished file. The demos are in Ukrainian.",
   "demos.out": "Result:",
   "demos.go": "Try the demo",
   "demo.biz-promo.t": "A sale from one sentence",

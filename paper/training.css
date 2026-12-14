@@ -1,0 +1,43 @@
+/* Team-training block (#training) for /paper/ pages and /sab-paper/. Markup: /paper/training-snippet.html.
+   Paper tokens (--paper, --navy, --yellow, --cut-*, --grain) come from sab-paper/paper.css; load after it. */
+.training { position: relative; padding: clamp(64px, 8vw, 112px) 0; background: var(--paper) var(--grain); scroll-margin-top: calc(var(--hdr) + 12px); }
+
+.train-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.train-copy { min-width: 0; }
+.train-kicker { margin: 0 0 14px; font: 600 15px/1.3 var(--text); letter-spacing: .01em; color: var(--green); }
+.training .sec-lede { text-wrap: pretty; }
+
+.train-steps-title { margin: clamp(28px, 3vw, 36px) 0 0; }
+.train-steps { list-style: none; counter-reset: tr; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; max-width: 36em; }
+.train-steps li { counter-increment: tr; position: relative; padding-left: 44px; font-size: 17px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.train-steps li::before { content: counter(tr); position: absolute; left: 0; top: .05em; width: 28px; height: 28px; display: grid; place-items: center; font: 700 15px/1 var(--display); color: var(--ink); background: var(--yellow); clip-path: var(--cut-s3); }
+.train-steps li:nth-child(2)::before { transform: rotate(-3deg); }
+.train-steps li:nth-child(3)::before { transform: rotate(2deg); }
+
+.train-cta { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: clamp(28px, 3vw, 36px); }
+.train-cta .btn { white-space: normal; text-align: center; }
+
+.train-formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; min-width: 0; }
+.train-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(22px, 2.4vw, 30px); background: var(--ground) var(--grain); clip-path: var(--cut-s2); color: var(--ink); }
+.train-card--online { box-shadow: inset 0 0 0 1px var(--line-2); }
+.train-card--onsite { background: var(--navy) var(--grain); color: #F3EEE3; clip-path: var(--cut-s1); box-shadow: none; }
+
+.train-tag { display: inline-block; padding: 6px 12px 5px; font: 600 14px/1.2 var(--text); letter-spacing: .02em; background: var(--yellow); color: var(--ink); clip-path: var(--cut-s4); transform: rotate(-2deg); }
+.train-name { margin: 4px 0 0; font: 600 clamp(21px, 1.8vw, 26px)/1.2 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.train-text { margin: 0; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.train-card--onsite .train-text { color: rgba(243, 238, 227, .8); }
+.train-meta { align-self: stretch; margin: 6px 0 0; padding-top: 12px; border-top: 1px dashed var(--line-2); font: 700 17px/1.3 var(--display); }
+.train-card--onsite .train-meta { border-top-color: rgba(243, 238, 227, .3); color: var(--yellow); }
+
+.train-note { margin: 4px 0 0; padding-left: 16px; border-left: 3px solid var(--yellow); font-size: 16px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+
+@media (max-width: 960px) {
+  .train-grid { grid-template-columns: minmax(0, 1fr); }
+  .train-formats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .train-note { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .train-formats { grid-template-columns: minmax(0, 1fr); }
+  .train-steps li { font-size: 16.5px; }
+  .train-cta .btn { flex: 1 1 100%; }
+}

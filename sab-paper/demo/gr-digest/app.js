@@ -24,9 +24,9 @@
   ];
 
   var REGION_OPTIONS = [
-    { id: 'kyiv_ua', label: 'Київська область + вся Україна' },
+    { id: 'mk_ua', label: 'Миколаївська область + вся Україна' },
     { id: 'ua_only', label: 'Уся Україна' },
-    { id: 'kyiv_only', label: 'Лише Київська область' }
+    { id: 'mk_only', label: 'Лише Миколаївська область' }
   ];
 
   var AMOUNT_OPTIONS = [
@@ -38,10 +38,10 @@
   /* Додаткові метадані конкурсів (числова сума, джерело в профілі Обрію, регіон-код) */
   var CALL_META = {
     g1: { num: 800000, regionKind: 'ua', source: 'Програма «Цифрова школа» · 4 громади' },
-    g2: { num: 450000, regionKind: 'kyiv', source: 'Програма «Поруч» · ветеранські родини' },
-    g3: { num: 120000, regionKind: 'ua', source: 'Потреба громади Сквира · анкета заходів' },
+    g2: { num: 450000, regionKind: 'mk', source: 'Програма «Поруч» · ветеранські родини' },
+    g3: { num: 120000, regionKind: 'ua', source: 'Потреба Воскресенської громади · анкета заходів' },
     g4: { num: 1500000, regionKind: 'ua', source: 'Профіль ГО «Обрій громади» · вимога 20% співфінансування', cofundReason: 'Потрібне співфінансування громади 20%' },
-    g5: { num: 300000, regionKind: 'south', source: 'Профіль ГО «Обрій громади» · Київська область' },
+    g5: { num: 300000, regionKind: 'west', source: 'Профіль ГО «Обрій громади» · Миколаївська область' },
     g6: { num: 600000, regionKind: 'ua', source: 'Штат ГО «Обрій громади» · менеджмент і звітність' }
   };
 
@@ -49,7 +49,7 @@
     return {
       screen: 'profile',
       topics: ['edu', 'vet', 'equip', 'org'],
-      region: 'kyiv_ua',
+      region: 'mk_ua',
       amount: 'from100k',
       favorites: ['g1'],
       approved: false,
@@ -104,9 +104,9 @@
       var reasons = [];
 
       var regionOk =
-        (state.region === 'kyiv_ua' && (meta.regionKind === 'kyiv' || meta.regionKind === 'ua')) ||
+        (state.region === 'mk_ua' && (meta.regionKind === 'mk' || meta.regionKind === 'ua')) ||
         (state.region === 'ua_only' && meta.regionKind === 'ua') ||
-        (state.region === 'kyiv_only' && meta.regionKind === 'kyiv');
+        (state.region === 'mk_only' && meta.regionKind === 'mk');
 
       if (!regionOk) {
         reasons.push('Не ваш регіон (' + c.region + ')');

@@ -1,0 +1,7 @@
+/* Service area: second line under the header tagline + a line under the hero CTA. */
+.brand-text .brand-geo { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; max-width: none; }
+.brand-text .brand-geo::before { content: ""; flex: none; width: 9px; height: 9px; background: var(--yellow); clip-path: var(--cut-s3); transform: rotate(-6deg); }
+.hero-geo { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: inherit; text-wrap: pretty; }
+.hero-geo::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--yellow); clip-path: var(--cut-s3); transform: rotate(-6deg); }
+@media (max-width: 1240px) and (min-width: 641px) { .brand-text .brand-geo { font-size: 12px; } }
+@media (max-width: 640px) { .brand-text .brand-geo { display: none; } }

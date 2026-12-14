@@ -51,7 +51,7 @@
         show: '[data-dec="note"][data-id="' + taxi.id + '"]',
         run: function (t) {
           return t.click('[data-dec="note"][data-id="' + taxi.id + '"]')
-            .then(function () { return t.type('[data-note="' + taxi.id + '"]', 'Денний рейс до Узина скасували, іншого транспорту до початку заняття не було. Довідка перевізника додається.'); })
+            .then(function () { return t.type('[data-note="' + taxi.id + '"]', 'Денний рейс до Нової Одеси скасували, іншого транспорту до початку заняття не було. Довідка перевізника додається.'); })
             .then(function () { return t.show('[data-outcome="' + taxi.id + '"]'); });
         }
       },

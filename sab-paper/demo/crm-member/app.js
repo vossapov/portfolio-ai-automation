@@ -28,7 +28,7 @@
   }
 
   var EXAMPLE = {
-    name: 'Ярина Коваленко', age: 15, community: 'Біла Церква',
+    name: 'Ярина Коваленко', age: 15, community: 'Миколаїв',
     parent: 'Оксана Коваленко', phone: '+38 (000) 000-00-00', laptop: 'yes',
     agree: true, photo: true
   };

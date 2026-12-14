@@ -30,7 +30,7 @@
     due: '2026-12-14'
   };
   var EXISTING_TASKS = [
-    { title: 'Внести захід ' + F.dateNum(eNotReported.date) + ' у Фастові', who: 'andrii', due: '2026-12-12', state: 'Нова' },
+    { title: 'Внести захід ' + F.dateNum(eNotReported.date) + ' в Очакові', who: 'andrii', due: '2026-12-12', state: 'Нова' },
     { title: 'Афіша й допис про хакатон', who: 'marta', due: '2026-12-11', state: 'В роботі' },
     { title: 'Копії чеків за листопад', who: 'bohdan', due: '2026-12-14', state: 'В роботі' }
   ];
@@ -157,7 +157,7 @@
     return {
       html: '<p>Цього тижня горять чотири речі:</p><ul class="mo-hot">' +
         item(urg(period.due), '<b>Звіт ' + period.id + ' для фонду «' + esc(O.donor.short) + '»</b> — до ' + F.date(period.due) + ', ' + days(period.due) + '. Чернетки ще немає.', 'report', 'Звіт') +
-        item(urg(eNotReported.date), '<b>Захід ' + F.dateNum(eNotReported.date) + ' у Фастові не внесено</b> — без нього у звіті бракуватиме ' + eNotReported.participants + ' учасників.', 'event', 'Захід') +
+        item(urg(eNotReported.date), '<b>Захід ' + F.dateNum(eNotReported.date) + ' в Очакові не внесено</b> — без нього у звіті бракуватиме ' + eNotReported.participants + ' учасників.', 'event', 'Захід') +
         item(urg(eHack.date), '<b>' + esc(eHack.title) + '</b> — ' + weekday(eHack.date) + ', ' + F.date(eHack.date) + ' (' + days(eHack.date) + '), чекаємо ' + eHack.expected + ' підлітків.', 'hack', 'Хакатон') +
         item(urg(newCalls[0].deadline), '<b>Конкурс «' + esc(newCalls[0].title) + '»</b> — збіг ' + newCalls[0].fit + '%, подача ' + days(newCalls[0].deadline) + '.', 'call', 'Конкурс') +
         '</ul><p>Пропоную доручити Ірині чернетку звіту сьогодні — тоді в понеділок буде день на перевірку.</p>',
@@ -214,7 +214,7 @@
     }).join('');
     var include = [
       ['Шаблон донора — ' + grant.reportTemplate.length + ' розділів', 'Грантова угода, п. 7.1'],
-      ['Внести захід ' + F.dateNum(eNotReported.date) + ' у Фастові (' + eNotReported.participants + ' учасників)', 'База заходів'],
+      ['Внести захід ' + F.dateNum(eNotReported.date) + ' в Очакові (' + eNotReported.participants + ' учасників)', 'База заходів'],
       ['Показник «' + teens.name + '»: ' + teens.done + ' з ' + teens.target, 'Показники гранту'],
       ['Списки учасників, фото й копії чеків — у додатки', 'Грантова угода, п. 7.1']
     ];
@@ -252,7 +252,7 @@
     var p = O.person(S.task.who);
     return [
       { d: O.today, what: 'Доручено: ' + S.task.title, who: S.task.who, tag: 'Сьогодні' },
-      { d: '2026-12-12', what: 'Внести захід ' + F.dateNum(eNotReported.date) + ' у Фастові', who: 'andrii' },
+      { d: '2026-12-12', what: 'Внести захід ' + F.dateNum(eNotReported.date) + ' в Очакові', who: 'andrii' },
       { d: eHack.date, what: eHack.title + ' · ' + eHack.expected + ' учасників', who: 'andrii', tag: 'Захід' },
       { d: S.task.due, what: 'Чернетка звіту ' + period.id + ' — ' + p.short, who: S.task.who, tag: 'Нова задача', isNew: true },
       { d: period.due, what: 'Подати звіт ' + period.id + ' фонду «' + O.donor.short + '»', who: 'olena', tag: 'Дедлайн' }

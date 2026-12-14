@@ -5,7 +5,7 @@
   'use strict';
   var D = {
     today: '2026-12-14',
-    org: { name: 'Студія «Ліхтар Games»', short: 'Ліхтар', mark: 'Л', city: 'Київ', team: 38, artTeam: 7 },
+    org: { name: 'Студія «Ліхтар Games»', short: 'Ліхтар', mark: 'Л', city: 'Миколаїв', team: 38, artTeam: 7 },
     game: { id: 'gm', name: 'Garden Merge', genre: 'мобільна merge-гра', platforms: ['iOS', 'Android'], engine: 'Unity', update: 'Зимове оновлення 2.4', updateDate: '2027-01-15' },
     staff: [
       { id: 'sofia', name: 'Софія Гнатенко', short: 'Софія', role: 'Арт-лідка', initials: 'СГ', color: '#1f3a5f' },

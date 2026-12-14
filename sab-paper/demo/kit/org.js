@@ -12,14 +12,14 @@
     org: {
       name: 'ГО «Обрій громади»',
       short: 'Обрій',
-      city: 'Біла Церква',
-      region: 'Київська область',
+      city: 'Миколаїв',
+      region: 'Миколаївська область',
       founded: 2017,
       code: 'ДЕМО-0000',
       team: 9,
       volunteers: 34,
-      mission: 'Допомагаємо підліткам і ветеранським родинам громад Білоцерківщини здобувати навички й підтримку, щоб залишатися й розвиватися у своїх громадах.',
-      communities: ['Біла Церква', 'Фастів', 'Узин', 'Сквира'],
+      mission: 'Допомагаємо підліткам і ветеранським родинам громад Миколаївщини здобувати навички й підтримку, щоб залишатися й розвиватися у своїх громадах.',
+      communities: ['Миколаїв', 'Очаків', 'Нова Одеса', 'Воскресенське'],
       site: 'obrii.demo',
       email: 'hello@obrii.demo',
       telegram: '@obrii_demo'
@@ -96,40 +96,40 @@
     ],
 
     events: [
-      { id: 'e1', date: '2026-12-05', title: 'Майстерня з кібербезпеки', program: 'school', place: 'Фастів, бібліотека для юнацтва', lead: 'andrii', participants: 18, girls: 9, photos: 6, status: 'done', reported: false },
-      { id: 'e2', date: '2026-11-28', title: 'Python для початківців, заняття 6', program: 'school', place: 'Біла Церква, хаб «Обрій»', lead: 'andrii', participants: 22, girls: 11, photos: 4, status: 'done', reported: true },
-      { id: 'e3', date: '2026-11-21', title: 'Медіаграмотність: як перевіряти новини', program: 'school', place: 'Узин, ліцей № 1', lead: 'andrii', participants: 15, girls: 9, photos: 5, status: 'done', reported: true },
-      { id: 'e7', date: '2026-10-10', title: 'Кібергігієна для підлітків і батьків', program: 'school', place: 'Сквира, будинок культури', lead: 'andrii', participants: 16, girls: 8, photos: 5, status: 'done', reported: true },
-      { id: 'e4', date: '2026-11-14', title: 'Група підтримки «Поруч»', program: 'poruch', place: 'Біла Церква, хаб «Обрій»', lead: 'iryna', participants: 9, girls: 0, photos: 0, status: 'done', reported: true },
-      { id: 'e5', date: '2026-12-13', title: 'Хакатон «Громада онлайн»', program: 'school', place: 'Біла Церква, хаб «Обрій»', lead: 'andrii', participants: 0, expected: 40, status: 'planned' },
-      { id: 'e6', date: '2026-12-18', title: 'Зимова зустріч родин «Поруч»', program: 'poruch', place: 'Біла Церква, кав’ярня «Тепло»', lead: 'iryna', participants: 0, expected: 25, status: 'planned' }
+      { id: 'e1', date: '2026-12-05', title: 'Майстерня з кібербезпеки', program: 'school', place: 'Очаків, бібліотека для юнацтва', lead: 'andrii', participants: 18, girls: 9, photos: 6, status: 'done', reported: false },
+      { id: 'e2', date: '2026-11-28', title: 'Python для початківців, заняття 6', program: 'school', place: 'Миколаїв, хаб «Обрій»', lead: 'andrii', participants: 22, girls: 11, photos: 4, status: 'done', reported: true },
+      { id: 'e3', date: '2026-11-21', title: 'Медіаграмотність: як перевіряти новини', program: 'school', place: 'Нова Одеса, ліцей № 1', lead: 'andrii', participants: 15, girls: 9, photos: 5, status: 'done', reported: true },
+      { id: 'e7', date: '2026-10-10', title: 'Кібергігієна для підлітків і батьків', program: 'school', place: 'Воскресенське, будинок культури', lead: 'andrii', participants: 16, girls: 8, photos: 5, status: 'done', reported: true },
+      { id: 'e4', date: '2026-11-14', title: 'Група підтримки «Поруч»', program: 'poruch', place: 'Миколаїв, хаб «Обрій»', lead: 'iryna', participants: 9, girls: 0, photos: 0, status: 'done', reported: true },
+      { id: 'e5', date: '2026-12-13', title: 'Хакатон «Громада онлайн»', program: 'school', place: 'Миколаїв, хаб «Обрій»', lead: 'andrii', participants: 0, expected: 40, status: 'planned' },
+      { id: 'e6', date: '2026-12-18', title: 'Зимова зустріч родин «Поруч»', program: 'poruch', place: 'Миколаїв, кав’ярня «Тепло»', lead: 'iryna', participants: 0, expected: 25, status: 'planned' }
     ],
 
     /* Синтетичні учасники «Цифрової школи». Згоди батьків — для перевірок фото. */
     participants: [
-      { id: 'p01', name: 'Софія Гнатюк', age: 15, gender: 'f', community: 'Біла Церква', consent: true, since: '2026-03-14' },
-      { id: 'p02', name: 'Максим Бондар', age: 14, gender: 'm', community: 'Біла Церква', consent: true, since: '2026-03-14' },
-      { id: 'p03', name: 'Дарина Олійник', age: 16, gender: 'f', community: 'Фастів', consent: true, since: '2026-04-02' },
-      { id: 'p04', name: 'Артем Мельник', age: 13, gender: 'm', community: 'Фастів', consent: false, since: '2026-04-02' },
-      { id: 'p05', name: 'Вікторія Шевчук', age: 17, gender: 'f', community: 'Узин', consent: true, since: '2026-04-18' },
-      { id: 'p06', name: 'Назар Коваль', age: 15, gender: 'm', community: 'Узин', consent: true, since: '2026-04-18' },
-      { id: 'p07', name: 'Аліна Руденко', age: 14, gender: 'f', community: 'Сквира', consent: true, since: '2026-05-06' },
-      { id: 'p08', name: 'Денис Лисенко', age: 16, gender: 'm', community: 'Сквира', consent: true, since: '2026-05-06' },
-      { id: 'p09', name: 'Марія Захарченко', age: 13, gender: 'f', community: 'Біла Церква', consent: true, since: '2026-06-10' },
-      { id: 'p10', name: 'Ілля Петренко', age: 17, gender: 'm', community: 'Біла Церква', consent: false, since: '2026-06-10' },
-      { id: 'p11', name: 'Катерина Мороз', age: 15, gender: 'f', community: 'Фастів', consent: true, since: '2026-09-03' },
-      { id: 'p12', name: 'Олександр Савенко', age: 14, gender: 'm', community: 'Фастів', consent: true, since: '2026-09-03' },
-      { id: 'p13', name: 'Анна Кравчук', age: 16, gender: 'f', community: 'Узин', consent: true, since: '2026-09-17' },
-      { id: 'p14', name: 'Тимофій Ярошенко', age: 13, gender: 'm', community: 'Сквира', consent: true, since: '2026-10-01' },
-      { id: 'p15', name: 'Поліна Демченко', age: 15, gender: 'f', community: 'Біла Церква', consent: true, since: '2026-10-08' },
-      { id: 'p16', name: 'Богдан Сидоренко', age: 16, gender: 'm', community: 'Біла Церква', consent: true, since: '2026-10-08' },
-      { id: 'p17', name: 'Єва Павленко', age: 14, gender: 'f', community: 'Фастів', consent: true, since: '2026-11-05' },
-      { id: 'p18', name: 'Роман Гордієнко', age: 17, gender: 'm', community: 'Узин', consent: true, since: '2026-11-05' }
+      { id: 'p01', name: 'Софія Гнатюк', age: 15, gender: 'f', community: 'Миколаїв', consent: true, since: '2026-03-14' },
+      { id: 'p02', name: 'Максим Бондар', age: 14, gender: 'm', community: 'Миколаїв', consent: true, since: '2026-03-14' },
+      { id: 'p03', name: 'Дарина Олійник', age: 16, gender: 'f', community: 'Очаків', consent: true, since: '2026-04-02' },
+      { id: 'p04', name: 'Артем Мельник', age: 13, gender: 'm', community: 'Очаків', consent: false, since: '2026-04-02' },
+      { id: 'p05', name: 'Вікторія Шевчук', age: 17, gender: 'f', community: 'Нова Одеса', consent: true, since: '2026-04-18' },
+      { id: 'p06', name: 'Назар Коваль', age: 15, gender: 'm', community: 'Нова Одеса', consent: true, since: '2026-04-18' },
+      { id: 'p07', name: 'Аліна Руденко', age: 14, gender: 'f', community: 'Воскресенське', consent: true, since: '2026-05-06' },
+      { id: 'p08', name: 'Денис Лисенко', age: 16, gender: 'm', community: 'Воскресенське', consent: true, since: '2026-05-06' },
+      { id: 'p09', name: 'Марія Захарченко', age: 13, gender: 'f', community: 'Миколаїв', consent: true, since: '2026-06-10' },
+      { id: 'p10', name: 'Ілля Петренко', age: 17, gender: 'm', community: 'Миколаїв', consent: false, since: '2026-06-10' },
+      { id: 'p11', name: 'Катерина Мороз', age: 15, gender: 'f', community: 'Очаків', consent: true, since: '2026-09-03' },
+      { id: 'p12', name: 'Олександр Савенко', age: 14, gender: 'm', community: 'Очаків', consent: true, since: '2026-09-03' },
+      { id: 'p13', name: 'Анна Кравчук', age: 16, gender: 'f', community: 'Нова Одеса', consent: true, since: '2026-09-17' },
+      { id: 'p14', name: 'Тимофій Ярошенко', age: 13, gender: 'm', community: 'Воскресенське', consent: true, since: '2026-10-01' },
+      { id: 'p15', name: 'Поліна Демченко', age: 15, gender: 'f', community: 'Миколаїв', consent: true, since: '2026-10-08' },
+      { id: 'p16', name: 'Богдан Сидоренко', age: 16, gender: 'm', community: 'Миколаїв', consent: true, since: '2026-10-08' },
+      { id: 'p17', name: 'Єва Павленко', age: 14, gender: 'f', community: 'Очаків', consent: true, since: '2026-11-05' },
+      { id: 'p18', name: 'Роман Гордієнко', age: 17, gender: 'm', community: 'Нова Одеса', consent: true, since: '2026-11-05' }
     ],
 
     /* Чеки за III квартал (для фінзвіту з чеків). Суми й постачальники вигадані. */
     receipts: [
-      { id: 'r1', date: '2026-11-21', vendor: 'АТП «Узин-Транс»', what: 'Квитки на автобус, 15 учасників', amount: 1650, line: 'transport', ok: true },
+      { id: 'r1', date: '2026-11-21', vendor: 'АТП «Новоодеса-Транс»', what: 'Квитки на автобус, 15 учасників', amount: 1650, line: 'transport', ok: true },
       { id: 'r2', date: '2026-11-21', vendor: 'Таксі «Шлях»', what: 'Таксі для тренера, 14:20', amount: 640, line: 'transport', ok: false, flag: 'c4.2' },
       { id: 'r3', date: '2026-11-28', vendor: 'Піцерія «Скибка»', what: 'Обід, 22 учасники', amount: 3740, line: 'food', ok: false, flag: 'c4.5' },
       { id: 'r4', date: '2026-11-28', vendor: 'ФОП Гончар О. В.', what: 'Тренерські послуги, заняття 6', amount: 4500, line: 'trainers', ok: true },
@@ -142,10 +142,10 @@
     /* Вигадані конкурси для добірки й воронки (назви донорів теж вигадані). */
     calls: [
       { id: 'g1', title: 'Освітні ініціативи громад 2027', donor: 'Фонд «Відкриті громади»', amount: 'до 800 000 грн', deadline: '2026-12-23', topics: ['освіта', 'молодь'], region: 'вся Україна', fit: 92, why: 'Ваша «Цифрова школа» — прямо їхній пріоритет: підлітки, малі громади, навчання поза школою.' },
-      { id: 'g2', title: 'Підтримка ветеранських родин', donor: 'Програма «Повернення додому»', amount: 'до 450 000 грн', deadline: '2026-12-31', topics: ['ветерани', 'психосоціальна підтримка'], region: 'Київська, Житомирська обл.', fit: 88, why: 'Програма «Поруч» уже має групи підтримки; конкурс покриває психологів і юристів.' },
-      { id: 'g3', title: 'Мікрогранти на цифрове обладнання', donor: 'Ініціатива «Ноутбук для громади»', amount: 'до 120 000 грн', deadline: '2027-01-15', topics: ['обладнання', 'освіта'], region: 'вся Україна', fit: 74, why: 'Можна докупити 6 ноутбуків для Сквири — там зараз заняття на власних телефонах.' },
+      { id: 'g2', title: 'Підтримка ветеранських родин', donor: 'Програма «Повернення додому»', amount: 'до 450 000 грн', deadline: '2026-12-31', topics: ['ветерани', 'психосоціальна підтримка'], region: 'Миколаївська, Херсонська обл.', fit: 88, why: 'Програма «Поруч» уже має групи підтримки; конкурс покриває психологів і юристів.' },
+      { id: 'g3', title: 'Мікрогранти на цифрове обладнання', donor: 'Ініціатива «Ноутбук для громади»', amount: 'до 120 000 грн', deadline: '2027-01-15', topics: ['обладнання', 'освіта'], region: 'вся Україна', fit: 74, why: 'Можна докупити 6 ноутбуків для Воскресенського — там зараз заняття на власних телефонах.' },
       { id: 'g4', title: 'Молодіжні простори громад', donor: 'Фонд «Наш простір»', amount: 'до 1 500 000 грн', deadline: '2027-02-10', topics: ['молодь', 'інфраструктура'], region: 'вся Україна', fit: 61, why: 'Підходить, але потрібне співфінансування від громади 20% — варто домовитися заздалегідь.' },
-      { id: 'g5', title: 'Культурна спадщина Півдня', donor: 'Фонд «Степ»', amount: 'до 300 000 грн', deadline: '2026-12-20', topics: ['культура'], region: 'Одеська, Миколаївська обл.', fit: 12, why: 'Не ваш регіон і не ваша тема.' },
+      { id: 'g5', title: 'Культурна спадщина Карпат', donor: 'Фонд «Смерека»', amount: 'до 300 000 грн', deadline: '2026-12-20', topics: ['культура'], region: 'Закарпатська, Івано-Франківська обл.', fit: 12, why: 'Не ваш регіон і не ваша тема.' },
       { id: 'g6', title: 'Інституційний розвиток ГО', donor: 'Мережа «Сильні організації»', amount: 'до 600 000 грн', deadline: '2027-01-30', topics: ['розвиток організації'], region: 'вся Україна', fit: 69, why: 'Покриває зарплату менеджерки й систему звітності — те, що донори зазвичай не фінансують.' }
     ],
 
@@ -154,7 +154,7 @@
       colors: { navy: '#1f3a5f', sunrise: '#f28c38', cream: '#fff6e8', sky: '#cfe3f2', ink: '#172233' },
       font: 'Fixel Display',
       tone: 'Тепло, по-людськи, без пафосу. Звертаємося на «ви». Емодзі — не більше одного на допис.',
-      hashtags: ['#ОбрійГромади', '#ЦифроваШкола', '#БілаЦерква']
+      hashtags: ['#ОбрійГромади', '#ЦифроваШкола', '#Миколаїв']
     }
   };
 

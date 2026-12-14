@@ -37,7 +37,7 @@ Object.assign(window.SAB_EN, {
   "d1.k1": "Prepares promo graphics and scheduled posts",
   "d1.k2": "Gives staff prices, availability and rules",
   "d1.k3": "Watches stock and checks documents",
-  "d1.demos": "A short story of the made-up Kashtan hardware store in Bila Tserkva. Press Start and the demo walks itself to a finished file.",
+  "d1.demos": "A short story of the made-up Kashtan hardware store in Mykolaiv. Press Start and the demo walks itself to a finished file.",
 
   "d2.k": "Non-profits",
   "d2.title": "AI that already knows your&nbsp;organisation",

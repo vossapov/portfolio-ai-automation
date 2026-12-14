@@ -90,7 +90,7 @@
     var e = ev(), a = aud(), i = idea();
     var lines = [a.hook, '', i.body, '', 'Коли: ' + O.fmt.dateLong(e.date) + ', ' + cfg().time, 'Де: ' + e.place, '', a.cta];
     if (needsDonor()) lines.push('', 'Захід проводиться за підтримки Фонду «Партнерство громад».');
-    var tags = e.program === 'school' ? O.brand.hashtags : ['#ОбрійГромади', '#Поруч', '#БілаЦерква'];
+    var tags = e.program === 'school' ? O.brand.hashtags : ['#ОбрійГромади', '#Поруч', '#Миколаїв'];
     lines.push('', tags.join(' '));
     return lines.join('\n');
   }
@@ -216,7 +216,7 @@
   }
 
   function postMock() {
-    return '<div class="mk-post"><div class="mk-post-head"><span class="o-avatar o-avatar--sm" style="background:' + C.navy + '">О</span><div><b>obrii_hromady</b><span>Біла Церква · щойно</span></div></div>' +
+    return '<div class="mk-post"><div class="mk-post-head"><span class="o-avatar o-avatar--sm" style="background:' + C.navy + '">О</span><div><b>obrii_hromady</b><span>Миколаїв · щойно</span></div></div>' +
       '<div class="mk-post-img">' + preview('poster') + '</div>' +
       '<div class="mk-post-text" data-live="post">' + esc(S.post).replace(/\n/g, '<br>') + '</div></div>';
   }

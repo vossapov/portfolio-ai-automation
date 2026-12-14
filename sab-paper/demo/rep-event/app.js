@@ -1,5 +1,5 @@
 /* rep-event — «Захід за хвилину з телефона».
-   Андрій після майстерні e1 (Фастів, 05.12) фіксує захід з телефона: захід → присутні → фото (перевірка згод
+   Андрій після майстерні e1 (Очаків, 05.12) фіксує захід з телефона: захід → присутні → фото (перевірка згод
    за п. 6.3) → показники й нотатка → запис заходу + що піде у звіт донору. Результат — картка «Захід зафіксовано»
    і XLSX зі списком присутніх (додаток до звіту за п. 7.1). ШІ імітований: усе складено з OBRIY детерміновано. */
 (function () {
@@ -12,7 +12,7 @@
 
   var STEPS = ['Захід', 'Присутні', 'Фото', 'Підсумок', 'Готово'];
   var SCREENS = ['event', 'people', 'photos', 'summary', 'done'];
-  var NOTE_SAMPLE = 'Усі учасники ввімкнули двофакторну перевірку на своїх телефонах. Дівчата з Фастова попросили продовження — про шахрайство в месенджерах.';
+  var NOTE_SAMPLE = 'Усі учасники ввімкнули двофакторну перевірку на своїх телефонах. Дівчата з Очакова попросили продовження — про шахрайство в месенджерах.';
   var PHOTOS = [
     { cap: 'Вступ: як зламують акаунти', scene: 'talk' },
     { cap: 'Практика: двофакторна перевірка', scene: 'laptops' },
@@ -74,7 +74,7 @@
     if (ph.scene === 'pairs') g = '<rect x="10" y="14" width="40" height="28" rx="2" fill="#f28c38" opacity=".25"/>' + person(55, 84, 1.1, 2) + person(85, 86, 1.05, 4) + table + laptop(70, 98);
     if (ph.scene === 'close') g = win + person(62, 92, 1.5, 1) + person(118, 96, 1.2, 0) + table + laptop(90, 104);
     if (ph.scene === 'board') g = '<rect x="20" y="12" width="120" height="50" rx="3" fill="#fff" stroke="#1f3a5f" stroke-width="2"/><rect x="30" y="22" width="44" height="30" rx="3" fill="#cfe3f2"/><rect x="86" y="22" width="44" height="30" rx="3" fill="#fdebdc"/><text x="52" y="42" font-size="11" text-anchor="middle" fill="#1f3a5f" font-family="sans-serif">так</text><text x="108" y="42" font-size="11" text-anchor="middle" fill="#a8541a" font-family="sans-serif">ні</text>' + person(30, 112, .9, 5) + person(62, 114, .9, 0) + person(96, 112, .9, 2) + person(130, 114, .9, 3);
-    if (ph.scene === 'group') g = '<rect x="14" y="10" width="132" height="18" rx="3" fill="#1f3a5f"/><text x="80" y="23" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">Цифрова школа · Фастів</text>' +
+    if (ph.scene === 'group') g = '<rect x="14" y="10" width="132" height="18" rx="3" fill="#1f3a5f"/><text x="80" y="23" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">Цифрова школа · Очаків</text>' +
       [20, 42, 64, 86, 108, 130].map(function (x, k) { return person(x + 5, 74, .85, k); }).join('') + [31, 53, 75, 97, 119].map(function (x, k) { return person(x + 5, 104, .9, k + 2); }).join('');
     return '<svg viewBox="0 0 160 120" role="img" aria-label="Ілюстрація: ' + esc(ph.cap) + '"><rect width="160" height="120" fill="' + bg + '"/>' + g + '</svg>';
   }
@@ -287,7 +287,7 @@
     var wb = X.utils.book_new();
     X.utils.book_append_sheet(wb, ws, 'Присутні');
     var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
-    D.download(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Присутні_Фастів_05-12_ДЕМО.xlsx');
+    D.download(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Присутні_Очаків_05-12_ДЕМО.xlsx');
     D.toast('Файл завантажено');
   }
 

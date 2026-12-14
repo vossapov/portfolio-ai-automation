@@ -282,7 +282,7 @@
     return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   }
   function icsDt(date, hm) {
-    // Усі події цього сценарію припадають на грудень, коли Київ має зміщення UTC+02:00.
+    // Усі події цього сценарію припадають на грудень, коли Україна (Europe/Kyiv) має зміщення UTC+02:00.
     return new Date(date + 'T' + hm + ':00+02:00').toISOString().replace(/[-:]/g, '').replace('.000Z', 'Z');
   }
   function foldLine(line) {
