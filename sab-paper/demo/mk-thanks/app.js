@@ -160,7 +160,7 @@
           caption: 'Учасники заняття з медіаграмотності в Новій Одесі разом із координатором «Цифрової школи».'
         },
         {
-          id: 'p5', scene: 'break', status: 'low',
+          id: 'p5', scene: 'break', img: 'empty', status: 'low',
           title: 'Технічний дубль перед початком',
           who: 'Порожній ряд парт до початку заняття',
           note: 'Відсіяно автоматично: дубль без активності.',
@@ -268,7 +268,7 @@
     S.postReport = composePostReport();
   }
 
-  /* ───── SVG-логотипи та ілюстративні «фото» заходу (у кольорах бренду, без стокових фото) ───── */
+  /* ───── SVG-логотипи та фото заходу ───── */
   function orgLogo(h, light) {
     return '<span class="mk-logo' + (light ? ' mk-logo--light' : '') + '" style="--h:' + h + 'px"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="' + C.navy + '"/><path d="M0 26 L40 18 L40 29 Q40 40 29 40 L11 40 Q0 40 0 29 Z" fill="' + C.sunrise + '"/><text x="20" y="24" text-anchor="middle" font-family="Fixel Display, Fixel Text, sans-serif" font-weight="700" font-size="19" fill="#fff">О</text></svg><span class="mk-logo-t"><b>Обрій</b><span>громади</span></span></span>';
   }
@@ -276,117 +276,22 @@
     return '<span class="mk-logo mk-logo--donor' + (light ? ' mk-logo--light' : '') + '" style="--h:' + h + 'px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f7d6d"/><circle cx="14.5" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.6"/></svg><span class="mk-logo-t"><b>Партнерство</b><span>громад · фонд</span></span></span>';
   }
 
-  function personHead(cx, cy, r, hairColor, skinColor, blurred) {
-    if (blurred) {
-      /* Сильне навмисне розмиття кола обличчя дитини без згоди (blur ≥ 10px на колі обличчя + контрастні деталі під фільтром) */
-      return '<g class="mk-face-censored">' +
-        '<circle cx="' + cx + '" cy="' + (cy - 1) + '" r="' + (r + 11) + '" fill="#5c493d" opacity=".3"/>' +
-        '<g class="mk-face-blur-circle" style="filter:blur(12px)">' +
-          '<circle cx="' + cx + '" cy="' + (cy - 6) + '" r="' + (r + 5) + '" fill="#1d120b"/>' +
-          '<circle cx="' + cx + '" cy="' + (cy + 1) + '" r="' + r + '" fill="#e5a980"/>' +
-          '<rect x="' + (cx - r * 0.68) + '" y="' + (cy - r * 0.42) + '" width="' + (r * 0.56) + '" height="' + (r * 0.42) + '" rx="4" fill="#172233"/>' +
-          '<rect x="' + (cx + r * 0.12) + '" y="' + (cy - r * 0.42) + '" width="' + (r * 0.56) + '" height="' + (r * 0.42) + '" rx="4" fill="#172233"/>' +
-          '<rect x="' + (cx - r * 0.48) + '" y="' + (cy + r * 0.12) + '" width="' + (r * 0.96) + '" height="' + (r * 0.38) + '" rx="6" fill="#7a4c35"/>' +
-          '<circle cx="' + (cx - r * 0.32) + '" cy="' + (cy - r * 0.04) + '" r="' + (r * 0.32) + '" fill="#fff3e6"/>' +
-        '</g>' +
-        '<circle cx="' + cx + '" cy="' + (cy - 1) + '" r="' + (r + 11) + '" fill="none" stroke="' + C.sunrise + '" stroke-width="3.2" stroke-dasharray="8 6"/>' +
-      '</g>';
-    }
-    return '<g>' +
-      '<circle cx="' + cx + '" cy="' + (cy - 5) + '" r="' + (r + 4) + '" fill="' + hairColor + '"/>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + skinColor + '"/>' +
-      '<circle cx="' + (cx - r * 0.3) + '" cy="' + (cy - 3) + '" r="3.2" fill="#172233"/>' +
-      '<circle cx="' + (cx + r * 0.3) + '" cy="' + (cy - 3) + '" r="3.2" fill="#172233"/>' +
-      '<path d="M' + (cx - r * 0.28) + ' ' + (cy + r * 0.3) + ' Q' + cx + ' ' + (cy + r * 0.52) + ' ' + (cx + r * 0.28) + ' ' + (cy + r * 0.3) + '" fill="none" stroke="#172233" stroke-width="2.8" stroke-linecap="round"/>' +
-    '</g>';
+  /* фото заходу — згенеровані документальні знімки (/sab-paper/demo/kit/photos/).
+     Для кадрів, де є дитина без згоди батьків, береться версія з уже розмитим обличчям (*-blur.webp). */
+  var PHOTO_FILE = { pair: 'pair', screen: 'talk', group: 'group', board: 'board', solo: 'solo-blur', 'break': 'break', empty: 'empty' };
+  function photoSrc(photo) {
+    var f = PHOTO_FILE[photo.img || photo.scene] || 'group';
+    if (photo.blurFace && f === 'group') f = 'group-blur';
+    return '/sab-paper/demo/kit/photos/' + f + '.webp?v=ph-1';
   }
-
   function photoSVG(photo) {
-    var sc = photo.scene;
-    if (sc === 'pair') {
-      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<rect width="800" height="500" fill="#eef4fa"/>' +
-        '<rect x="108" y="44" width="220" height="196" rx="18" fill="#cfe3f2"/><line x1="218" y1="44" x2="218" y2="240" stroke="#eef4fa" stroke-width="10"/><line x1="108" y1="142" x2="328" y2="142" stroke="#eef4fa" stroke-width="10"/>' +
-        '<circle cx="164" cy="94" r="24" fill="' + C.sunrise + '" opacity=".85"/>' +
-        '<rect x="474" y="54" width="212" height="140" rx="16" fill="#fff" stroke="#d5e1ee" stroke-width="4"/>' +
-        '<rect x="498" y="80" width="84" height="14" rx="7" fill="' + C.navy + '" opacity=".8"/><rect x="498" y="108" width="144" height="10" rx="5" fill="#9fb6d1"/><rect x="498" y="130" width="118" height="10" rx="5" fill="#9fb6d1"/><circle cx="648" cy="92" r="17" fill="#2f7d6d"/><path d="M640 92l6 6 10-11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>' +
-        '<path d="M175 405 C175 320 320 320 320 405 Z" fill="' + C.navy + '"/>' +
-        personHead(248, 265, 42, '#2a1d17', '#f4cfb4', false) +
-        '<path d="M455 405 C455 318 605 318 605 405 Z" fill="#2f7d6d"/>' +
-        personHead(530, 260, 43, '#4a2e1b', '#efd5be', false) +
-        '<rect x="0" y="395" width="800" height="105" fill="#d9c3a5"/><rect x="0" y="395" width="800" height="12" fill="#c5ad8c"/>' +
-        '<path d="M290 295 H500 A14 14 0 0 1 514 309 V395 H276 V309 A14 14 0 0 1 290 295 Z" fill="#172233"/>' +
-        '<rect x="292" y="310" width="206" height="74" rx="8" fill="#244673"/>' +
-        '<circle cx="395" cy="347" r="24" fill="' + C.sunrise + '"/><path d="M385 347l7 7 15-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<rect x="256" y="392" width="278" height="12" rx="6" fill="#5b6b7d"/>' +
-      '</svg>';
-    }
-    if (sc === 'screen') {
-      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<rect width="800" height="500" fill="#1f3a5f"/>' +
-        '<rect x="96" y="48" width="434" height="262" rx="20" fill="#fff6e8" stroke="#f28c38" stroke-width="6"/>' +
-        '<rect x="130" y="88" width="196" height="126" rx="14" fill="#fff" stroke="#cfe3f2" stroke-width="4"/>' +
-        '<path d="M138 96 L228 158 L318 96" fill="none" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/>' +
-        '<polygon points="402,94 454,186 350,186" fill="#f28c38"/><text x="402" y="174" text-anchor="middle" font-family="Fixel Display, sans-serif" font-weight="700" font-size="46" fill="#1b1208">!</text>' +
-        '<rect x="130" y="240" width="356" height="16" rx="8" fill="#cfe3f2"/><rect x="130" y="268" width="240" height="14" rx="7" fill="#d9e7f4"/>' +
-        '<path d="M555 490 C555 340 705 340 705 490 Z" fill="#2f7d6d"/>' +
-        personHead(630, 272, 45, '#172233', '#f0cbb0', false) +
-        '<path d="M575 360 L488 246" stroke="#2f7d6d" stroke-width="22" stroke-linecap="round"/>' +
-        '<path d="M112 500 C112 398 248 398 248 500 Z" fill="#f28c38"/>' +
-        personHead(180, 355, 38, '#3b2416', '#f3d2b8', false) +
-        '<path d="M290 500 C290 398 426 398 426 500 Z" fill="#cfe3f2"/>' +
-        personHead(358, 352, 38, '#172233', '#ecc7ab', false) +
-      '</svg>';
-    }
-    if (sc === 'group') {
-      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<rect width="800" height="500" fill="#fff6e8"/>' +
-        '<rect x="64" y="34" width="672" height="118" rx="22" fill="#1f3a5f"/>' +
-        '<circle cx="126" cy="93" r="30" fill="' + C.sunrise + '"/><text x="126" y="104" text-anchor="middle" font-family="Fixel Display, sans-serif" font-weight="700" font-size="32" fill="#fff">О</text>' +
-        '<text x="176" y="86" font-family="Fixel Display, sans-serif" font-weight="700" font-size="27" fill="#fff6e8">ГО «Обрій громади» · Цифрова школа</text>' +
-        '<text x="176" y="120" font-family="Fixel Text, sans-serif" font-weight="600" font-size="21" fill="#cfe3f2">За підтримки Фонду «Партнерство громад»</text>' +
-        '<path d="M56 500 C56 365 184 365 184 500 Z" fill="#2f7d6d"/>' + personHead(120, 304, 37, '#2b1b12', '#f3cfb4', false) +
-        '<path d="M196 500 C196 355 326 355 326 500 Z" fill="#1f3a5f"/>' + personHead(261, 294, 39, '#4d311e', '#f0ccb0', false) +
-        '<path d="M336 500 C336 350 466 350 466 500 Z" fill="#f28c38"/>' + personHead(401, 288, 40, '#172233', '#f5d6be', false) +
-        '<path d="M476 500 C476 362 604 362 604 500 Z" fill="#3b5f8f"/>' + personHead(540, 302, 38, '#3a2518', '#ecc6aa', !!photo.blurFace) +
-        '<path d="M614 500 C614 358 744 358 744 500 Z" fill="#2f7d6d"/>' + personHead(679, 298, 38, '#241811', '#f3d1b6', false) +
-        '<rect x="82" y="388" width="76" height="54" rx="8" fill="#fff" stroke="#d8c3a5" stroke-width="3"/><circle cx="140" cy="426" r="8" fill="#f28c38"/>' +
-        '<rect x="223" y="382" width="76" height="54" rx="8" fill="#fff" stroke="#d8c3a5" stroke-width="3"/><circle cx="281" cy="420" r="8" fill="#f28c38"/>' +
-        '<rect x="363" y="378" width="76" height="54" rx="8" fill="#fff" stroke="#d8c3a5" stroke-width="3"/><circle cx="421" cy="416" r="8" fill="#f28c38"/>' +
-        '<rect x="502" y="386" width="76" height="54" rx="8" fill="#fff" stroke="#d8c3a5" stroke-width="3"/><circle cx="560" cy="424" r="8" fill="#f28c38"/>' +
-        '<rect x="641" y="386" width="76" height="54" rx="8" fill="#fff" stroke="#d8c3a5" stroke-width="3"/><circle cx="699" cy="424" r="8" fill="#f28c38"/>' +
-      '</svg>';
-    }
-    if (sc === 'board') {
-      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<rect width="800" height="500" fill="#e8f0f8"/>' +
-        '<line x1="360" y1="310" x2="295" y2="495" stroke="#8b6f4e" stroke-width="14" stroke-linecap="round"/>' +
-        '<line x1="480" y1="310" x2="545" y2="495" stroke="#8b6f4e" stroke-width="14" stroke-linecap="round"/>' +
-        '<rect x="265" y="48" width="310" height="295" rx="16" fill="#fff" stroke="#1f3a5f" stroke-width="6"/>' +
-        '<rect x="296" y="84" width="110" height="72" rx="10" fill="#fdebdc"/><rect x="426" y="84" width="118" height="72" rx="10" fill="#cfe3f2"/>' +
-        '<rect x="296" y="178" width="248" height="22" rx="11" fill="#2f7d6d"/><rect x="296" y="214" width="190" height="22" rx="11" fill="#f28c38"/><rect x="296" y="250" width="224" height="22" rx="11" fill="#1f3a5f"/>' +
-        '<path d="M92 500 C92 342 252 342 252 500 Z" fill="#1f3a5f"/>' + personHead(172, 276, 43, '#2d1c13', '#f3cfb4', false) +
-        '<path d="M566 500 C566 344 726 344 726 500 Z" fill="#f28c38"/>' + personHead(646, 278, 43, '#172233', '#efd0b7', false) +
-      '</svg>';
-    }
-    if (sc === 'solo') {
-      return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-        '<rect width="800" height="500" fill="#cfe3f2"/>' +
-        '<circle cx="650" cy="110" r="70" fill="#fff6e8"/>' +
-        '<path d="M235 500 C235 315 565 315 565 500 Z" fill="#1f3a5f"/>' +
-        personHead(400, 215, 74, '#3a2417', '#efcbb0', true) +
-        '<rect x="250" y="405" width="300" height="95" rx="14" fill="#172233"/>' +
-      '</svg>';
-    }
-    /* break — нечіткий кадр */
-    return '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<rect width="800" height="500" fill="#dfe5ee"/>' +
-      '<g style="filter:blur(5px)" opacity=".75">' +
-        '<rect x="0" y="330" width="800" height="170" fill="#c7b299"/>' +
-        '<rect x="210" y="250" width="90" height="95" rx="14" fill="#fff"/><path d="M300 270 h22 a18 18 0 0 1 0 38 h-22" fill="none" stroke="#fff" stroke-width="12"/>' +
-        '<rect x="440" y="260" width="86" height="86" rx="14" fill="#f28c38"/>' +
-      '</g>' +
-    '</svg>';
+    return '<img class="mk-photo-img" src="' + photoSrc(photo) + '" width="1094" height="810" alt="' + esc(photo.title) + (photo.blurFace ? ' (обличчя дитини без згоди розмито)' : '') + '" decoding="async">';
+  }
+  function imgsReady(node) {
+    return Promise.all(Array.prototype.map.call(node.querySelectorAll('img'), function (im) {
+      if (im.complete && im.naturalWidth) return im.decode ? im.decode().catch(function () {}) : null;
+      return new Promise(function (res) { im.onload = im.onerror = function () { res(); }; });
+    }));
   }
 
   function fitSize(text, sizes) {
@@ -883,7 +788,7 @@
     var F = slideSize(), host = $('#exportHost');
     host.innerHTML = slideHTML(idx);
     var node = host.firstChild;
-    return window.htmlToImage.toBlob(node, { width: F.w, height: F.h, pixelRatio: 1, cacheBust: false })
+    return imgsReady(node).then(function () { return window.htmlToImage.toBlob(node, { width: F.w, height: F.h, pixelRatio: 1, cacheBust: false }); })
       .then(function (blob) { host.innerHTML = ''; return blob; });
   }
   function zipFileName() {

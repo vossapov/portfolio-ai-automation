@@ -17,7 +17,7 @@
     { cap: 'Вступ: як зламують акаунти', scene: 'talk' },
     { cap: 'Практика: двофакторна перевірка', scene: 'laptops' },
     { cap: 'Робота в парах', scene: 'pairs' },
-    { cap: 'Перевіряємо надійність паролів', scene: 'close', who: 'p04', face: [28, 37, 21] },
+    { cap: 'Перевіряємо надійність паролів', scene: 'close', who: 'p04', face: [34, 27, 18] },
     { cap: 'Квест «Фішинг чи ні?»', scene: 'board' },
     { cap: 'Спільне фото групи', scene: 'group' }
   ];
@@ -55,28 +55,10 @@
     ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (x) { typo(x.nodeType === 3 ? x.parentNode : x); }); });
   }).observe(screen, { childList: true, subtree: true });
 
-  /* ───────────── ілюстративні «фото» (SVG-заглушки в кольорах бренду) ───────────── */
-  var SKIN = ['#e8c4a0', '#d9a77f', '#f0d2b4', '#c99272'];
-  var SHIRT = ['#1f3a5f', '#f28c38', '#2f7d6d', '#8a4fb8', '#5b6b7d', '#cfe3f2'];
-  function person(x, y, s, k) {
-    var head = '<circle cx="' + x + '" cy="' + (y - 20 * s) + '" r="' + (9 * s) + '" fill="' + SKIN[k % 4] + '"/>';
-    var hair = '<path d="M' + (x - 9 * s) + ' ' + (y - 21 * s) + 'a' + 9 * s + ' ' + 9 * s + ' 0 0 1 ' + 18 * s + ' 0q-9 ' + (-5 * s) + ' -' + 18 * s + ' 0z" fill="#3a2a20" opacity=".85"/>';
-    var body = '<path d="M' + (x - 15 * s) + ' ' + (y + 14 * s) + 'q0 -' + 22 * s + ' ' + 15 * s + ' -' + 22 * s + 'q' + 15 * s + ' 0 ' + 15 * s + ' ' + 22 * s + 'z" fill="' + SHIRT[k % 6] + '"/>';
-    return body + head + hair;
-  }
-  function laptop(x, y) { return '<rect x="' + (x - 12) + '" y="' + (y - 14) + '" width="24" height="15" rx="2" fill="#172233"/><rect x="' + (x - 10) + '" y="' + (y - 12) + '" width="20" height="11" fill="#cfe3f2"/><rect x="' + (x - 15) + '" y="' + (y + 1) + '" width="30" height="3" rx="1" fill="#5b6b7d"/>'; }
-  function photoSVG(ph, i) {
-    var bg = i % 2 ? '#fff6e8' : '#e4eef8', g = '';
-    var table = '<rect x="0" y="86" width="160" height="34" fill="#c9a37a"/><rect x="0" y="84" width="160" height="4" fill="#a8835c"/>';
-    var win = '<rect x="112" y="14" width="34" height="30" rx="2" fill="#fff" opacity=".8"/><path d="M129 14v30M112 29h34" stroke="' + bg + '" stroke-width="2"/>';
-    if (ph.scene === 'talk') g = win + '<rect x="18" y="16" width="62" height="40" rx="3" fill="#1f3a5f"/><path d="M28 44l12-12 10 8 14-16" stroke="#f28c38" stroke-width="3" fill="none"/>' + person(100, 82, 1.1, 1) + table + person(30, 110, .9, 2) + person(70, 112, .9, 3) + person(125, 110, .9, 4);
-    if (ph.scene === 'laptops') g = win + person(40, 84, 1, 0) + person(85, 84, 1, 3) + person(130, 84, 1, 5) + table + laptop(40, 96) + laptop(85, 96) + laptop(130, 96);
-    if (ph.scene === 'pairs') g = '<rect x="10" y="14" width="40" height="28" rx="2" fill="#f28c38" opacity=".25"/>' + person(55, 84, 1.1, 2) + person(85, 86, 1.05, 4) + table + laptop(70, 98);
-    if (ph.scene === 'close') g = win + person(62, 92, 1.5, 1) + person(118, 96, 1.2, 0) + table + laptop(90, 104);
-    if (ph.scene === 'board') g = '<rect x="20" y="12" width="120" height="50" rx="3" fill="#fff" stroke="#1f3a5f" stroke-width="2"/><rect x="30" y="22" width="44" height="30" rx="3" fill="#cfe3f2"/><rect x="86" y="22" width="44" height="30" rx="3" fill="#fdebdc"/><text x="52" y="42" font-size="11" text-anchor="middle" fill="#1f3a5f" font-family="sans-serif">так</text><text x="108" y="42" font-size="11" text-anchor="middle" fill="#a8541a" font-family="sans-serif">ні</text>' + person(30, 112, .9, 5) + person(62, 114, .9, 0) + person(96, 112, .9, 2) + person(130, 114, .9, 3);
-    if (ph.scene === 'group') g = '<rect x="14" y="10" width="132" height="18" rx="3" fill="#1f3a5f"/><text x="80" y="23" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">Цифрова школа · Очаків</text>' +
-      [20, 42, 64, 86, 108, 130].map(function (x, k) { return person(x + 5, 74, .85, k); }).join('') + [31, 53, 75, 97, 119].map(function (x, k) { return person(x + 5, 104, .9, k + 2); }).join('');
-    return '<svg viewBox="0 0 160 120" role="img" aria-label="Ілюстрація: ' + esc(ph.cap) + '"><rect width="160" height="120" fill="' + bg + '"/>' + g + '</svg>';
+  /* ───────────── фото заходу (згенеровані документальні знімки, /sab-paper/demo/kit/photos/) ───────────── */
+  var PHOTO_FILE = { talk: 'talk', laptops: 'laptops', pairs: 'pair', close: 'solo', board: 'board', group: 'group' };
+  function photoSVG(ph) {
+    return '<img src="/sab-paper/demo/kit/photos/' + PHOTO_FILE[ph.scene] + '.webp?v=ph-1" width="1094" height="810" alt="Фото із заходу: ' + esc(ph.cap) + '" loading="lazy" decoding="async">';
   }
 
   /* ───────────── каркас телефона ───────────── */

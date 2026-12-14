@@ -1,0 +1,113 @@
+/* crm-inbox — звернення за темами. Лише класи ci-*, поверх kit.css. */
+.ci-view { display: flex; flex-direction: column; gap: 16px; max-width: 900px; width: 100%; }
+.ci-view h1 { outline: none; }
+.o-btn svg, .o-badge svg, .o-source svg, .ci-ch svg, .ci-urgent h2 svg, .ci-okline svg, .ci-note svg {
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.o-badge svg, .o-source svg { width: 13px; height: 13px; }
+.ci-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ci-chs { gap: 6px; }
+.ci-sub { font-size: 13px; color: var(--d-ink-3); font-weight: 400; }
+
+/* канали */
+.ci-ch { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+.ci-ch svg { width: 18px; height: 18px; }
+.ci-ch--tg { background: #e3f1fb; color: #2a86c5; }
+.ci-ch--mail { background: var(--o-sun-soft); color: #b4601b; }
+.ci-ch--form { background: var(--o-sky); color: var(--o-navy); }
+
+/* вхідні */
+.ci-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ci-msg { display: flex; gap: 12px; align-items: flex-start; padding: 11px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--d-line); transition: border-color .3s, background-color .3s; }
+.ci-msg.is-tagged { animation: ci-tag .4s ease both; }
+.ci-msg.is-urgent { border-color: rgba(194, 59, 59, .35); background: #fff8f7; }
+.ci-msg-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ci-msg-top { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.ci-msg-top b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-msg-top time { flex: none; font-size: 12.5px; color: var(--d-ink-3); }
+.ci-msg-text { font-size: 14px; color: var(--d-ink-2); line-height: 1.4; }
+.ci-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ci-tags:empty { display: none; }
+.ci-who { margin-left: auto; }
+.ci-topic { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.ci-t-zapys { background: #e4eef8; color: #1f3a5f; }
+.ci-t-help { background: #f1e8fb; color: #6b3a99; }
+.ci-t-vol { background: #e3f4ec; color: #1f7a52; }
+.ci-t-part { background: #fdebdc; color: #9a4b0e; }
+.ci-t-compl { background: #fbe4e4; color: #a83232; }
+.ci-t-other { background: #eceef2; color: #5b6b7d; }
+.ci-urg svg { stroke-width: 2.4; }
+.ci-av-none { background: #c9ced8 !important; }
+.ci-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.ci-progress { font-size: 14px; color: var(--d-ink-2); font-weight: 500; }
+.ci-bar .o-typing i { background: #fff; }
+
+/* теми */
+.ci-urgent { border-radius: var(--o-r); background: #fff8f7; border: 1px solid rgba(194, 59, 59, .3); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; animation: ci-in .4s ease both; }
+.ci-urgent h2 { display: flex; align-items: center; gap: 8px; color: var(--d-bad); }
+.ci-urgent h2 svg { width: 20px; height: 20px; }
+.ci-urgent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+@media (min-width: 900px) { .ci-urgent ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ci-urgent li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 10px; padding: 8px 10px; }
+.ci-urgent li > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13.5px; line-height: 1.3; }
+.ci-urgent li > span:nth-child(2) span { color: var(--d-bad); font-size: 12.5px; }
+.ci-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.ci-tcard { display: flex; flex-direction: column; gap: 10px; padding: 14px; animation: ci-in .4s ease both; animation-delay: calc(var(--i) * 60ms); }
+.ci-tcard-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ci-n { font-size: 22px; line-height: 1; }
+.ci-tlist { list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--d-ink-2); display: flex; flex-direction: column; gap: 3px; }
+.ci-tlist li { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--d-bad); }
+.ci-tcard-f { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--d-ink-2); padding-top: 8px; border-top: 1px solid var(--d-line); }
+#ciWhy .o-ai-bubble { max-width: none; }
+
+/* чернетки */
+.ci-acc { display: flex; flex-direction: column; gap: 8px; }
+.ci-sec { background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r); scroll-margin-top: 150px; transition: border-color .2s, box-shadow .2s; }
+.ci-sec.is-open { border-color: var(--o-navy); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.ci-sec h2 { margin: 0; font: inherit; }
+.ci-sec-h { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; border-radius: var(--o-r); }
+.ci-sec-h:focus-visible { outline: 3px solid var(--d-accent-soft); outline-offset: -3px; }
+.ci-sec-t { font-size: 15.5px; font-weight: 600; display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.ci-sec-t .ci-dot { transform: translateY(-1px); }
+.ci-sec.is-ok .ci-sec-t { color: var(--d-ink-2); }
+.ci-sec-b { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; animation: ci-in .3s ease both; }
+.ci-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ci-quotes li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--d-ground); font-size: 14px; line-height: 1.45; }
+.ci-quotes time { font-size: 12.5px; color: var(--d-ink-3); }
+.ci-chat .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+.ci-chat .o-ai-bubble .o-btn { margin-top: 10px; }
+.ci-draft { font-size: 15px; }
+.ci-sign { font-size: 13.5px; color: var(--d-ink-2); margin-top: 6px !important; }
+.ci-pers { font-size: 14px; }
+.ci-edit { background: #fff1c2; color: inherit; border-radius: 3px; padding: 0 2px; }
+.ci-note { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--d-ink-2); }
+.ci-note svg { width: 14px; height: 14px; }
+.ci-sec-act { justify-content: flex-end; }
+.ci-okline { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--d-ok); font-weight: 600; }
+.ci-okline svg { width: 16px; height: 16px; stroke-width: 2.6; }
+
+/* готово */
+.ci-sum { display: flex; flex-direction: column; gap: 8px; }
+.ci-table td { vertical-align: middle; }
+
+/* плавна поява */
+.ci-view > * { animation: ci-in .35s ease both; }
+@keyframes ci-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ci-tag { 0% { background: var(--o-ai-soft); } 100% { } }
+@media (prefers-reduced-motion: reduce) {
+  .ci-view > *, .ci-msg.is-tagged, .ci-urgent, .ci-tcard, .ci-sec-b { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .ci-msg { padding: 10px 12px; gap: 10px; }
+  .ci-ch { width: 30px; height: 30px; }
+  .ci-sec-h { padding: 12px; }
+  .ci-sec-b { padding: 0 12px 12px; }
+  .ci-chat .o-ai-mark { display: none; }
+  .ci-bar .o-btn, .ci-sec-act .o-btn, .ci-view > .o-actions .o-btn { width: 100%; }
+  .ci-quotes .ci-ch { display: none; }
+}
+
+/* гід екскурсії: текст — звичайний абзац (лише в цьому демо) */
+body.ot-on .ot-say { display: block; align-self: center; }

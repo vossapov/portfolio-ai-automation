@@ -108,22 +108,24 @@
     return '<span class="mk-logo mk-logo--donor" style="--h:' + h + 'px"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2f7d6d"/><circle cx="14.5" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="25.5" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.6"/></svg><span class="mk-logo-t"><b>Партнерство</b><span>громад · фонд</span></span></span>';
   }
 
-  /* ілюстрація: схід сонця над обрієм — фірмовий мотив «Обрію» */
+  /* ілюстрація: документальне фото події (/sab-paper/demo/kit/photos/announce-*.webp)
+     + фірмовий мотив «Обрію» поверх — темна лінія обрію й тонка хвиля внизу */
+  var ART_PHOTO = { code: { f: 'announce-hack', alt: 'Підлітки з наставником працюють над прототипом за ноутбуками' },
+    heart: { f: 'announce-family', alt: 'Родини за чаєм на зимовій зустрічі' } };
   function art(symbol) {
-    var rays = '';
-    for (var k = 0; k < 9; k++) {
-      var a1 = Math.PI * (k / 9), a2 = Math.PI * ((k + 0.45) / 9), R = 900;
-      rays += '<polygon points="500,430 ' + (500 - R * Math.cos(a1)).toFixed(0) + ',' + (430 - R * Math.sin(a1)).toFixed(0) + ' ' + (500 - R * Math.cos(a2)).toFixed(0) + ',' + (430 - R * Math.sin(a2)).toFixed(0) + '" fill="' + C.cream + '" opacity=".07"/>';
-    }
-    var sym = symbol === 'heart'
-      ? '<path d="M500 395 C455 360 430 335 430 305 C430 283 447 268 467 268 C482 268 494 276 500 288 C506 276 518 268 533 268 C553 268 570 283 570 305 C570 335 545 360 500 395 Z" fill="' + C.navy + '"/>'
-      : '<text x="500" y="370" text-anchor="middle" font-family="Fixel Display, Fixel Text, sans-serif" font-weight="700" font-size="104" fill="' + C.navy + '">&lt;/&gt;</text>';
-    return '<svg class="mk-art" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<rect width="1000" height="560" fill="' + C.navy + '"/>' + rays +
-      '<circle cx="160" cy="120" r="5" fill="' + C.cream + '" opacity=".6"/><circle cx="820" cy="90" r="4" fill="' + C.cream + '" opacity=".5"/><circle cx="890" cy="210" r="6" fill="' + C.sunrise + '" opacity=".7"/><circle cx="90" cy="260" r="4" fill="' + C.sky + '" opacity=".6"/>' +
-      '<circle cx="500" cy="430" r="200" fill="' + C.sunrise + '"/>' + sym +
-      '<path d="M0 430 Q250 395 500 430 T1000 425 L1000 560 L0 560 Z" fill="' + C.ink + '"/>' +
-      '<path d="M0 470 Q260 450 520 478 T1000 470" stroke="' + C.sky + '" stroke-width="3" fill="none" opacity=".35"/></svg>';
+    var ph = ART_PHOTO[symbol] || ART_PHOTO.code;
+    return '<div class="mk-art mk-art--photo">' +
+      '<img src="/sab-paper/demo/kit/photos/' + ph.f + '.webp?v=ph-1" width="1600" height="1067" alt="' + esc(ph.alt) + '" decoding="async">' +
+      '<svg class="mk-art-horizon" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 60 Q250 25 500 60 T1000 55 L1000 120 L0 120 Z" fill="' + C.ink + '"/>' +
+        '<path d="M0 95 Q260 75 520 103 T1000 95" stroke="' + C.sunrise + '" stroke-width="4" fill="none" opacity=".9"/></svg>' +
+    '</div>';
+  }
+  function imgsReady(node) {
+    return Promise.all(Array.prototype.map.call(node.querySelectorAll('img'), function (im) {
+      if (im.complete && im.naturalWidth) return im.decode ? im.decode().catch(function () {}) : null;
+      return new Promise(function (res) { im.onload = im.onerror = function () { res(); }; });
+    }));
   }
 
   function fitSize(text, sizes) {
@@ -348,7 +350,7 @@
     var F = kind === 'story' ? STORY : POSTER, host = $('#exportHost');
     host.innerHTML = kind === 'story' ? storyHTML() : posterHTML();
     var node = host.firstChild;
-    return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    return Promise.all([document.fonts ? document.fonts.ready : null, imgsReady(node)]).then(function () {
       return window.htmlToImage.toBlob(node, { width: F.w, height: F.h, pixelRatio: kind === 'story' ? 1 : 2, cacheBust: false });
     }).then(function (blob) { host.innerHTML = ''; return blob; });
   }

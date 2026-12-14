@@ -65,16 +65,13 @@
     ].join('\n');
   }
 
-  /* ілюстрація відра фарби (SVG для прев’ю) */
+  /* фото відра фарби (згенерований студійний знімок товару KT-10231) — і для прев’ю, і для PNG */
+  var CAN_SRC = '/paper/biz/demo/img/KT-10231.webp?v=img-2';
+  var canImg = new Image();
+  var canReady = new Promise(function (res) { canImg.onload = canImg.onerror = function () { res(); }; });
+  canImg.src = CAN_SRC;
   function paintCanSVG() {
-    return '<svg class="bp-art-can" viewBox="0 0 80 80" aria-hidden="true">' +
-      '<ellipse cx="40" cy="68" rx="25" ry="6" fill="rgba(29,29,31,.14)"/>' +
-      '<path d="M18 22h44l-3 42c-.2 3-8.5 5-19 5s-18.8-2-19-5z" fill="#fff" stroke="#1d1d1f" stroke-width="2.2"/>' +
-      '<rect x="20" y="34" width="40" height="19" rx="2" fill="#c8102e"/>' +
-      '<text x="40" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="#fff">10 Л</text>' +
-      '<ellipse cx="40" cy="22" rx="22" ry="5.5" fill="#ffb400" stroke="#1d1d1f" stroke-width="2.2"/>' +
-      '<path d="M22 20c0-10 36-10 36 0" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"/>' +
-    '</svg>';
+    return '<img class="bp-art-can" src="' + CAN_SRC + '" width="640" height="640" alt="Фото товару: фарба інтер’єрна біла матова 10 л">';
   }
 
   /* HTML-прев’ю макета для post / story / a4 */
@@ -299,10 +296,13 @@
         '<div class="o-actions bp-actions">' +
           '<button type="button" class="o-btn o-btn--ghost" data-go="kit">' + K.icon('back') + ' Повернутися до правок</button>' +
         '</div>';
-      v.querySelectorAll('[data-preview]').forEach(function (preview) {
-        var canvas = renderPosterCanvas(preview.dataset.preview);
-        canvas.setAttribute('aria-hidden', 'true');
-        preview.appendChild(canvas);
+      canReady.then(function () {
+        v.querySelectorAll('[data-preview]').forEach(function (preview) {
+          if (preview.querySelector('canvas')) return;
+          var canvas = renderPosterCanvas(preview.dataset.preview);
+          canvas.setAttribute('aria-hidden', 'true');
+          preview.appendChild(canvas);
+        });
       });
     }
   };
@@ -492,23 +492,16 @@
     ctx.fillStyle = S.bigPrice ? BRAND.colors.dark : '#ffffff';
     ctx.fillText(saveTxt, ox + 16, y + cardH - sh - 22 + Math.round(sh * 0.22));
 
-    /* відро фарби справа */
+    /* фото відра фарби справа (множення, щоб світлий фон знімка злився з тлом макета) */
     var cx = pad + cardW + Math.round((W - pad * 2 - cardW) * 0.52);
     var cy = y + cardH / 2;
-    var canW = Math.round(W * 0.19), canH = Math.round(canW * 1.15);
-    ctx.fillStyle = 'rgba(29,29,31,0.12)';
-    ctx.beginPath(); ctx.ellipse(cx, cy + canH * 0.5, canW * 0.56, 16, 0, 0, Math.PI * 2); ctx.fill();
-    roundRect(ctx, cx - canW / 2, cy - canH / 2, canW, canH, 16);
-    ctx.fillStyle = '#fff'; ctx.fill();
-    ctx.lineWidth = 6; ctx.strokeStyle = BRAND.colors.dark; ctx.stroke();
-    ctx.fillStyle = BRAND.colors.primary;
-    ctx.fillRect(cx - canW / 2 + 4, cy - canH * 0.1, canW - 8, canH * 0.36);
-    ctx.fillStyle = BRAND.colors.accent;
-    ctx.fillRect(cx - canW / 2 - 4, cy - canH / 2, canW + 8, canH * 0.14);
-    ctx.strokeRect(cx - canW / 2 - 4, cy - canH / 2, canW + 8, canH * 0.14);
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-    ctx.font = '900 ' + Math.round(W * 0.036) + 'px ' + FONT;
-    ctx.fillText('10 Л', cx, cy + canH * 0.01);
+    var canS = Math.min(Math.round(W * 0.27), W - pad - (pad + cardW) + Math.round(W * 0.04));
+    if (canImg.naturalWidth) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(canImg, cx - canS / 2, cy - canS / 2, canS, canS);
+      ctx.restore();
+    }
 
     /* бонус колерування */
     var footH = Math.round(H * (kind === 'post' ? 0.1 : 0.075));
@@ -543,6 +536,7 @@
   }
 
   async function posterPng(kind) {
+    await canReady;
     var canvas = renderPosterCanvas(kind);
     return new Promise(function (resolve, reject) {
       canvas.toBlob(function (blob) {

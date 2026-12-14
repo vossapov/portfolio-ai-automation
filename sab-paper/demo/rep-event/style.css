@@ -56,6 +56,7 @@
 .ev-photo { margin: 0; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--d-line); background: #fff; animation: ev-in .35s both; }
 .ev-photo:nth-child(2) { animation-delay: .06s; } .ev-photo:nth-child(3) { animation-delay: .12s; } .ev-photo:nth-child(4) { animation-delay: .18s; } .ev-photo:nth-child(5) { animation-delay: .24s; } .ev-photo:nth-child(6) { animation-delay: .3s; }
 .ev-photo svg { display: block; width: 100%; height: auto; }
+.ev-ph-img > img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #e4eef8; }
 .ev-photo figcaption { font-size: 11.5px; line-height: 1.3; padding: 5px 7px 6px; color: var(--d-ink-2); }
 .ev-photo.is-flag { border-color: var(--d-warn); box-shadow: 0 0 0 2px var(--d-warn-soft); }
 .ev-ph-img { position: relative; display: block; overflow: hidden; }

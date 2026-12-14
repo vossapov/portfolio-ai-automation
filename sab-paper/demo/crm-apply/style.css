@@ -1,0 +1,121 @@
+/* crm-apply — заява з телефона в PDF. Лише класи ca-*, поверх kit.css. */
+.ca-view { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.ca-view h1 { outline: none; }
+.o-btn svg, .o-badge svg, .o-source svg, .ca-pre svg, .ca-hint svg, .ca-ok svg, .ca-warn svg, .ca-checks svg, .ca-scheme li svg, .ca-thumb > svg:not([viewBox="0 0 60 78"]), .ca-sent-ic svg, .ca-aside svg {
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.o-badge svg, .o-source svg { width: 13px; height: 13px; }
+
+/* телефон у рамці на десктопі */
+.ca-stagewrap { display: flex; gap: 28px; align-items: flex-start; justify-content: center; }
+.ca-aside { max-width: 230px; display: flex; gap: 10px; align-items: flex-start; margin-top: 80px; font-size: 13.5px; }
+.ca-aside svg { flex: none; width: 20px; height: 20px; }
+@media (max-width: 860px) { .ca-aside { display: none; } }
+.ca-phone { background: #fff; min-height: 0; }
+.ca-ph-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--d-line); }
+.ca-ph-top > span:last-child { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.ca-ph-top b { font-size: 14.5px; }
+.ca-ph-top small { font-size: 12.5px; color: var(--d-ink-2); }
+.ca-ph-body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 18px 18px 22px; }
+.ca-ph-actions { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.ca-ph-actions .o-btn { width: 100%; }
+.ca-small { margin: -6px 0 0; }
+.ca-pre { display: flex; gap: 8px; align-items: flex-start; margin: -4px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--o-cream); font-size: 13.5px; color: var(--d-ink-2); }
+.ca-pre svg { flex: none; width: 16px; height: 16px; color: var(--d-ok); margin-top: 2px; stroke-width: 2.6; }
+.ca-hint { min-height: 0; font-size: 13px; color: var(--d-ink-2); display: inline-flex; align-items: center; gap: 5px; }
+.ca-hint:empty { display: none; }
+.ca-hint svg { width: 14px; height: 14px; stroke-width: 2.6; }
+.ca-hint.is-ok { color: var(--d-ok); font-weight: 600; animation: ca-pop .35s ease both; }
+.ca-hint.is-bad { color: var(--d-bad); font-weight: 500; }
+.o-input { transition: border-color .2s, background-color .3s; }
+.ca-check { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--d-line-2); border-radius: 12px; font-size: 14.5px; line-height: 1.4; cursor: pointer; transition: background .2s, border-color .2s; }
+.ca-check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--o-navy); }
+.ca-check em { display: block; font-style: normal; color: var(--d-ink-2); font-size: 13px; margin-top: 4px; }
+.ca-check:has(input:checked) { border-color: var(--o-navy); background: var(--o-sky); }
+
+/* схема правильного знімка */
+.ca-scheme { margin: 0; display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--d-ground); }
+.ca-scheme-svg { width: 100%; height: auto; display: block; }
+.ca-scheme ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.ca-scheme li { display: flex; gap: 6px; align-items: center; }
+.ca-scheme li svg { width: 14px; height: 14px; color: var(--d-ok); stroke-width: 2.8; flex: none; }
+@media (max-width: 380px) { .ca-scheme { grid-template-columns: 1fr; } }
+
+/* документи */
+.ca-docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ca-docs > li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 10px; border: 1px solid var(--d-line); border-radius: 12px; background: #fff; transition: border-color .25s, background-color .25s; }
+.ca-docs > li > .o-btn { grid-column: 1 / -1; justify-self: stretch; margin-top: 6px; }
+.ca-docs > li.is-ok { border-color: rgba(31, 138, 91, .35); background: var(--d-ok-soft); }
+.ca-docs > li.is-bad { border-color: rgba(168, 100, 0, .35); background: var(--d-warn-soft); }
+.ca-thumb { width: 52px; height: 64px; border-radius: 8px; display: grid; place-items: center; background: var(--d-ground); color: var(--d-ink-3); overflow: hidden; }
+.ca-thumb > svg { width: 100%; height: 100%; }
+.ca-thumb > svg:not([viewBox="0 0 60 78"]) { width: 22px; height: 22px; }
+.ca-thumb.is-ok, .ca-thumb.is-bad { background: #fff; animation: ca-snap .45s ease both; }
+.ca-doc-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 14px; line-height: 1.35; }
+.ca-doc-t b { font-size: 14.5px; }
+.ca-doc-why { color: var(--d-ink-2); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.ca-ok, .ca-warn { display: inline-flex; gap: 6px; align-items: flex-start; font-size: 13px; font-weight: 500; animation: ca-pop .35s ease both; }
+.ca-ok { color: var(--d-ok); }
+.ca-warn { color: var(--d-warn); }
+.ca-ok svg, .ca-warn svg { flex: none; width: 14px; height: 14px; margin-top: 2px; stroke-width: 2.6; }
+.ca-complete { display: flex; flex-direction: column; gap: 6px; }
+.ca-complete-t { display: flex; justify-content: space-between; font-size: 14px; }
+.ca-complete .o-bar > i { background: var(--d-ok); transition: width .6s ease; }
+
+/* надіслано */
+.ca-sent { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 36px 6px; }
+.ca-sent p { margin: 0; }
+.ca-sent-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--d-ok-soft); color: var(--d-ok); animation: ca-snap .5s ease both; }
+.ca-sent-ic svg { width: 32px; height: 32px; stroke-width: 2.6; }
+
+/* координатор */
+.ca-desk { display: flex; flex-direction: column; gap: 16px; max-width: 980px; }
+.ca-desk-h { display: flex; flex-direction: column; gap: 10px; }
+.ca-desk-grid { display: grid; gap: 14px; }
+@media (min-width: 900px) { .ca-desk-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; } }
+.ca-form .o-h2, .ca-side .o-h2 { margin-bottom: 10px; }
+.ca-dl { margin: 0; display: flex; flex-direction: column; }
+.ca-dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--d-line); font-size: 14.5px; animation: ca-row .4s ease both; animation-delay: calc(var(--i) * 45ms); }
+.ca-dl > div:last-child { border-bottom: 0; }
+.ca-dl dt { color: var(--d-ink-2); }
+.ca-dl dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.ca-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ca-side .o-ai-bubble { max-width: none; flex: 1; min-width: 0; }
+.ca-checks { list-style: none; padding: 0 !important; margin: 6px 0 0 !important; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.ca-checks li { display: flex; gap: 6px; align-items: flex-start; }
+.ca-checks svg { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--d-ok); stroke-width: 2.6; }
+.ca-checks li:has(circle) svg { color: var(--d-warn); }
+.ca-desk-act { justify-content: flex-end; min-height: 44px; }
+.ca-desk-act .o-btn { animation: ca-pop .35s ease both; }
+
+/* готово */
+.ca-paper { background: #fff; border: 1px solid var(--d-line); border-radius: 6px; box-shadow: var(--o-shadow); padding: 26px 30px; max-width: 580px; animation: ca-row .5s ease both; }
+.ca-paper-mark { font-size: 11.5px; color: var(--d-ink-3); margin-bottom: 10px; }
+.ca-paper-org { font-size: 12.5px; color: var(--o-navy); font-weight: 600; }
+.ca-paper-t { font-size: 19px; font-weight: 700; line-height: 1.25; margin-top: 10px; }
+.ca-paper-s { font-size: 13px; color: var(--d-ink-2); margin: 4px 0 12px; }
+.ca-paper-dl { margin: 0; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+.ca-paper-dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; }
+.ca-paper-dl dt { color: var(--d-ink-2); }
+.ca-paper-dl dd { margin: 0; overflow-wrap: anywhere; }
+.ca-paper-foot { margin-top: 12px; font-size: 12.5px; color: var(--d-ink-2); }
+
+/* плавна поява екранів */
+.ca-view > * { animation: ca-row .35s ease both; }
+@keyframes ca-row { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ca-pop { from { opacity: 0; transform: scale(.96); } }
+@keyframes ca-snap { 0% { opacity: 0; transform: scale(.85); } 60% { opacity: 1; transform: scale(1.04); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ca-view > *, .ca-dl > div, .ca-paper, .ca-hint.is-ok, .ca-ok, .ca-warn, .ca-thumb.is-ok, .ca-thumb.is-bad, .ca-sent-ic, .ca-desk-act .o-btn { animation: none; }
+  .ca-complete .o-bar > i { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .ca-paper { padding: 20px 16px; }
+  .ca-paper-dl > div, .ca-dl > div { grid-template-columns: 1fr; gap: 0; }
+  .ca-desk-act .o-btn, .ca-view > .o-actions .o-btn { width: 100%; }
+  .ca-side .o-ai-mark { display: none; }
+}
+
+/* гід екскурсії: текст — звичайний абзац (лише в цьому демо) */
+body.ot-on .ot-say { display: block; align-self: center; }
