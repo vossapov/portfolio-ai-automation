@@ -1,6 +1,8 @@
 /* Home hero: art full-bleed — the whole first screen down to the torn edge, copy over it. */
 .hero.hero--sheet { position: relative; min-height: 100svh; display: grid; align-items: center; }
-.hero--sheet .hero-sheet { position: absolute; inset: 0; z-index: 0; max-width: none; filter: none; animation: none; }
+.hero--sheet .hero-sheet { position: absolute; inset: 0 0 0 var(--art-l, 0); z-index: 0; max-width: none; filter: none; animation: none; }
+/* pages whose art has its subject on the left shift the art right (set --art-l on the section); the copy sits on plain navy */
+.hero--sheet { background-color: var(--navy); }
 .hero--sheet .hero-sheet-art { position: absolute; inset: 0; aspect-ratio: auto; clip-path: none; transform: none; background: var(--navy); }
 .hero--sheet .hero-sheet-art img, .hero--sheet .hero-sheet-art video { object-fit: cover; object-position: 70% 55%; }
 /* readability: navy veil under the copy column, clear over the art on the right */
@@ -13,7 +15,7 @@
 /* phones/tablets: copy first, then the art edge to edge down to the torn edge (no card) */
 @media (max-width: 1100px) {
   .hero.hero--sheet { min-height: 0; display: block; padding-bottom: 0; overflow: hidden; }
-  .hero--sheet .hero-sheet { position: relative; inset: auto; margin: 24px 0 0 calc(50% - 50vw); width: 100vw; }
+  .hero--sheet .hero-sheet { position: relative; inset: auto; margin: 24px 0 0 calc(50% - 50vw); width: 100vw; --art-l: 0; }
   .hero--sheet .hero-sheet-art { position: relative; aspect-ratio: 4 / 3; }
   .hero--sheet .hero-sheet-art img, .hero--sheet .hero-sheet-art video { object-position: 50% 50%; }
   .hero--sheet .hero-sheet-art::after { background: linear-gradient(180deg, rgba(26, 39, 54, 1) 0%, rgba(26, 39, 54, 0) 22%); }
@@ -30,3 +32,10 @@
 .hero--sheet .hero-copy { transform: translate3d(0, calc(var(--sp, 0) * -40px), 0); }
 
 .hero--sheet .lede { text-wrap: pretty; }
+
+/* shifted art (--art-l): feather its left edge into the navy so there is no visible panel edge */
+@media (min-width: 1101px) {
+  .hero--sheet[style*="--art-l"] .hero-sheet-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 8%, #000 34%); mask-image: linear-gradient(90deg, transparent 0, transparent 8%, #000 34%); }
+  .hero--sheet[style*="--art-l"] .hero-sheet-art img, .hero--sheet[style*="--art-l"] .hero-sheet-art video { object-position: var(--art-pos, 70% 55%); }
+  .hero--sheet[style*="--art-l"] .hero-sheet-art::after { background: linear-gradient(180deg, rgba(26, 39, 54, .55) 0%, rgba(26, 39, 54, 0) 22%); }
+}
