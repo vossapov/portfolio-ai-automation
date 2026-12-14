@@ -199,7 +199,7 @@ window.SAB_EN = {
   "form.failMail": "By email",
   "form.failCopy": "Copy the text",
   "ftr.aria": "Other links",
-  "ftr.other": "Other directions: business, design teams, personal tasks",
+  "ftr.other": "Other directions: business, personal tasks, training",
   "ftr.portfolio": "Design portfolio",
   "s1.k1": "Data, photos and receipts in one place",
   "s1.k2": "The report in your donor’s format",

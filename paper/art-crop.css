@@ -1,0 +1,8 @@
+/* "Other directions" cards: zoom each direction scene onto its subject.
+   The art leaves a calm navy field top-left that reads as empty in a small card. Same values as the home chooser (pick.css). */
+.dir-img img[src*="biz-hero"], img.dir-art[src*="biz-hero"],
+.dir-img img[src*="paper2-hero"], img.dir-art[src*="paper2-hero"],
+.dir-img img[src*="personal-hero"], img.dir-art[src*="personal-hero"] { object-position: var(--zp, 50% 50%); transform: scale(var(--z, 1)); transform-origin: var(--zo, 50% 50%); }
+.dir-img img[src*="biz-hero"], img.dir-art[src*="biz-hero"] { --z: 1.32; --zo: 100% 92%; }
+.dir-img img[src*="paper2-hero"], img.dir-art[src*="paper2-hero"] { --z: 1.6; --zp: 100% 100%; --zo: 100% 100%; }
+.dir-img img[src*="personal-hero"], img.dir-art[src*="personal-hero"] { --z: 1.28; --zp: 50% 100%; --zo: 100% 96%; }

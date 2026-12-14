@@ -233,6 +233,6 @@ Object.assign(window.SAB_EN, {
   "dir.it.d": "Guides, briefs, wireframes and layout checks before handoff to development.",
 
   "ftr.aria": "Other links",
-  "ftr.other": "All directions: business, non-profits, personal tasks, design teams",
+  "ftr.other": "All directions: business, non-profits, personal tasks, training",
   "ftr.portfolio": "Design portfolio"
 });

@@ -5,3 +5,5 @@
 .hero-geo::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--yellow); clip-path: var(--cut-s3); transform: rotate(-6deg); }
 @media (max-width: 1240px) and (min-width: 641px) { .brand-text .brand-geo { font-size: 12px; } }
 @media (max-width: 640px) { .brand-text .brand-geo { display: none; } }
+/* Direction pages have a longer menu and no room for the second line; the hero line carries the service area there. Home keeps it. */
+.hdr-row:has(.nav > a:nth-child(4)):not(:has(.nav a[href="#dirs"])) .brand-text .brand-geo { display: none; }

@@ -19,5 +19,6 @@ Object.assign(window.SAB_EN, {
   "train.off.t": "Training at your office",
   "train.off.d": "I come to you in Mykolaiv or Mykolaiv Oblast. We work at your team’s own desks, with the software you already have.",
   "train.off.m": "2–4 hours",
-  "train.note": "If you later want to automate part of this work, I can set up a system for it."
+  "train.note": "If you later want to automate part of this work, I can set up a system for it.",
+  "train.more": "Programme and formats"
 });

@@ -2,7 +2,7 @@
    (which supplies SAB_RT and the shared EN base) and before /sab-paper/sab.js. Every key used on this page is set here. */
 Object.assign(window.SAB_EN, {
   "doc.title": "Automation systems for business, non-profits and people — Valentyn Ihnatov",
-  "doc.desc": "I build automation systems for shops, non-profits, design teams and personal routines. Try the demos or book a free first call.",
+  "doc.desc": "I build automation systems for shops, non-profits and personal routines, and run AI literacy training for teams. Try the demos or book a free first call.",
   "skip": "Skip to content",
   "brand.aria": "sab.ai — back to top",
   "brand.name": "Valentyn Ihnatov",
@@ -22,13 +22,13 @@ Object.assign(window.SAB_EN, {
   "hero.note": "The first call is 30 minutes and free.",
   "hero.alt": "Editorial collage: hands with a phone, a calculator and a pile of bills on the left, a yellow strip leading to a clean sheet where a hand calmly writes with a pen.",
 
-  "dirs.title": "Where an assistant <mark>takes over routine</mark>",
-  "dirs.lede": "For a shop that means prices and stock, for a non-profit a donor report, for a design team a mockup check against the guide. Pick your area and walk through a demo on made-up data.",
+  "dirs.title": "Where automation <mark>takes over routine</mark>",
+  "dirs.lede": "For a shop that means prices and stock, for a non-profit a donor report, for you personally a sorted inbox. Pick your area and walk through a demo on made-up data.",
   "dirs.gets": "What it takes on",
   "dirs.more": "Services and demos",
-  "dirs.n1": "1 of 4",
-  "dirs.n2": "2 of 4",
-  "dirs.n3": "3 of 4",
+  "dirs.n1": "1 of 3",
+  "dirs.n2": "2 of 3",
+  "dirs.n3": "3 of 3",
   "dirs.n4": "4 of 4",
 
   "d1.k": "Automation for business",
@@ -125,6 +125,7 @@ Object.assign(window.SAB_EN, {
   "ftopic.ngo": "Non-profit",
   "ftopic.personal": "Personal assistant",
   "ftopic.it": "Design team",
+  "ftopic.training": "Team training",
   "ftopic.other": "Something else",
   "form.name": "Your name",
   "form.org": "Company or organisation",

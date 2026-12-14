@@ -1,0 +1,34 @@
+/* Home: «Що вас цікавить?» — four direction cards right after the hero. Paper tokens from sab-paper/paper.css. */
+.pick { padding: clamp(48px, 6vw, 88px) 0 clamp(24px, 3vw, 40px); scroll-margin-top: calc(var(--hdr) + 12px); }
+.pick-grid { list-style: none; margin: clamp(24px, 3.4vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+.pick-grid > li { filter: drop-shadow(0 1px 0 rgba(40, 30, 10, .06)) drop-shadow(0 8px 14px rgba(30, 25, 10, .12)); }
+.pick-grid > li:nth-child(odd) { transform: rotate(-.5deg); }
+.pick-grid > li:nth-child(even) { transform: rotate(.4deg); }
+.pick-card { height: 100%; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: var(--paper) var(--grain); clip-path: var(--cut-b2); transition: transform .25s var(--ease); }
+.pick-card:hover { transform: translateY(-3px); }
+.pick-card:focus-visible { outline: none; }
+.pick-card:focus-visible .pick-name { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; }
+.pick-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--navy) var(--grain); }
+.pick-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--zp, 50% 50%); transform: scale(var(--z, 1)); transform-origin: var(--zo, 50% 50%); transition: transform .5s var(--ease); }
+/* zoom each scene onto its subject: the art leaves a calm navy field top-left that reads as empty in a small card */
+.pick-img--biz { --z: 1.32; --zo: 100% 92%; }
+.pick-img--ngo { --z: 1.6; --zp: 100% 100%; --zo: 100% 100%; }
+.pick-img--personal { --z: 1.28; --zp: 50% 100%; --zo: 100% 96%; }
+.pick-img--meet img { object-position: 50% 45%; }
+.pick-card:hover .pick-img img { transform: scale(calc(var(--z, 1) * 1.04)); }
+.pick-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 8px 12px; padding: clamp(16px, 1.6vw, 22px); }
+.pick-name { grid-column: 1 / -1; font: 600 clamp(19px, 1.5vw, 22px)/1.2 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.pick-text { font-size: 15.5px; line-height: 1.45; color: var(--ink-2); padding-bottom: 2px; text-wrap: pretty; }
+.pick-go { align-self: end; display: grid; place-items: center; width: 40px; height: 40px; background: var(--yellow); color: var(--ink); clip-path: var(--cut-s3); }
+.pick-go .ic { width: 20px; height: 20px; }
+@media (max-width: 1100px) { .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .pick-grid { grid-template-columns: minmax(0, 1fr); }
+  .pick-grid > li { transform: none !important; }
+  .pick-img { aspect-ratio: 16 / 8; }
+  .pick-img--personal { --z: 1.05; }
+  .pick-body { padding: 14px 16px 16px; }
+  .pick-text { font-size: 15px; }
+  .pick-go { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .pick-card, .pick-img img { transition: none; } }
