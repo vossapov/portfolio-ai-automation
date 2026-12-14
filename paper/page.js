@@ -1,10 +1,10 @@
-/* /paper/: дрібниці поверх /sab-paper/sab.js — мова в посиланнях на інші паперові сторінки й заглушка для ще не готового арту героя. */
+/* /paper/: дрібниці поверх /ngo/sab.js — мова в посиланнях на інші паперові сторінки й заглушка для ще не готового арту героя. */
 (function () {
   'use strict';
   var d = document;
   var lang = d.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ua';
   /* keep the chosen language when moving between paper pages (demos stay Ukrainian, so they are left alone) */
-  d.querySelectorAll('a[href="/"], a[href^="/paper/"], a[href^="/sab-paper/"]').forEach(function (a) {
+  d.querySelectorAll('a[href^="/"], a[href^="/ngo/"]').forEach(function (a) {
     var href = a.getAttribute('href');
     if (href.indexOf('/demo/') !== -1) return;
     var u = new URL(href, location.origin); u.searchParams.set('lang', lang);

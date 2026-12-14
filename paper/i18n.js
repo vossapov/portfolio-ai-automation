@@ -1,5 +1,5 @@
-/* EN copy for /paper/ — the overview of all directions (Ukrainian is the HTML source). Loaded after /sab-paper/i18n.js
-   (which supplies SAB_RT and the shared EN base) and before /sab-paper/sab.js. Every key used on this page is set here. */
+/* EN copy for /paper/ — the overview of all directions (Ukrainian is the HTML source). Loaded after /ngo/i18n.js
+   (which supplies SAB_RT and the shared EN base) and before /ngo/sab.js. Every key used on this page is set here. */
 Object.assign(window.SAB_EN, {
   "doc.title": "Automation systems for business, non-profits and people — Valentyn Ihnatov",
   "doc.desc": "I build automation systems for shops, non-profits and personal routines, and run AI literacy training for teams. Try the demos or book a free first call.",

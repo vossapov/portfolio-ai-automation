@@ -1,4 +1,4 @@
-/* Pricing block for /paper/ (home), /paper/biz/ and /sab-paper/ (NGO). Paper tokens come from sab-paper/paper.css. */
+/* Pricing block for /paper/ (home), /biz/ and /ngo/ (NGO). Paper tokens come from sab-paper/paper.css. */
 .prices { padding: clamp(64px, 8vw, 112px) 0; background: var(--ground); scroll-margin-top: calc(var(--hdr) + 12px); }
 .prices-head { max-width: 46em; }
 

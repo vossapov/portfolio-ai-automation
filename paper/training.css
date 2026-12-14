@@ -1,4 +1,4 @@
-/* Team-training block (#training) for /paper/ pages and /sab-paper/. Markup: /paper/training-snippet.html.
+/* Team-training block (#training) for /paper/ pages and /ngo/. Markup: /paper/training-snippet.html.
    Paper tokens (--paper, --navy, --yellow, --cut-*, --grain) come from sab-paper/paper.css; load after it. */
 .training { position: relative; padding: clamp(64px, 8vw, 112px) 0; background: var(--paper) var(--grain); scroll-margin-top: calc(var(--hdr) + 12px); }
 

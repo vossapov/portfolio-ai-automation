@@ -1,0 +1,150 @@
+/* «Обрій · робочий простір» — спільна оболонка всіх 11 демо на /ngo/.
+   Підключається ПІСЛЯ /ai/nonprofit/demo/demo.css і stage.css. Кожне демо додає свій style.css зверху,
+   але бере кольори, кнопки, картки, поля й бульбашки помічника звідси, щоб усі демо виглядали
+   як одна система однієї організації. */
+
+:root {
+  --o-navy: #1f3a5f;
+  --o-navy-2: #2d4d78;
+  --o-sun: #f28c38;
+  --o-sun-soft: #fdebdc;
+  --o-cream: #fff6e8;
+  --o-sky: #e4eef8;
+  --d-accent: #2d5b94;          /* перекриває фіолетовий акцент demo.css */
+  --d-accent-soft: #e4eef8;
+  --o-ai: #6a45e0;              /* колір ШІ-помічника — той самий фіолетовий, що на сторінці */
+  --o-ai-soft: #efeaff;
+  --o-r: 14px;
+  --o-shadow: 0 1px 2px rgba(23, 34, 51, .06), 0 6px 18px -8px rgba(23, 34, 51, .18);
+}
+
+/* ───── шапка застосунку всередині рамки ───── */
+.o-app { display: flex; flex-direction: column; min-height: 100%; flex: 1; }
+.o-top {
+  display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--d-line);
+  background: #fff; position: sticky; top: 0; z-index: 5;
+}
+.o-mark {
+  flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--o-navy) 55%, var(--o-sun) 56%); color: #fff; font-weight: 800; font-size: 15px;
+}
+.o-top-title { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.o-top-title b { font-size: 15px; font-weight: 700; }
+.o-top-title span { font-size: 12.5px; color: var(--d-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o-top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.o-avatar {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-size: 12px; font-weight: 700; background: var(--o-navy);
+}
+.o-avatar--sm { width: 26px; height: 26px; font-size: 10.5px; }
+
+.o-main { flex: 1; padding: 22px 20px 28px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 720px) { .o-main { padding: 28px 32px 36px; } }
+
+/* ───── кроки флоу (без номерів-пагінації: назви кроків) ───── */
+.o-steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.o-step {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; color: var(--d-ink-3); background: transparent; border: 1px solid var(--d-line);
+}
+@media (max-width: 600px) { .o-steps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; } .o-steps::-webkit-scrollbar { display: none; } .o-step { flex: none; } }
+.o-step svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.o-step.is-done { color: var(--d-ok); border-color: transparent; background: var(--d-ok-soft); }
+.o-step.is-now { color: #fff; background: var(--o-navy); border-color: var(--o-navy); }
+
+/* ───── типографіка ───── */
+.o-h1 { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.o-h2 { font-size: 18px; line-height: 1.3; font-weight: 700; }
+.o-lead { color: var(--d-ink-2); font-size: 15.5px; }
+.o-muted { color: var(--d-ink-2); font-size: 14px; }
+.o-label { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--d-ink-3); }
+
+/* ───── картки ───── */
+.o-card { background: #fff; border: 1px solid var(--d-line); border-radius: var(--o-r); padding: 16px 18px; box-shadow: var(--o-shadow); }
+.o-card--flat { box-shadow: none; }
+.o-card--hi { border-color: var(--o-navy); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.o-grid { display: grid; gap: 12px; }
+@media (min-width: 720px) { .o-grid--2 { grid-template-columns: 1fr 1fr; } .o-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* ───── кнопки ───── */
+.o-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 15px; cursor: pointer;
+  background: var(--o-navy); color: #fff; text-decoration: none; transition: background .15s, box-shadow .15s;
+}
+.o-btn:hover { background: var(--o-navy-2); }
+.o-btn:disabled { opacity: .45; cursor: default; }
+.o-btn--ghost { background: #fff; color: var(--d-ink); border-color: var(--d-line-2); }
+.o-btn--ghost:hover { background: var(--o-sky); }
+.o-btn--sun { background: var(--o-sun); color: #1b1208; }
+.o-btn--sun:hover { background: #e47c26; }
+.o-btn--sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.o-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.o-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ───── поля ───── */
+.o-field { display: flex; flex-direction: column; gap: 6px; }
+.o-field > span { font-size: 14px; font-weight: 600; }
+.o-input, .o-select, .o-textarea {
+  width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--d-line-2); border-radius: 12px; background: #fff; font-size: 15.5px;
+}
+.o-textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
+.o-input:focus, .o-select:focus, .o-textarea:focus { outline: none; border-color: var(--o-navy); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+.o-prefilled { background: var(--o-cream); }   /* найімовірніша відповідь уже підставлена */
+
+/* ───── чипи, бейджі, статуси ───── */
+.o-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.o-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--d-line-2); background: #fff; font-size: 14px; font-weight: 500;
+}
+.o-chip[aria-pressed="true"], .o-chip.is-on { background: var(--o-navy); color: #fff; border-color: var(--o-navy); }
+.o-badge { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--o-sky); color: var(--o-navy); }
+.o-badge--ok { background: var(--d-ok-soft); color: var(--d-ok); }
+.o-badge--warn { background: var(--d-warn-soft); color: var(--d-warn); }
+.o-badge--bad { background: var(--d-bad-soft); color: var(--d-bad); }
+.o-badge--ai { background: var(--o-ai-soft); color: var(--o-ai); }
+
+/* ───── таблиця ───── */
+.o-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.o-table th { text-align: left; font-size: 12.5px; font-weight: 600; color: var(--d-ink-3); padding: 8px 10px; border-bottom: 1px solid var(--d-line); }
+.o-table td { padding: 10px; border-bottom: 1px solid var(--d-line); vertical-align: top; }
+.o-table tr.is-hi td { background: var(--o-cream); }
+.o-scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ───── прогрес ───── */
+.o-bar { height: 8px; border-radius: 99px; background: var(--d-line); overflow: hidden; }
+.o-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--o-navy); }
+
+/* ───── ШІ-помічник ───── */
+.o-ai { display: flex; gap: 10px; align-items: flex-start; }
+.o-ai-mark {
+  flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--o-ai-soft); color: var(--o-ai);
+}
+.o-ai-mark svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.o-ai-bubble { background: var(--o-ai-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; font-size: 15px; line-height: 1.5; max-width: 62ch; }
+.o-ai-bubble p + p, .o-ai-bubble p + ul, .o-ai-bubble ul + p { margin-top: 8px; }
+.o-ai-bubble ul { margin: 0; padding-left: 20px; }
+.o-me { display: flex; justify-content: flex-end; }
+.o-me-bubble { background: var(--o-navy); color: #fff; border-radius: 14px 4px 14px 14px; padding: 10px 14px; font-size: 15px; max-width: 52ch; }
+.o-source {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 10px; border-radius: 8px;
+  background: #fff; border: 1px solid rgba(106, 69, 224, .25); font-size: 13px; color: var(--o-ai); font-weight: 500;
+}
+.o-source svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.o-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+.o-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--o-ai); opacity: .35; animation: o-dot 1s infinite; }
+.o-typing i:nth-child(2) { animation-delay: .15s; } .o-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes o-dot { 50% { opacity: 1; transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .o-typing i { animation: none; opacity: .7; } }
+
+/* «вигадані дані» — дрібна позначка всередині застосунку, якщо треба біля документа */
+.o-demo-mark { font-size: 12px; color: var(--d-ink-3); }
+
+/* телефонна рамка для мобільних флоу (rep-event, crm-member) всередині демо-рамки */
+.o-phone {
+  width: min(390px, 100%); margin: 0 auto; border: 10px solid #172233; border-radius: 38px; background: var(--d-ground);
+  min-height: 640px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--o-shadow);
+}
+@media (max-width: 600px) { .o-phone { border: 0; border-radius: 0; box-shadow: none; min-height: 0; width: 100%; } }

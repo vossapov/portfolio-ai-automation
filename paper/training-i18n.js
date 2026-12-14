@@ -1,5 +1,5 @@
 /* EN copy for the team-training block (#training, markup in /paper/training-snippet.html; Ukrainian is the HTML source).
-   Load after the page's own i18n file(s) and before /sab-paper/sab.js. */
+   Load after the page's own i18n file(s) and before /ngo/sab.js. */
 Object.assign(window.SAB_EN, {
   "train.kicker": "Team training",
   "train.title": "I teach your team to <mark>use AI</mark> in your own line of work",

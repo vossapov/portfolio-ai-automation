@@ -62,7 +62,7 @@ window.SAB_EN = {
   "s1.proofLink": "Try the demo",
   "s1.cta": "Discuss reporting",
   "s2.altBefore": "Evening: the head of the organisation with a laptop among piles of announcements and sticky notes; a missed deadline is crossed out on the calendar.",
-  "s2.altAfter": "Morning: the head of the organisation with a cup of tea calmly reads a short list of grant calls on her phone.",
+  "s2.altAfter": "Morning: the team at a board with a short list of grant calls and deadlines; the head of the organisation, folder in hand, marks the right one while a colleague drinks tea.",
   "s2.b1": "The call closed yesterday",
   "s2.b2": "23 open tabs",
   "s2.a1": "This week’s picks",
@@ -199,7 +199,7 @@ window.SAB_EN = {
   "form.failMail": "By email",
   "form.failCopy": "Copy the text",
   "ftr.aria": "Other links",
-  "ftr.other": "Other directions: business, design teams, personal tasks",
+  "ftr.other": "Other directions: business, personal tasks, training",
   "ftr.portfolio": "Design portfolio",
   "s1.k1": "Data, photos and receipts in one place",
   "s1.k2": "The report in your donor’s format",
@@ -227,7 +227,7 @@ window.SAB_EN = {
   "s4.c3": "Stories",
   "s4.short": "Poster set is ready",
   "s3.sub": "A custom CRM for your project is easy.",
-  "proc.alt": "Valentyn with his Labrador shows a non-profit team a plan on a laptop; everyone at the table with tea, smiling.",
+  "proc.alt": "First meeting: three people at a round table go over a process diagram on a large sheet, with coffee and a notebook nearby.",
   "work.lede": "Each one built for a specific team’s task."
 };
 

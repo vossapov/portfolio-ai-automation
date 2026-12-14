@@ -1,4 +1,4 @@
-/* EN copy for the pricing block (#prices). Load after the page i18n and before /sab-paper/sab.js. */
+/* EN copy for the pricing block (#prices). Load after the page i18n and before /ngo/sab.js. */
 Object.assign(window.SAB_EN, {
   "nav.prices": "Pricing",
   "prices.title": "What <mark>automation</mark> costs",

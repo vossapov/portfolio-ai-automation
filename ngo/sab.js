@@ -68,11 +68,11 @@
   /* ---------- hero: cues appear one at a time, timed to the loop (video clock when a clip plays, wall clock otherwise) ---------- */
   var stage = d.querySelector('.hero-stage');
   /* preview of the alternative scene: ?hero=arches */
-  if (stage && params.get('hero') === 'arches') {
+  if (stage && params.get('hero') === 'b') {
     d.querySelector('.hero').classList.add('hero--arches');
     var himg = stage.querySelector('.hero-img');
-    himg.srcset = '/ngo/assets/hero2-B-arches-960.webp 960w, /ngo/assets/hero2-B-arches-1536.webp 1536w';
-    himg.src = '/ngo/assets/hero2-B-arches-1536.webp';
+    himg.srcset = '/ngo/assets/paper-hero-b-960.webp 960w, /ngo/assets/paper-hero-b-1536.webp 1536w';
+    himg.src = '/ngo/assets/paper-hero-b-1536.webp';
   }
   if (stage) {
     var cues = Array.prototype.map.call(stage.querySelectorAll('.cue'), function (el) {
