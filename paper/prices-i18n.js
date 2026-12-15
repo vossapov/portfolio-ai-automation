@@ -1,5 +1,13 @@
 /* EN copy for the pricing block (#prices). Load after the page i18n and before /ngo/sab.js. */
 Object.assign(window.SAB_EN, {
+  "prices.crm3biz": "A knowledge base of your business: catalogue, price lists, procedures and brand style",
+  "prices.crm3ngo": "An organisation knowledge base: charter, programmes, donor templates and brand book",
+  "prices.crm5biz": "Deployed on your server or a company computer",
+  "prices.crm5ngo": "Deployed on your server or an organisation computer",
+  "prices.oneLeadBiz": "For example, scheduled ads, stock control or invoice checks.",
+  "prices.oneLeadNgo": "For example, donor reports, a shortlist of grant calls or announcements that follow your brand book.",
+  "prices.lecLeadBiz": "For your team, online or at your office.",
+  "prices.lecLeadNgo": "For your team, online or on site at your office.",
   "nav.prices": "Pricing",
   "prices.title": "What <mark>automation</mark> costs",
   "prices.lede": "These are starting prices. I name the exact sum and timeline after the first call, once it’s clear how many departments and tasks are involved.",

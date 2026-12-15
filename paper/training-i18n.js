@@ -1,6 +1,8 @@
 /* EN copy for the team-training block (#training, markup in /paper/training-snippet.html; Ukrainian is the HTML source).
    Load after the page's own i18n file(s) and before /ngo/sab.js. */
 Object.assign(window.SAB_EN, {
+  "train.ledeBiz": "I run on-site and online training for company teams. The examples come from your own business: replies to customers, product cards, ad copy, spreadsheets and contracts.",
+  "train.ledeNgo": "I run on-site and online training for non-profit and foundation teams. We work on your real tasks: donor reports, grant applications, event announcements and paperwork.",
   "train.kicker": "Team training",
   "train.title": "I teach your team to <mark>use AI</mark> in your own line of work",
   "train.lede": "I run on-site and online training for businesses and non-profits. The examples come from your field: replies to clients, product descriptions, donor reports or grant applications.",

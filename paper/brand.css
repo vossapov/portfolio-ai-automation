@@ -31,3 +31,9 @@
   .hdr-all { font-size: 12px; padding: 8px 0; }
   .lang a { min-width: 32px; padding: 7px 6px; font-size: 12px; }
 }
+
+/* nav: «Усі напрями» — quiet way back to the overview (all direction pages) */
+.nav a.nav-all { color: var(--ink-3); }
+.nav a.nav-all::before { content: "← "; }
+/* seven nav links (/ngo/ with «Усі напрями»): tighter links so the tagline keeps its room */
+.hdr-row:has(.nav > a:nth-child(7)) .nav a { padding-inline: 8px; font-size: 15px; }

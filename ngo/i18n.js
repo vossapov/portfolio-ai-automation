@@ -258,6 +258,7 @@ window.SAB_RT = {
 
 /* ngo-20: hero, digital-system service, service details, process road */
 Object.assign(window.SAB_EN, {
+  "nav.all": "All directions",
   "doc.title": "A digital system for your non-profit — Valentyn Ihnatov",
   "doc.desc": "I build AI-powered digital systems for non-profits: projects, team, finances, reports, grant calls and marketing in one place. The first 30-minute call is free.",
   "brand.tag": "digital systems for non-profits",
