@@ -1,9 +1,10 @@
-/* Approved horizontal sab.ai SVG lockup (3712.30 x 1099.30, ratio 3.377:1).
-   The SVG includes inherent clearspace, so it renders directly without a tile, clip-path, or rotation. */
-.hdr .brand { gap: 10px; }
+/* sab.ai logo v2 (signature monogram + soft-serif wordmark, brandbook v2.0).
+   Tight SVG (no built-in clearspace), ratio 4.455:1. Heights: 40 / 34 (<=640) / 30 (<=375) px — brandbook p.04.
+   Clearspace in the header = 0.5X (X = x-height of "a" = 0.62 x logo height). */
+.hdr .brand { gap: 14px; }
 .brand-logo {
   display: block;
-  height: 48px;
+  height: 40px;
   width: auto;
   flex: none;
   background: none;
@@ -20,12 +21,13 @@
 @media (max-width: 640px) {
   .hdr-row { gap: 10px; }
   .hdr-end { gap: 8px; }
-  .brand-logo { height: 40px; }
+  .hdr .brand { gap: 10px; }
+  .brand-logo { height: 34px; }
 }
 @media (max-width: 375px) {
   .hdr-row { gap: 6px; padding: 0 6px; }
   .hdr-end { gap: 6px; }
-  .brand-logo { height: 36px; }
+  .brand-logo { height: 30px; }
   .hdr-all { font-size: 12px; padding: 8px 0; }
   .lang a { min-width: 32px; padding: 7px 6px; font-size: 12px; }
 }

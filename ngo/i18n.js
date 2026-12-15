@@ -3,7 +3,7 @@ window.SAB_EN = {
   "doc.title": "Digital tools for non-profits — Valentyn Ihnatov",
   "doc.desc": "I automate non-profit routine: reporting, tracking grant calls and events, project management (CRM), marketing and graphics. The first 30-minute call is free.",
   "skip": "Skip to content",
-  "brand.aria": "Valentyn Ihnatov — back to top",
+  "brand.aria": "sab.ai — back to top",
   "brand.name": "Valentyn Ihnatov",
   "brand.tag": "tools for non-profits",
   "nav.aria": "Sections",
